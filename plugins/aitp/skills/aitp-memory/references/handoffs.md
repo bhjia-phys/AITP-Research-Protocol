@@ -59,6 +59,11 @@ assumptions without each other's unfinished result. Two workers changing a share
 numerical definition are not independent because their files differ; independent
 reviewers of one draft are.
 
+Before assigning a team's first derivation or run, the lead checks whether the
+question and the physical meaning of its observable were agreed or delegated.
+If the choice is open, use [question framing](../../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed)
+with the researcher. Revisit the same choice when a review proposes a new objective.
+
 1. Before work divides, the coordinator states the shared question, the conventions every
    part must use, the allowed files, run and submission ownership, dependencies and
    stopping conditions.

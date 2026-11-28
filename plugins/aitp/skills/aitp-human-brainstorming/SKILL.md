@@ -35,6 +35,19 @@ or a material change of route that the existing agreement does not cover.
 Ask before work depends on that choice; do enough independent work to make the
 options concrete, without polishing a whole solution around an unsettled premise.
 
+When framing a physical question, check what a successful calculation would let the
+researcher say. If plausible readings lead to different scientific claims, explain
+what would be varied, what would be observed and why the outcome matters. Flag any
+new preparation or physical assumption. Revisit this choice if a different observable
+would change the scientific claim during the investigation.
+
+An invitation to propose a question leaves room for the researcher to choose.
+If adopting one candidate would settle an open choice of purpose, ask before assigning
+work that depends on it. A request to choose and investigate authorizes that choice
+within the agreed scope. State the chosen question, its motivation and its added
+assumptions at the outset. Reuse an already agreed question. A source check or
+estimate shared by the alternatives can proceed while intent is open.
+
 The researcher's part falls at a few recognizable moments. Everything else proceeds within
 the agreement and is reported at the close.
 
