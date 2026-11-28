@@ -16,7 +16,7 @@ question; MCP is an access mechanism, not an additional research stage:
 | Need | Suitable available source or tool |
 | --- | --- |
 | Find the researcher's paper, annotation or bibliography entry | The local library, or an available library/search connector such as Zotero |
-| Discover a paper, version, citation trail or bibliographic metadata | arXiv, INSPIRE, Crossref, a scholarly index, or an available MCP exposing that collection |
+| Discover a paper, version, citation trail or bibliographic metadata | arXiv, [INSPIRE literature search and citation trails](inspire.md), Crossref, a scholarly index, or an available MCP exposing that collection |
 | Inspect a theorem, equation, convention or figure | The primary full text; use PDF/text tools and inspect the page image when extraction loses mathematical structure |
 | Check an implementation claim or a version-sensitive behavior | The actual source checkout and its tests; repository/MCP search for the relevant upstream code or discussion when necessary |
 

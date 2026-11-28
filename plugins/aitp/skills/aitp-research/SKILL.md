@@ -106,6 +106,7 @@ writing about them or learning them; no task requires one before research can pr
 | --- | --- |
 | GW, RPA and LibRPA, including [developing LibRPA](methods/librpa/developing-librpa/SKILL.md) | [methods/librpa](methods/librpa/README.md) |
 | Quantum chaos: spectra, OTOCs, operator growth | [methods/quantum-chaos](methods/quantum-chaos/README.md) |
+| Open quantum systems: physical couplings, detector records and conditioning | [methods/open-quantum-systems](methods/open-quantum-systems/README.md) |
 
 Read only the resources needed for the current task.
 Keep machine-specific setup in the project's environment instructions, and tool

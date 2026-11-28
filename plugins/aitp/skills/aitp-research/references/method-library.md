@@ -6,8 +6,9 @@ there. AITP's shareable methods are grouped by domain under
 conventions and checks, and the standard sources for those methods. Indexes exist for
 [GW, RPA and LibRPA](../methods/librpa/README.md), whose first method is
 [developing LibRPA](../methods/librpa/developing-librpa/SKILL.md), and for
-[quantum chaos](../methods/quantum-chaos/README.md), which so far holds conventions and
-sources only. Read an index or method only when its task matches the present work; do
+[quantum chaos](../methods/quantum-chaos/README.md). For detector records and
+conditioning, see [open quantum systems](../methods/open-quantum-systems/README.md).
+Read an index or method only when its task matches the present work; do
 not load the library at topic entry. Domain folders are ordinary organization, not
 separate protocols.
 

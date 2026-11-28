@@ -107,7 +107,8 @@ loaded only when needed through memory's references.
   status questions and resumes on "continue".
 - [aitp-research](skills/aitp-research/SKILL.md) guides investigation: derivations,
   synthesis across sources, discriminating calculations, implementation, debugging,
-  benchmark suites and literature, with domain methods for GW/LibRPA and quantum chaos.
+  benchmark suites and literature, with domain methods for GW/LibRPA, quantum chaos
+  and [open quantum systems](skills/aitp-research/methods/open-quantum-systems/README.md).
 - [aitp-verify](skills/aitp-verify/SKILL.md) checks a consequential claim, number,
   reference or document before it is relied on, and assesses another model's review.
 - [aitp-writing](skills/aitp-writing/SKILL.md) develops research notes and, when requested,

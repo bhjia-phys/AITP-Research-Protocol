@@ -29,6 +29,23 @@ not say, and leave no dated hand-off files in the topic.
 - **Checks:** how the receiver should verify its own result.
 - **Stop and report:** when to stop and ask, and what to report back.
 
+## Review findings while a team is working
+
+During authorized parallel work, a member can ask the relevant reviewer for help as
+soon as an obstruction affects an inference. Point to the last justified step, the
+first disputed step, and a check that could settle it. Reviewers can raise a
+substantive issue even while execution is succeeding. Tell the lead which other work
+depends on the disputed premise. Use direct messages where available and leave a link
+from the owning note when an issue affects how another session should resume.
+
+The lead can pause a dependent scan within the agreed scope while another member
+tests its premise. Explain which conclusions still hold and who needs the correction.
+A reviewer who helped construct a replacement shares its provenance. For a consequential
+result seek another route to check it. Retain the evidence with the scientific account
+and the consequential route change in the existing stage plan. To test a handoff, give
+a fresh reader just the main note and its links and compare the recovered claim,
+limitation and next discriminating test.
+
 ## What to leave out
 
 Leave out this conversation's history, internal process vocabulary, skill names beyond the
