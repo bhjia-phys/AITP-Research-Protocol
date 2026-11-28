@@ -52,7 +52,9 @@ applies the same cycle. Within an ongoing task, reuse the context already recove
 3. Explain what the task should settle; identify the uncertainty and use the needed
    skills within the agreed scope and plan review. Surface unresolved consequential
    algorithm choices before dependent implementation or runs, using
-   [human brainstorming](../aitp-human-brainstorming/SKILL.md).
+   [human brainstorming](../aitp-human-brainstorming/SKILL.md). When this is an
+   investigation, the lead starts or resumes the [research team](../aitp-research/references/research-teams.md)
+   here. A member continues its assigned work in that team.
 4. Read, reason, synthesize or experiment; use [verification](../aitp-verify/SKILL.md)
    before relying on new, changed or disputed consequential claims. Reuse checks that
    still apply.

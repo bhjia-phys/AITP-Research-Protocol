@@ -60,6 +60,12 @@ retain open questions without a settled result. See
 [starting or organizing a topic](plugins/aitp/skills/aitp-memory/references/starting-a-topic.md)
 for the first draft and collaboration guidance.
 
+For an agreed investigation, the lead starts or resumes a team through the host.
+The [research team procedure](plugins/aitp/skills/aitp-research/references/research-teams.md)
+explains how to assign reviewers and workers, choose a topology and model capabilities,
+and revise dependent work when a check fails. A status query, teaching exchange
+or discussion to frame a question can stay with the lead.
+
 Use `aitp-research` for the scientific work. At task completion or handoff,
 `aitp-memory` decides whether nothing needs recording, only supporting detail
 needs updating, or the main argument has changed. `aitp-writing` shapes the first

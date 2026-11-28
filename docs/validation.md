@@ -1,5 +1,25 @@
 # Validation and its limits
 
+## Research team launch and live correction
+
+A fresh Codex lead was directed to the memory entry for a two-site hopping problem,
+with host delegation requested. It launched separate reviewer and worker sessions.
+The worker exponentiated the Hamiltonian and the reviewer used a change of basis.
+Both recovered the same site survival probability for one real hopping amplitude.
+The host accepted different model and effort requests for the two roles.
+
+The lead then received a changed premise. A second, fixed coherent hopping amplitude
+was present while only the first amplitude changed sign. The lead gave that premise
+to the worker, who contacted the reviewer directly. The lead reactivated the idle
+reviewer, received a level-gap check and revised the prediction before integration.
+For unit amplitudes at time π/4 in units with ℏ = 1, the two cases give survival
+probabilities zero and one. This exercised two communication routes on one host.
+
+A second fresh lead received the memory entry and a two-state relaxation question
+with freedom to choose the method. The prompt did not mention a team or specify
+roles. The lead started a reviewer and a worker. These small trials do not measure
+model quality, long-running coordination or behavior on hosts without delegation.
+
 ## Readable openings and answerable waiting entries, 2026-11-16
 
 The research-note guidance gained "Make the opening readable in a minute": an existing figure

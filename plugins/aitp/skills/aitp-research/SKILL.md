@@ -14,6 +14,12 @@ standalone explanation needs no new topic files; what it produces lands as memor
 Keep the present step connected to the question. An exploratory topic may need a
 useful question before a hypothesis; do not invent a thesis to satisfy an outline.
 
+When the agreed task calls for research, the lead must start or resume a real
+[research team](references/research-teams.md) before executing dependent work.
+Choose its topology from the evidence dependencies and assign models by the
+scientific judgment each task requires. A member receiving a bounded assignment
+works within the team already started by its lead.
+
 ## Read when
 
 | When the task involves | Read |

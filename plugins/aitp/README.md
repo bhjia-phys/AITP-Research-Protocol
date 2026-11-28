@@ -96,6 +96,11 @@ back and where, and what it can trigger next. They reuse one recovered context r
 than restarting the cycle at each cross-reference. The root and branch details are
 loaded only when needed through memory's references.
 
+On starting or resuming an investigation, the lead uses the host to convene
+reviewers and workers. Their assignments follow the dependencies between scientific
+claims. The [research team procedure](skills/aitp-research/references/research-teams.md)
+covers model capability, live review and how the lead changes course.
+
 - [aitp-memory](skills/aitp-memory/SKILL.md) is the single entry for research work and
   substantive physics discussions. It opens with the
   [six-line research cycle](skills/aitp-memory/SKILL.md#the-research-cycle). In summary:

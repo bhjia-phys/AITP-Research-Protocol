@@ -88,8 +88,10 @@ the claims they carry. While the team works, the owning Current work entry names
 and run directory. A member never submits a cluster job: the lead prepares the exact command
 and holds it for the researcher's answer, as for any submission.
 
-When delegation is unavailable or not authorized, the same dependencies order the work
-sequentially. AITP itself does not spawn agents or schedule jobs.
+For formal research the lead invokes the host's agents. Follow the
+[research team procedure](../../aitp-research/references/research-teams.md)
+for model selection, reduced capacity and unavailable delegation. A solo
+exception agreed with the researcher uses the same scientific dependencies.
 
 ## After the hand-off
 
