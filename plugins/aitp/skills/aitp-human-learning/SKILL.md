@@ -24,6 +24,7 @@ research folder; what it produces lands as memory's
 | Learning a field's methods | Its [domain methods](../aitp-research/SKILL.md#domain-methods) |
 | A requested PDF note | [Manuscript handling](../aitp-writing/references/manuscripts.md) and the [JHEP starter](../aitp-writing/assets/jheppub-note-template.tex) |
 | A step that may be a real error | [aitp-verify](../aitp-verify/SKILL.md), or [aitp-research](../aitp-research/SKILL.md) to rederive it |
+| A GPT explanation the researcher wants Gemini to understand and recast | [Gemini collaboration](../aitp-gemini-collaboration/SKILL.md) |
 
 ## Establish the useful depth
 

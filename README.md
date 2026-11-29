@@ -20,6 +20,10 @@ helps resolve research intent and consequential choices;
 adapts explanations to the researcher's conceptual needs and feedback. Neither
 adds a mandatory interview, phase or document.
 
+[aitp-gemini-collaboration](plugins/aitp/skills/aitp-gemini-collaboration/SKILL.md)
+adds an optional second read through the user's Gemini web session. It helps check
+a research step or rebuild a difficult explanation when the host has Computer Use.
+
 A separate **AITP taste** component and further extensions remain to be designed.
 The dedicated writing Skill replaces the former `witten-style-theory-note`
 and absorbs `computational-physics-note`.

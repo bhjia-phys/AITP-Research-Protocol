@@ -10,6 +10,10 @@ benchmark procedures, synthesis across sources, reviewed plans, hand-offs and pa
 work, main and supporting note standards, source-based learning and domain methods,
 beyond the published 1.1.0 release below. Real research examples are pending review.
 
+The optional [Gemini collaboration Skill](skills/aitp-gemini-collaboration/SKILL.md)
+uses a host's Computer Use to consult Gemini about a research step or re-explain a
+difficult passage. It is selectable alongside the core Skills on supporting hosts.
+
 Install the versioned release in **Hakimi** with:
 
 ```text

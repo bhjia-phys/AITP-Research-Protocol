@@ -38,6 +38,10 @@ synthesis and computation, [aitp-verify](../aitp-verify/SKILL.md) for checking c
 [aitp-distill](../aitp-distill/SKILL.md) for reusable methods. This skill keeps the
 backbone and runs the cycle around every task.
 
+Use [aitp-gemini-collaboration](../aitp-gemini-collaboration/SKILL.md) when a Gemini
+exchange can test a consequential step or help the researcher understand a GPT
+explanation. It uses the host's Computer Use and the task's authorization to share.
+
 ## The research cycle
 
 Start research work and substantive physics discussions here; a skill opened directly
