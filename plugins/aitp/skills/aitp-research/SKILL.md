@@ -24,7 +24,7 @@ works within the team already started by its lead.
 
 | When the task involves | Read |
 | --- | --- |
-| An uncertain imported assumption, background, related work, references or novelty | [Literature](references/literature.md) |
+| Find original papers, trace a specific step in prior work or reconstruct a published method | [aitp-literature](methods/literature/aitp-literature/SKILL.md) |
 | Combining several sources into one argument | [Synthesis across sources](references/literature.md#synthesize-several-sources) |
 | Designing, running or debugging a calculation; developing code; a benchmark; reproducing a paper; comparing with an earlier value | [Computational work](references/computational-work.md) |
 | Preparing, observing or diagnosing a batch job | [Slurm work](references/slurm.md) |

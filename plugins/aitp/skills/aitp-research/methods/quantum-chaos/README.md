@@ -37,6 +37,32 @@ should list them so that they can be found.
 - **Finite size.** State the sizes used and whether a trend persists across them;
   integrable points and near-integrable regions need special care.
 
+## Near a solvable point
+
+When a solvable parameter also has a dip or crossing in a diagnostic, first state
+the claim being tested. Exact extra conserved charges concern the Hamiltonian at
+that parameter. A chaos crossover concerns the bulk spectrum in resolved sectors,
+or a specified dynamical ensemble. A ground-state phase boundary concerns the
+thermodynamic phases on both sides. Each has a different discriminating test.
+
+For a spectral crossover, keep exact degeneracies and the distribution of split
+multiplets visible alongside gap ratios. State how zero spacings and undefined
+ratios are counted, and check whether the chosen perturbation splits known
+multiplets even in an integrable control. Compare crossover locations or widths on
+several sizes with matched block populations. For a ground-state boundary, fix
+the nonzero distance from the candidate point before increasing size. Identify
+the physical order parameter or bulk excitation and check whether the chosen
+finite-size or finite-entanglement series resolves the competing transition laws.
+Record the additional step from a finite-volume crossing or tangent to that limit.
+
+In a long-range chain, first verify the lowest nonzero commutator coefficient
+for the chosen probes. A directly coupled pair can already produce a short-time
+power-law tail at an integrable point. Use a time window and a matched clock
+that can distinguish spreading beyond that direct term. For operator Krylov,
+hold the seed, inner product and reliable Lanczos depth fixed across the
+comparison, and account for stationary overlap and conserved sectors. Treat the
+short-time coefficient, intermediate growth and any saturation as separate claims.
+
 ## Standard sources
 
 Cite the original papers for the measures a calculation uses; this list is a starting

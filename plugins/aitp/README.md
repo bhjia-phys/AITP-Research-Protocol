@@ -114,6 +114,8 @@ covers model capability, live review and how the lead changes course.
   synthesis across sources, discriminating calculations, implementation, debugging,
   benchmark suites and literature, with domain methods for GW/LibRPA, quantum chaos
   and [open quantum systems](skills/aitp-research/methods/open-quantum-systems/README.md).
+  The focused [aitp-literature](skills/aitp-research/methods/literature/aitp-literature/SKILL.md)
+  Skill finds and checks primary sources for a defined physics question.
 - [aitp-verify](skills/aitp-verify/SKILL.md) checks a consequential claim, number,
   reference or document before it is relied on, and assesses another model's review.
 - [aitp-writing](skills/aitp-writing/SKILL.md) develops research notes and, when requested,
