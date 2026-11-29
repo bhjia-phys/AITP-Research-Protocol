@@ -20,6 +20,10 @@ helps resolve research intent and consequential choices;
 adapts explanations to the researcher's conceptual needs and feedback. Neither
 adds a mandatory interview, phase or document.
 
+[aitp-gemini-collaboration](plugins/aitp/skills/aitp-gemini-collaboration/SKILL.md)
+adds an optional second read through the user's Gemini web session. It helps check
+a research step or rebuild a difficult explanation when the host has Computer Use.
+
 A separate **AITP taste** component and further extensions remain to be designed.
 The dedicated writing Skill replaces the former `witten-style-theory-note`
 and absorbs `computational-physics-note`.
@@ -144,9 +148,9 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-Install [AITP
-1.1.0](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/tag/v1.1.0). The
-current local development version is 1.4.0. The research backbone and cycle,
+The Codex marketplace on `main` provides AITP 1.4.3 with Gemini collaboration.
+The [AITP 1.1.0 release](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/tag/v1.1.0)
+remains available as a versioned download. The research backbone and cycle,
 verification, computational and benchmark procedures, main and supporting note
 standards, source-based learning, domain methods and numerical layouts in this
 development tree are newer than that release. This development tree exposes seven core
@@ -160,7 +164,7 @@ three.
 For **Codex**, run in a terminal:
 
 ```sh
-codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref v1.1.0
+codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
 codex plugin add aitp@aitp-protocol
 ```
 

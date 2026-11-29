@@ -1,6 +1,6 @@
 # AITP
 
-Development version 1.4.0: research memory in living main notes, research and writing
+AITP supports research memory in living main notes, research and writing
 guidance, and direct Skill distillation. The bundle contains instructions, optional
 manuscript assets and two read-only subagent prompts (a reviewer and an independent reader),
 with no runtime of its own; optional topic helpers and reply hooks use standard-library Python. This development
@@ -10,16 +10,20 @@ benchmark procedures, synthesis across sources, reviewed plans, hand-offs and pa
 work, main and supporting note standards, source-based learning and domain methods,
 beyond the published 1.1.0 release below. Real research examples are pending review.
 
+The optional [Gemini collaboration Skill](skills/aitp-gemini-collaboration/SKILL.md)
+uses a host's Computer Use to consult Gemini about a research step or re-explain a
+difficult passage. It is selectable alongside the core Skills on supporting hosts.
+
 Install the versioned release in **Hakimi** with:
 
 ```text
 /plugins install https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip
 ```
 
-For **Codex**, use the repository marketplace:
+For **Codex**, install AITP 1.4.3 from the repository marketplace on `main`.
 
 ```sh
-codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref v1.1.0
+codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
 codex plugin add aitp@aitp-protocol
 ```
 
