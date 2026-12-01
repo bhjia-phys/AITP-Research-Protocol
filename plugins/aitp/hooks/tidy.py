@@ -14,16 +14,15 @@ prompt of a day in an over-budget topic carries one line asking to offer the con
 
 "Asked for a decision" means the reply contains a request line "Decision needed:", the form
 that aitp-human-brainstorming gives every request; it is read from the Stop event's
-last_assistant_message (Claude Code and Codex) or from the Claude Code transcript.
+last_assistant_message or the main session transcript.
 Manual use:
   python3 tidy.py --status [DIR] [--hours H]   files changed in DIR's topic in the last H hours
 
 "Changed in this reply" is the union of two sets:
-- every file in the session's topic (the nearest folder above the working directory that holds
-  research.md) whose modification time is after the reply began. This covers the main agent's
+- every file in the session's owning topic whose modification time is after the reply began. This covers the main agent's
   edits, its shell commands and the work of its subagents;
-- the files that the main transcript's Write, Edit, MultiEdit or NotebookEdit calls touched
-  since the last user message, when they lie in a topic.
+- paths recorded by the main session's Claude file-edit tools or completed Codex patches
+  during the turn, when a topic can be found for them.
 
 It skips hidden folders, environments, nested repositories, caches, build output and frozen
 before/ and provenance/snapshots/ copies. It stays silent when:
@@ -38,6 +37,7 @@ decision was asked, kept in ~/.cache/aitp/turns/. Standard library only.
 """
 import hashlib, json, os, re, sys, time
 from datetime import datetime
+from itertools import chain
 
 # A request line, not a quoted template ("Decision needed: <one question>").
 DECISION = re.compile(r"(?m)^[\s>*_`#-]*(?:Decision needed|需要(?:你|您)?决定)\s*(?:\*\*)?\s*[:：](?!\s*(?:\*\*)?\s*<)")
@@ -60,19 +60,30 @@ BUDGET = {"lines": 400, "opening": 30, "entries": 7}
 OFFER_INTERVAL_S = 86400
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "skills", "aitp-memory", "references", "tidy.md"))
+sys.path.insert(0, os.path.join(HERE, "..", "skills", "aitp-memory", "scripts"))
+from topic_layout import current_entries, material_dirs
+
+with open(os.path.join(HERE, "..", "assets", "placement-rules.json"), encoding="utf-8") as f:
+    MATERIAL_DIRS = material_dirs(json.load(f))
 
 
 def find_topic(start):
     d = os.path.abspath(start)
     if os.path.isfile(d):
         d = os.path.dirname(d)
+    candidates = []
     while True:
         if os.path.isfile(os.path.join(d, "research.md")):
-            return d
+            candidates.append(d)
         parent = os.path.dirname(d)
         if parent == d:
-            return None
+            break
         d = parent
+    owner = None
+    for candidate in reversed(candidates):
+        if owner is None or MATERIAL_DIRS.isdisjoint(os.path.relpath(candidate, owner).split(os.sep)):
+            owner = candidate
+    return owner
 
 
 def state_file(session):
@@ -119,19 +130,110 @@ def parse_time(s):
         return None
 
 
-def transcript_edits(path):
-    """(time of the last user message, files edited after it, whether a reply after it asked for
-    a decision) from a Claude Code transcript. Other formats yield (None, [], False)."""
-    last_user, edits, asked = None, [], False
-    try:
-        lines = open(path, encoding="utf-8", errors="replace").read().splitlines()
-    except OSError:
-        return None, [], False
+def transcript_records(lines):
     for line in lines:
         try:
-            e = json.loads(line)
+            record = json.loads(line)
         except ValueError:
             continue
+        if isinstance(record, dict):
+            yield record
+
+
+def codex_change_paths(changes, cwd):
+    if not isinstance(changes, dict):
+        return
+    for path, change in changes.items():
+        yield os.path.join(cwd, path)
+        destination = change.get("move_path") if isinstance(change, dict) else None
+        if isinstance(destination, str) and destination:
+            yield os.path.join(cwd, destination)
+
+
+def codex_patch_receipt(output, cwd):
+    # Some native apply_patch results contain a serialized command result.
+    if isinstance(output, str) and output.startswith("{"):
+        try:
+            output = json.loads(output)
+        except ValueError:
+            return
+    if isinstance(output, dict):
+        if (output.get("metadata") or {}).get("exit_code", 0) != 0:
+            return
+        output = output.get("output")
+    blocks = output if isinstance(output, list) else [{"text": output}]
+    for block in blocks:
+        receipt = block.get("text") if isinstance(block, dict) else None
+        if isinstance(receipt, str):
+            lines = receipt.splitlines()
+            if lines and lines[0] == "Success. Updated the following files:":
+                for line in lines[1:]:
+                    if line.startswith(("A ", "M ", "D ")) and line[2:]:
+                        yield os.path.join(cwd, line[2:])
+
+
+def codex_transcript_edits(records, cwd, since, turn_id):
+    last_user, edits, asked = None, set(), False
+    session_id = active_turn = None
+    structured_turn = False
+    patch_calls = set()
+    for record in records:
+        kind = record.get("type")
+        data = record.get("payload")
+        if not isinstance(data, dict):
+            continue
+        if kind in ("session_meta", "turn_context"):
+            cwd = data.get("cwd") or cwd
+            if kind == "session_meta":
+                session_id = data.get("id")
+            continue
+        if session_id and data.get("thread_id") and data["thread_id"] != session_id:
+            continue
+        event = data.get("type")
+        item = data.get("item") or {}
+        timestamp = parse_time(record.get("timestamp"))
+        if kind == "event_msg" and event == "task_started":
+            active_turn = data.get("turn_id")
+            structured_turn = True
+        if turn_id and (data.get("turn_id") or active_turn) not in (None, turn_id):
+            continue
+        # A user can steer an active turn after it has already changed files.
+        # In older transcripts without task_started, a user message starts the turn.
+        if kind == "event_msg":
+            user_event = event == "user_message" or (event == "item_completed" and item.get("type") == "UserMessage")
+            begins_turn = event == "task_started" or (active_turn is None and user_event)
+            structured_turn |= user_event
+        else:
+            begins_turn = (not structured_turn and kind == "response_item" and event == "message"
+                           and data.get("role") == "user")
+        if begins_turn:
+            last_user, asked = timestamp, False
+            edits.clear()
+            patch_calls.clear()
+            continue
+        if since is not None and timestamp is not None and timestamp < since:
+            continue
+        if kind == "event_msg":
+            if event == "item_completed" and item.get("type") == "FileChange" and item.get("status") == "completed":
+                edits.update(codex_change_paths(item.get("changes"), cwd))
+            elif event == "patch_apply_end" and data.get("success") is True:
+                edits.update(codex_change_paths(data.get("changes"), cwd))
+        elif kind == "response_item":
+            call_id = data.get("call_id")
+            if event in ("function_call", "custom_tool_call") and data.get("name") == "apply_patch" and call_id:
+                patch_calls.add(call_id)
+            elif event in ("function_call_output", "custom_tool_call_output") and call_id in patch_calls:
+                patch_calls.remove(call_id)
+                edits.update(codex_patch_receipt(data.get("output"), cwd))
+            elif event == "message" and data.get("role") == "assistant" and data.get("phase") in (None, "final_answer"):
+                asked |= any(block.get("type") == "output_text" and DECISION.search(block.get("text", ""))
+                             for block in data.get("content", []) if isinstance(block, dict))
+    return last_user, edits, asked
+
+
+def claude_transcript_edits(records, cwd):
+    last_user, edits, asked = None, [], False
+    for e in records:
         msg = e.get("message") or {}
         content = msg.get("content")
         if e.get("type") == "user" and not e.get("isSidechain"):
@@ -146,10 +248,26 @@ def transcript_edits(path):
                 if c.get("type") == "tool_use" and c.get("name") in EDIT_TOOLS:
                     p = (c.get("input") or {}).get("file_path") or (c.get("input") or {}).get("notebook_path")
                     if p:
-                        edits.append(p)
+                        edits.append(os.path.join(cwd, p))
                 elif c.get("type") == "text" and DECISION.search(c.get("text") or ""):
                     asked = True
-    return last_user, edits, asked
+    return last_user, [p for p in edits if os.path.exists(p)], asked
+
+
+def transcript_edits(path, cwd, since=None, turn_id=None):
+    """Read the main session's turn boundary, changed paths and decision request."""
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            records = transcript_records(fh)
+            for record in records:
+                kind = record.get("type")
+                if kind in ("session_meta", "turn_context", "response_item", "event_msg"):
+                    return codex_transcript_edits(chain([record], records), cwd, since, turn_id)
+                if kind in ("user", "assistant"):
+                    return claude_transcript_edits(chain([record], records), cwd)
+    except OSError:
+        pass
+    return None, [], False
 
 
 def read_event():
@@ -183,7 +301,7 @@ def note_size(path):
     cw = next((i for i in heads if re.match(r"## +Current work", lines[i])), None)
     if cw is not None:
         end = next((h for h in heads if h > cw), len(lines))
-        entries = sum(1 for line in lines[cw:end] if re.match(r"- +\*\*", line))
+        entries = sum(1 for _ in current_entries(lines[cw + 1:end]))
     return len(lines), opening, entries
 
 
@@ -254,8 +372,9 @@ def reply_end(event):
     cwd = event.get("cwd") or os.getcwd()
     state = load_state(event)
     start = state.get("start")
-    t_user, edited, asked = (transcript_edits(event["transcript_path"]) if event.get("transcript_path")
-                             else (None, [], False))
+    t_user, edited, asked = None, [], False
+    if event.get("transcript_path"):
+        t_user, edited, asked = transcript_edits(event["transcript_path"], cwd, start, event.get("turn_id"))
     asked = asked or bool(DECISION.search(str(event.get("last_assistant_message") or "")))
     if asked and not state.get("decision_asked"):  # recorded on every stop, continuations included
         state["decision_asked"] = True
@@ -266,36 +385,33 @@ def reply_end(event):
         start = t_user
     if start is None:
         return 0
-    by_topic, complete = {}, True
+    changed, complete = set(), True
     topic = find_topic(cwd)
     if topic:
         files, complete = changed_in(topic, start)
-        if files:
-            by_topic[topic] = set(files)
+        changed.update(os.path.normpath(os.path.join(topic, rel)) for rel in files)
     for p in edited:
         p = os.path.abspath(p)
+        if p in changed:
+            continue
         t = find_topic(p)
-        if t and os.path.exists(p):
+        if t:
             rel = os.path.relpath(p, t).replace(os.sep, "/")
             if not skipped(rel):
-                by_topic.setdefault(t, set()).add(rel)
-    if not by_topic:
+                changed.add(p)
+    if not changed:
         return 0
-    lines, n = [], 0
-    for t in sorted(by_topic):
-        for rel in sorted(by_topic[t]):
-            n += 1
-            if n <= LIST_MAX:
-                lines.append(f"  - {os.path.join(t, rel)}")
+    paths = sorted(changed)
+    n = len(paths)
+    lines = [f"  - {p}" for p in paths[:LIST_MAX]]
     if n > LIST_MAX:
         lines.append(f"  - … and {n - LIST_MAX} more")
     sizes = []
-    for t in sorted(by_topic):
-        for rel in sorted(by_topic[t]):
-            if os.path.basename(rel) == "research.md":
-                over = over_budget(os.path.join(t, rel))
-                if over:
-                    sizes.append(f"  - {os.path.join(t, rel)}: {', '.join(over)}")
+    for p in paths:
+        if os.path.basename(p) == "research.md" and find_topic(p) == os.path.dirname(p):
+            over = over_budget(p)
+            if over:
+                sizes.append(f"  - {p}: {', '.join(over)}")
     size_note = ("Size: these changed main notes are over their budget:\n" + "\n".join(sizes) + "\nDid this "
                  "reply replace passages rather than only add to them? Do not consolidate now; offer the "
                  "consolidation pass to the researcher.\n\n") if sizes else ""

@@ -15,11 +15,17 @@ reorganizations. It writes no new science.
   host-trusted AITP hook asks for the check; installation alone does not enable it.
   `UserPromptSubmit` records when the reply began. `Stop` lists the files changed since then:
   every file in the session's topic with a later modification time, which includes the work of
-  subagents and shell commands, plus files the transcript shows were edited in other topics. If
-  there are any, the hook asks once for this check.
+  subagents and shell commands, plus paths in other topics reported by Claude file-edit
+  calls or completed Codex patches. Check cross-topic shell or delegated edits yourself
+  when the main transcript omits the changed paths. The hook asks once for the edits it finds.
 - **On request.** When the researcher says "tidy", apply the same questions to a longer window.
   `python3 <plugin>/hooks/tidy.py --status [DIR] --hours H` lists the files changed in the last
   `H` hours.
+
+The hook resolves the owning topic using the material directories in the placement rules.
+A stage or run may have a `research.md` of its own. Its edits are listed, while the main-note
+size budget applies to the owning topic or independent branch. The entry count recognizes
+lists and Markdown tables. Read prose entries when judging the budget.
 
 ## Three questions for each changed file
 

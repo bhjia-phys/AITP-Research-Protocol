@@ -15,9 +15,10 @@ not say, and leave no dated hand-off files in the topic.
 - **Code state:** for code work, the revision and any uncommitted local changes. When the
   notes are under [version history](version-history.md), also the commit the receiver
   should compare against.
-- **Question and current state:** two or three sentences from the main note's opening,
-  the owning Current work entry, any result awaiting interpretation or integration, and
-  the active plan phase if there is one.
+- **Question and current state:** point the receiver to the opening, owning Current
+  work entry and relevant plan phase. If the receiver cannot read those files, include
+  their essential content within the agreed sharing scope, including outstanding
+  evidence and decisions.
 - **Task:** what to produce or decide, and what counts as done.
 - **Constraints:** what must not change, such as existing functionality, original outputs
   or a frozen branch, and what is authorized, such as submitting jobs.
@@ -85,10 +86,12 @@ follows the same rules. The lead is the integrator: it briefs each member with p
 the files its part needs, never whole folders; members write their reports in the team's
 own run directory; only the lead proposes edits to the notes, after an independent check of
 the claims they carry. While the team works, the owning Current work entry names its goal
-and run directory. A member never submits a cluster job: the lead prepares the exact command
-and holds it for the researcher's answer, as for any submission.
+and run directory. The lead owns cluster submissions and follows the
+[Slurm submission guidance](../../aitp-research/references/slurm.md). Submit a run
+covered by the current authorization. If the job or its resource request falls
+outside that scope, present the command and changed requirements before submitting.
 
-For formal research the lead invokes the host's agents. Follow the
+For an investigation, follow the
 [research team procedure](../../aitp-research/references/research-teams.md)
 for model selection, reduced capacity and unavailable delegation. A solo
 exception agreed with the researcher uses the same scientific dependencies.

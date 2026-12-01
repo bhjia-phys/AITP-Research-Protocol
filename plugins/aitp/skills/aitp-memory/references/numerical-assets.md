@@ -8,8 +8,8 @@ directory template to create or a reason to move functioning projects.
 | Material | A useful new location | What to keep clear |
 | --- | --- | --- |
 | Main source checkout | `code/LibRPA/` | The authoritative working source; an existing external checkout can remain there and be linked. |
-| Isolated source change | `worktrees/<change>/` | Only when isolation helps; describe its relationship to the main checkout and local edits. |
-| Compiled configuration | `builds/<configuration>/` | Cache, build output and executable for one source/configuration; follow existing out-of-source build conventions. |
+| Isolated source change | `development/worktrees/<change>/` | Use an existing worktree location when available. Record its source and local edits. |
+| Compiled configuration | `development/builds/<configuration>/` | Keep the build and executable for one configuration together. Follow the project's established out-of-source build location when available. |
 | Tool environment or package cache | The established, authorized code, development or environment location, which may lie beneath a topic | Not a prose-only reading or note folder merely because it is the current directory; record its requirements and invocation where the experiment or build is described. Installing needs its own authorization. |
 | Component tests and reusable fixtures | The source repository's existing test locations | Keep maintainable tests with their code and protected reference data; avoid a second test suite in the topic. |
 | A scientific experiment | `calculations/<question>/<run>/` | Inputs, launch script, outputs and analysis that belong to this attempt. |

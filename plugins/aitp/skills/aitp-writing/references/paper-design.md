@@ -55,7 +55,10 @@ claim lives, as memory's write rules describe, not in the plan.
 ## State each claim at the strength of its evidence
 
 The verb and its qualifiers carry the epistemic status. Use them consistently in the
-title, abstract, introduction, body, captions and conclusion.
+title, abstract, introduction, body, captions and conclusion. Follow the researcher's
+agreed or delegated choice of central claims. For an open choice, present the proposed
+thesis with its evidence and limits. Adoption changes the emphasis of the paper.
+Only new evidence or a correction to the argument changes the scientific status.
 
 | Status | Natural phrasing | Requires | Must not become |
 | --- | --- | --- | --- |
@@ -145,7 +148,9 @@ Locate the closest prior results by reading them, not only their abstracts, and 
 their exact claims, as [literature guidance](../../aitp-research/references/literature.md)
 describes. Then say what differs: a new result, a new regime, a new method, a new proof
 of a known result, a correction, a negative result or a clarification, and why that
-difference matters for the question. A sentence that names the content of the
+difference matters for the question. For a construction, reuse the
+[step-level provenance check](../../aitp-research/methods/literature/aitp-literature/SKILL.md#trace-prior-work-for-a-single-step)
+to distinguish a borrowed operation from a new application. A sentence that names the content of the
 difference is worth more than an adjective.
 
 "First", "novel" or "unprecedented" needs a literature search whose scope is recorded in

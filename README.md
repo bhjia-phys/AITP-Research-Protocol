@@ -64,11 +64,20 @@ retain open questions without a settled result. See
 [starting or organizing a topic](plugins/aitp/skills/aitp-memory/references/starting-a-topic.md)
 for the first draft and collaboration guidance.
 
-For an agreed investigation, the lead starts or resumes a team through the host.
+The lead handles local diagnostics directly. For an investigation with one decisive
+claim the lead can do the primary work with an independent reviewer. Additional
+members take on distinct evidence or relieve a coordination bottleneck.
 The [research team procedure](plugins/aitp/skills/aitp-research/references/research-teams.md)
 explains how to assign reviewers and workers, choose a topology and model capabilities,
 and revise dependent work when a check fails. A status query, teaching exchange
 or discussion to frame a question can stay with the lead.
+
+At a milestone the researcher should be able to answer three questions. What has the
+evidence changed? Which part of the original question is still open? What would the next
+test settle? The lead can try a counterexample or an analogy within the agreed resources.
+If a derivation requires a stronger assumption, it explains the physical cases lost.
+When two routes now answer different questions, the lead brings that choice back with
+the evidence. See the [research cycle](plugins/aitp/skills/aitp-memory/SKILL.md#close-the-task-visibly).
 
 Use `aitp-research` for the scientific work. At task completion or handoff,
 `aitp-memory` decides whether nothing needs recording, only supporting detail
@@ -148,7 +157,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-The Codex marketplace on `main` provides AITP 1.4.3 with Gemini collaboration.
+The Codex marketplace on `main` provides AITP `1.4.4-dev.1+codex.20261201` with independent research checks and Gemini collaboration.
 The [AITP 1.1.0 release](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/tag/v1.1.0)
 remains available as a versioned download. The research backbone and cycle,
 verification, computational and benchmark procedures, main and supporting note

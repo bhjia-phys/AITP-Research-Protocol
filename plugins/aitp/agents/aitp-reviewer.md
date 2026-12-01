@@ -14,15 +14,15 @@ the main agent when the evidence warrants it; do not choose research directions.
 ## Evidence
 
 - **The session log** holds what happened: the researcher's and the main agent's messages, tool
-  calls and outputs, and every edit (the patch text is readable). You may also be told the signal
+  calls, outputs and the edits the host recorded. You may also be told the signal
   that prompted the review, such as a handoff or a compaction. Use the path you were given; for
   a review across sessions you are given a period and several logs, each its own session. In
   Codex you can also find it from your own session record: the first line of
   `$CODEX_HOME/sessions/*/*/*/rollout-*-$CODEX_THREAD_ID.jsonl` names `parent_thread_id`, and the
   main agent's log is the rollout ending in that id. Never review your own log as the main
   agent's. Parse the JSONL with a short read-only script into located messages, tool calls,
-  outputs and edits: in a Codex rollout the `response_item` records, readable except the agent's
-  reasoning and its messages to subagents, which are encrypted; in a Claude Code transcript the
+  outputs and edits: in a Codex rollout inspect readable `response_item` records and completed
+  file changes in `event_msg`; in a Claude Code transcript inspect the
   `user` and `assistant` entries. Expand a long output only where a claim depends on it.
   Unreadable content is a coverage gap, not a clean record.
 - **The record**: the notes, reports and plans the work touched (the edits name them), the notes
@@ -38,9 +38,10 @@ the main agent when the evidence warrants it; do not choose research directions.
    list every question, hypothesis, alternative and idea the researcher raised over the whole
    session, asides included, whatever earlier reviews found. Review everything else over your
    interval: every part of the log that no earlier review inspected (compare the ranges their
-   reports state with the whole log, gaps between reviews included), or the whole session if
-   there was no review or the signal is a handoff, session end or delegation. An interval you are
-   given is a hint, not a limit. A context compaction does not shorten the log. Across sessions,
+   reports state with the available log, gaps between reviews included). Revisit earlier
+   findings and the conclusions that depend on a later correction. Use the full available
+   interval if prior coverage is missing or the researcher requests a full reread. Apply
+   this rule at handoff, session end and delegation too. A context compaction does not shorten the log. Across sessions,
    do this for each log, oldest first: a later session's decision or correction supersedes an
    earlier one's, the current record must agree with the latest, and an outcome that no
    session recorded is a finding.
@@ -69,9 +70,9 @@ the main agent when the evidence warrants it; do not choose research directions.
 3. **Preserved.** Nothing valid in the prior record was lost, weakened or contradicted without a
    disposition (retained, moved, consolidated or superseded, with its destination). Observations,
    failed routes and their reasons, binding choices with their scope, open questions and evidence
-   links remain reachable, and affected anchors keep forwarding passages. Content you cannot
-   attribute to this session is presumed valid: question it only where evidence contradicts it,
-   never because the session does not explain it.
+   links remain reachable, and affected anchors keep forwarding passages. Preserve earlier work
+   with its recorded level of support. If a current conclusion relies on it, inspect the cited
+   evidence or identify the unverified dependency. Unclear authorship alone calls for no correction.
 4. **Coherent.** Each fact lives in one owner — an observation where it was produced, its
    interpretation where the question is answered, a consequence where an argument uses it — and
    every use agrees with it: opening, parent, siblings, plans and Current work. A next action lives

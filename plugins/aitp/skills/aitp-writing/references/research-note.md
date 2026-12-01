@@ -340,8 +340,8 @@ replace that account first, then inspect its dependent uses, opening and ending.
 | An outcome of a discussion with no topic: a concept, derivation, connection or idea | As memory's [discussion outcomes](../../aitp-memory/SKILL.md#where-discussion-outcomes-land) describe: the shared collection, a `notes/` derivation beside the root, one connection note linked from both topics, or a seed. |
 | A topic's role, a direction, an important connection or an agreed next choice changed | The affected [root](../../aitp-memory/SKILL.md#the-backbone-at-each-level) passage states the implication; the topic keeps its evidence. |
 | A detailed phased plan | A separate [plan](../../aitp-memory/references/plans.md) linked from the owning Current work entry; the main note does not copy its phases. |
-| Run starts, finishes or changes state without a scientific result | Add a dated observation to its existing report only if useful for continuation; otherwise no write. |
-| Infrastructure failure without scientific content (node failure, quota, retry) | The run report only. |
+| Run starts, finishes or changes state without a scientific result | Keep the job identity and useful operational detail in the run report. Update the owning Current work entry if its next action changes, for example from waiting for output to analysing it. |
+| Infrastructure failure without scientific content (node failure, quota, retry) | Keep the diagnosis in the run report. If the failure blocks the researcher's next decision, update the thread's disposition and link the report. |
 | An identifier determines what was evaluated (source commit, input hash) | Beside the result it qualifies, or in the linked report. |
 | A passage outgrows a few paragraphs | Reconsider it against the branching criterion: a supporting note when it has an independent role, a branch when its reasoning, evidence and continuation can be maintained independently. A central derivation may stay in the account. |
 | Paper planning, article theme or figure selection | The manuscript folder, linked from the account. |

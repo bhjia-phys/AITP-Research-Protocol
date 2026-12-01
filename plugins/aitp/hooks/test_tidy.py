@@ -17,7 +17,7 @@ def run(home, args, event, env_extra=None):
     env = dict(os.environ, HOME=home, USERPROFILE=home, PYTHONUTF8="1")
     env.pop("AITP_TIDY", None)
     env.update(env_extra or {})
-    r = subprocess.run([sys.executable, "-I", HOOK, *args], input=json.dumps(event), capture_output=True, text=True, env=env)
+    r = subprocess.run([sys.executable, "-I", "-B", HOOK, *args], input=json.dumps(event), capture_output=True, text=True, env=env)
     return r.returncode, r.stdout.strip().replace("\\\\", "/")
 
 
@@ -99,6 +99,76 @@ with tempfile.TemporaryDirectory() as tmp:
 
     code, out = run(home, ["--reply-end"], {"session_id": "s3", "cwd": outside})
     expect(out == "", "outside a topic with no transcript edits the hook is silent")
+
+    # Codex desktop logs the executed patch separately from the originating tool call.
+    codex_log = os.path.join(tmp, "rollout.jsonl")
+    codex_event = {"session_id": "codex", "cwd": outside, "transcript_path": codex_log}
+    rel_note = os.path.join("notes", "new.md")
+
+    def record(kind, payload):
+        return {"timestamp": iso(t0), "type": kind, "payload": payload}
+
+    def file_change(path, status="completed", change=None, thread="main"):
+        return record("event_msg", {"type": "item_completed", "thread_id": thread,
+                                    "item": {"type": "FileChange", "status": status,
+                                             "changes": {path: change or {"type": "update"}}}})
+
+    def check_codex(rows, **extra):
+        with open(codex_log, "w", encoding="utf-8") as fh:
+            for row in rows:
+                fh.write(json.dumps(row) + "\n")
+        return run(home, ["--reply-end"], dict(codex_event, **extra))
+
+    before = [
+        record("session_meta", {"id": "main", "cwd": outside}),
+        record("event_msg", {"type": "task_started", "turn_id": "old"}),
+        file_change(os.path.join(other, "old-turn.md")),
+        record("event_msg", {"type": "task_started", "turn_id": "current"}),
+        record("turn_context", {"turn_id": "current", "cwd": other}),
+        record("event_msg", {"type": "item_completed", "thread_id": "main", "item": {"type": "UserMessage"}}),
+    ]
+    code, out = check_codex(before + [
+        file_change(rel_note, change={"type": "update", "move_path": None}),
+        file_change(rel_note),
+        file_change("failed.md", status="failed"),
+        file_change("other-thread.md", thread="child"),
+        file_change("before-rename.md", change={"type": "update", "move_path": "after-rename.md"}),
+        file_change("removed.md", change={"type": "delete"}),
+    ])
+    expect(code == 0 and "other/notes/new.md" in out and "changed 4 file(s)" in out and
+           all(x in out for x in ("before-rename.md", "after-rename.md", "removed.md")),
+           "Codex completed changes resolve against turn cwd and retain moves and deletions")
+    expect(all(x not in out for x in ("old-turn.md", "failed.md", "other-thread.md")),
+           "Codex excludes older turns, failed patches and events attributed to another thread")
+    code, out = check_codex(before + [file_change(rel_note),
+                                     record("event_msg", {"type": "task_started", "turn_id": "next"}),
+                                     file_change("later.md")], turn_id="current")
+    expect(code == 0 and "other/notes/new.md" in out and "later.md" not in out,
+           "a turn-specific Stop reads only that Codex turn")
+    code, out = check_codex(before + [file_change(rel_note), record("event_msg", {
+        "type": "item_completed", "thread_id": "main", "turn_id": "current", "item": {"type": "UserMessage"}})])
+    expect(code == 0 and "other/notes/new.md" in out, "steering an active Codex turn preserves its earlier edits")
+
+    user = record("response_item", {"type": "message", "role": "user", "content": []})
+    native = record("response_item", {"type": "custom_tool_call", "name": "apply_patch", "call_id": "patch"})
+    receipt = "Success. Updated the following files:\nM " + other_note
+    code, out = check_codex([user, native, record("response_item", {"type": "custom_tool_call_output",
+                             "call_id": "patch", "output": json.dumps({"output": receipt, "metadata": {"exit_code": 0}})})])
+    expect(code == 0 and "other/notes/new.md" in out, "a native Codex apply_patch success receipt supplies the path")
+    code, out = check_codex([user, native, record("response_item", {"type": "function_call_output",
+                             "call_id": "shell", "output": receipt})])
+    expect(code == 0 and out == "", "an attempted patch or an unrelated tool quoting a receipt supplies no edit")
+    code, out = check_codex([user, record("event_msg", {"type": "patch_apply_end", "success": True,
+                                                        "changes": {other_note: {"type": "add"}}})])
+    expect(code == 0 and "other/notes/new.md" in out, "the earlier Codex patch completion event is supported")
+    decision = record("response_item", {"type": "message", "role": "assistant", "phase": "final_answer",
+                      "content": [{"type": "output_text", "text": "Decision needed: use method A?"}]})
+    check_codex([user, decision])
+    code, out = run(home, ["--turn-start"], codex_event)
+    expect(code == 0 and "additionalContext" in out, "a Codex final answer can supply the decision cue")
+    code, out = check_codex([user, decision, user])
+    code, out = run(home, ["--turn-start"], codex_event)
+    expect(code == 0 and out == "", "a previous Codex turn's decision does not leak into the next cue")
 
     # A reply that asks the researcher for a decision: the next prompt is reminded to record the answer.
     def cue_after(session, stop_event, env=None):
@@ -188,9 +258,29 @@ with tempfile.TemporaryDirectory() as tmp:
     code, out = run(home, ["--reply-end"], ev)
     expect("block" in out and "over their budget" not in out, "a changed main note within budget gets no size line")
 
-    r = subprocess.run([sys.executable, "-I", HOOK, "--status", big, "--hours", "1"], capture_output=True, text=True,
+    r = subprocess.run([sys.executable, "-I", "-B", HOOK, "--status", big, "--hours", "1"], capture_output=True, text=True,
                        env=dict(os.environ, HOME=home))
     expect("over budget" in r.stdout and "9 Current work entries" in r.stdout, "--status reports the note's size against the budget")
+
+    stage = os.path.join(topic, "archive", "stage")
+    branch = os.path.join(topic, "independent-question")
+    study = os.path.join(stage, "research.md")
+    long_note = "# Study\n\n## Evidence\n" + "A line of evidence.\n" * 400
+    write(study, long_note, old)
+    eve = {"session_id": "study", "cwd": stage}
+    code, out = run(home, ["--turn-start"], eve)
+    expect(code == 0 and out == "", "opening an archived study uses its parent's budget")
+    write(study, long_note, time.time() + 1)
+    code, out = run(home, ["--reply-end"], eve)
+    expect("archive/stage/research.md" in out and "over their budget" not in out,
+           "an edited stage note is listed without a main-note size warning")
+    code, out = run(home, ["--status", stage], {})
+    expect(out.startswith(topic + ":") and "within budget" in out, "status from the archive reports the live parent")
+    table = "| Thread | State |\n| --- | --- |\n" + "".join(f"| {i} | active |\n" for i in range(9))
+    write(os.path.join(branch, "research.md"), "# Branch\n\n## Current work\n\n" + table, old)
+    code, out = run(home, ["--turn-start"], {"session_id": "branch", "cwd": branch})
+    expect("independent-question/research.md" in out and "Current work 9 entries" in out,
+           "a live branch owns its budget and table rows count as threads")
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

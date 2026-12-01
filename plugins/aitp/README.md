@@ -20,7 +20,7 @@ Install the versioned release in **Hakimi** with:
 /plugins install https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip
 ```
 
-For **Codex**, install AITP 1.4.3 from the repository marketplace on `main`.
+For **Codex**, install AITP from the repository marketplace on `main`. The Codex version is recorded in the [plugin manifest](.codex-plugin/plugin.json).
 
 ```sh
 codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
@@ -100,9 +100,9 @@ back and where, and what it can trigger next. They reuse one recovered context r
 than restarting the cycle at each cross-reference. The root and branch details are
 loaded only when needed through memory's references.
 
-On starting or resuming an investigation, the lead uses the host to convene
-reviewers and workers. Their assignments follow the dependencies between scientific
-claims. The [research team procedure](skills/aitp-research/references/research-teams.md)
+The lead handles routine local checks directly. One decisive research claim ordinarily
+needs the lead and an independent reviewer. Add workers when distinct evidence or
+coordination warrants it. The [research team procedure](skills/aitp-research/references/research-teams.md)
 covers model capability, live review and how the lead changes course.
 
 - [aitp-memory](skills/aitp-memory/SKILL.md) is the single entry for research work and
@@ -270,7 +270,7 @@ result, decision, question and change of state recoverable, with its content), *
 (no claim beyond its evidence), **preserved** (nothing valid lost, including other sessions'
 edits) and **coherent** (one owner per fact, every use consistent, no appended chronology).
 It reconstructs the work from the session log and the files, not from the author's summary,
-and continues from where earlier reviews stopped; a restructuring is the same review with a
+and covers unreviewed intervals and earlier conclusions affected by later evidence. A restructuring is the same review with a
 baseline copy as the prior record. On the researcher's request it reviews the sessions of a
 period against the current record, which finds outcomes no session recorded and records that a
 later session contradicted; it runs at a natural pause, never in the background. The main
@@ -279,8 +279,7 @@ writer; the researcher decides scope and contested interpretations.
 [aitp-memory](skills/aitp-memory/SKILL.md#independent-process-review) lists the signals for
 using it: handoff, session end or delegation; a context compaction; something outside the
 conversation about to rely on a recent change; the researcher's request, including a review
-across sessions. Most sessions need
-it only after a compaction and at the end. The signals are
+across sessions. A solo-only handoff names any uncovered evidence or interval. The signals are
 host-neutral: the session reminder raises the compaction signal today, and an orchestrating
 agent could raise any of them without changing the reviewer. Claude Code loads the reviewer as
 a plugin subagent, whose shell its instructions limit to read-only parsing; in Codex or Hakimi,
@@ -318,8 +317,10 @@ source `compact` after an automatic compaction and pass its output to the model
 
 One optional end-of-reply check, [tidy.py](hooks/tidy.py), uses two hooks.
 `UserPromptSubmit` records when a reply begins. `Stop` lists the files that reply changed:
-files in the session's topic modified since then (including subagents' work), and files the
-transcript shows were edited in other topics. When there are any, it asks once for a
+files in the session's topic modified since then (including subagents' work), plus
+cross-topic paths from Claude file-edit calls or Codex completed patch records.
+Shell writes outside the session's topic need a separate check when the host supplies
+no changed paths. When changes are found, it asks once for a
 [check](skills/aitp-memory/references/tidy.md) that each is in its home and linked from the
 passage that uses it. The agent fixes clear misplacements of its own files within the task's
 scope and lists the rest for the researcher. The hook moves nothing and writes nothing in a
@@ -330,7 +331,7 @@ The same hooks retain a decision cue, not the decision itself. When a reply asks
 [brainstorming's](skills/aitp-human-brainstorming/SKILL.md#make-the-question-answerable)
 `Decision needed:` line, the next prompt reminds the agent to record the researcher's answer
 in the owning note, with their words, or leave the entry waiting. It reads the Stop event's
-`last_assistant_message` or the Claude transcript; it does not guess intent from a short
+`last_assistant_message` or the main session transcript; it does not guess intent from a short
 answer or record a decision automatically.
 
 They also watch the main note's soft [size budget](skills/aitp-writing/references/research-note.md#decide-what-stays-in-the-main-note):

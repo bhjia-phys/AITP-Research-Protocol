@@ -1,5 +1,35 @@
 # Validation and its limits
 
+## Research workflow audit, 2026-11-30
+
+The audit followed a question from its first bounded test to a handoff. Existing
+instructions already distinguish seeds from agreed branches, paused stages from closed
+ones, and a reusable procedure from a physics result proposed for shared knowledge.
+The changed rules address the transitions below.
+
+| Transition | Case exercised | Observed result and scope |
+| --- | --- | --- |
+| Conjecture to derivation | A fresh session received a finite-family gap conjecture and a proposed size-independent lower bound as a new premise. | It located the circular step, explained which states a projection would need to control and retained the original open question. The model-specific proof remained open. |
+| Analogy to a claim of originality | The same scenario supplied an earlier use of the projection in another field. | The session attributed the operation and proposed a test of the application. This tested reasoning given a precedent. Retrieval of an unknown paper was outside the trial. |
+| Numerical result to a main note | In a temporary topic a session computed the gaps of the three-dimensional matrices `diag(0,1/L,1)` at L = 2, 4, 8 and derived the minimum energy orthogonal to the zero mode. | The rerun reproduced 1/2, 1/4 and 1/8. The variational argument gives 1/L for every integer L ≥ 2. The same session produced both routes. The trial exposed ambiguous instructions on how the opening may report a locally checked result pending independent review. |
+| Integration to continuation | The session linked parent, branch, script and output, then walked through a status request and a bare continuation after the local task had ended. | All eight local links resolved. Paths, hashes and modification times for five research files matched across three inventories. The proposed cluster scan stayed a proposal. Both follow-ups were simulated in the same session. |
+| Handoff after prior reviews | A fresh session assessed a supplied log-coverage scenario with two reviewed intervals, a gap, and a later premise change affecting a previously reviewed conclusion. | Its scope included the gap, new work, the earlier affected conclusion and the researcher's questions throughout. This was a scenario about coverage. No multiweek handoff was observed. |
+| Writing, learning and archiving | A separate read compared manuscript evidence, story exercises, learning notes, paused and stopped routes, and promotion into shared knowledge. | The story starter now asks three questions answerable from the story. Evidence-dependent exercises can cite further reading. A stopped route can preserve a qualified negative result. This part covered the instructions for learning and manuscript review. |
+
+Native Windows passed 42 reply-hook controls and 44 topic-check and move controls.
+The reply hook was exercised from a 403-line archived study and from a live branch
+with nine table entries. The checker distinguishes an empty or missing input from a
+finished topic without a continuation. An authorized incoming-link rewrite preserved
+the original external file byte for byte in the backup. Native Windows explicitly
+skipped symlink creation because the account lacked that privilege. Under WSL Ubuntu
+the topic tools passed all 68 controls, including the 24 symlink controls.
+
+Run `python plugins/aitp/hooks/test_tidy.py` and
+`python plugins/aitp/skills/aitp-memory/scripts/test_topic_tools.py` from the repository
+root. Both suites use temporary fixtures. The audit exercised local commands and
+inspected the host placement rules. It did not submit a cluster job, install a plugin,
+or measure research productivity or the originality of real discoveries.
+
 ## Research team launch and live correction
 
 A fresh Codex lead was directed to the memory entry for a two-site hopping problem,

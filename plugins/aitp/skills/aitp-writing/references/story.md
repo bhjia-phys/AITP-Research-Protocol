@@ -27,9 +27,10 @@ that record gives it, with its condition. When writing the story exposes a gap, 
 step or a claim stated more strongly than its evidence, repair the working record first, or
 open a thread in its Current work; then tell it in the story.
 
-A result is presented in the story as established only after the researcher has accepted
-it, as [brainstorming's moments](../../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed)
-describe. Until then the story calls it provisional, as the working record does.
+The researcher chooses which results carry the central argument, or delegates that
+choice. A checked result can be described under its verified conditions while its
+role in the argument is still open. An adopted conjecture keeps its conjectural
+status. See [researcher decisions](../../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed).
 
 ## When to write and revise it
 
@@ -53,7 +54,8 @@ Start from the [story starter](../assets/research-story.md). Its sections are:
 6. what is established and how firmly, with each result's condition;
 7. what is open, and the next decisive test, with what each outcome would mean;
 8. how to learn the topic: prerequisites, sources, supporting notes in reading order, and
-   three questions a reader should then be able to answer;
+   three questions answerable from the story itself. Identify any additional exercise
+   that needs a linked reading;
 9. optionally, short sketches of the derivations worth remembering, each linking its note.
 
 Delete a section that would be empty; never stub it.

@@ -2,15 +2,20 @@
 
 ## Start and resume
 
-When the researcher asks AITP to investigate an open question or produce new
-evidence, the lead must start or resume an actual team through the host. An
-explicitly delegated search for a well-posed question can itself be the investigation.
-Teaching, status updates and discussing which question to pursue can end with the
-human and lead alone. If the objective or the physical meaning of the proposed
-observable is undecided, settle it with the human before launching dependent work.
+The lead can teach, discuss possible questions and perform local work on an agreed
+route directly, including looking up a convention, reproducing a known limit or
+diagnosing a discrepancy. If a diagnostic becomes evidence for a new or changed
+consequential claim, check that claim independently before relying on it.
 
-The usual minimum is a lead, a reviewer (A) and a worker (B). Start A and B on
-their first ready tasks. Give each the question, conventions, scope, expected
+For an agreed investigation, choose the team from the evidence needed. For a single
+decisive claim the default is two sessions: the lead does the primary work (B) and
+an independent reviewer (A) tests it by another route. Add workers when they can
+deliver distinct evidence in parallel or when coordinating dependent tasks needs the
+lead's attention. An explicitly delegated search for a well-posed question can itself
+be an investigation. Settle an unresolved objective or physical meaning of an
+observable with the researcher before starting work that depends on that choice.
+
+Start or resume members through the host. Give each the question, conventions, scope, expected
 evidence and a reason to report early. On resumption, check who is already working
 and which inputs are still valid. Tell the researcher which assignments actually
 started, what each can establish and which result will determine the next move.
@@ -18,12 +23,11 @@ Members act within their assignment and send requests for additional branches
 to the lead. Close or release members when their
 work has been integrated or explicitly suspended.
 
-With only one independent session available alongside the lead, the lead can do
-B's calculation and commission A to check it by another route. Disclose that
-allocation. With no delegation facility or permission, state that team research
-cannot start on this host, preserve the ready task, and request a capable host
-or an explicit solo exception. Never count several role prompts in one session
-as independently executed work.
+If independent review is needed, reuse a [qualifying earlier check](../../aitp-verify/SKILL.md#commission-a-second-read)
+or obtain one through the host. If neither is available, explain which claim still
+needs review. Continue authorized local work. A solo investigation requires an
+explicit exception. Its main note can show the candidate result, local checks and
+outstanding independent review together, so the researcher sees precisely how far it got.
 
 ## Choose the topology from the physics
 
@@ -40,7 +44,7 @@ branch. Keep the evidence dependencies distinct from the live conversation.
 
 | Scientific situation | Assignments and dependencies | Decision |
 | --- | --- | --- |
-| One decisive claim | Give A and B the same inputs. B derives the result. A attempts an independent limit, counterexample or alternative derivation before seeing B's reasoning. | Compare under the same conventions and resolve any discrepancy before relying on the claim. |
+| One decisive claim | The lead derives the result. Give A the same premises for an independent limit, counterexample or alternative derivation before sharing the lead's reasoning. | Compare under the same conventions and resolve any discrepancy before relying on the claim. |
 | Several plausible mechanisms | Assign a worker per viable alternative. A identifies a common observable, baseline and test that distinguishes them. | The lead keeps, narrows or drops branches according to this comparison. Indistinguishable predictions leave the alternatives open. |
 | Derivation feeds a numerical test | B1 derives the equation. A checks its assumptions and a controlled limit. B2 can prepare a benchmark immediately and uses the reviewed equation for the dependent run. | A failed limit sends the affected equation back for revision and blocks predictions that use it. |
 | An unfamiliar method or obstruction | B shows A the last sound step and a minimal failing example. A inspects a relevant primary source or suggests a simplification with a check. | B tries the check. The lead revises dependent work as soon as its premise changes. |

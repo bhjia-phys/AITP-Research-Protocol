@@ -35,7 +35,7 @@ It showed <...>, under <condition>. The lesson: <...>.
 
 ### <What changed our mind>
 
-### <A branch, as a chapter: [branch](<branch>/research.md)>
+### [A branch as a chapter](branch/research.md)
 
 ## Key insights
 
@@ -57,7 +57,8 @@ It showed <...>, under <condition>. The lesson: <...>.
 1. Prerequisites: [<atom or reading>](...).
 2. Read: [<source reading>](...) for <...>, then [<source reading>](...) for <...>.
 3. Work through: [<supporting note>](notes/...), then [<supporting note>](...), in this order.
-4. Then answer: <three questions a reader should be able to answer after this>.
+4. From the story itself: <three questions about the mechanism, evidence and remaining gap>.
+   For an optional exercise that requires a derivation elsewhere, name its supporting note.
 
 ## The derivations worth remembering
 

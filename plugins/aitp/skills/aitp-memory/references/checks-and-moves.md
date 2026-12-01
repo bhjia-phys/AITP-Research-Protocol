@@ -17,6 +17,7 @@ python3 scripts/check_topic.py TOPIC \
 
 **Errors:**
 
+- an absent topic or named incoming workspace, or an empty topic folder;
 - relative links or `#anchors` in active notes that do not resolve;
 - links from the named workspace folders into the topic that do not resolve;
 - files at a topic root whose type the [placement rules](../../../assets/placement-rules.json)
@@ -24,15 +25,18 @@ python3 scripts/check_topic.py TOPIC \
 
 **Warnings:**
 
+- a populated folder in which no live Markdown main note was inspected. Check the scope
+  or read the established TeX or learning account directly;
 - links leaving the topic that do not resolve;
 - notes loose at a topic root;
-- main notes without `## Current work`;
-- Current work entries with neither a date nor "change date unrecorded" (pointer entries to an
-  owning note are exempt);
+- Current work list entries and table rows with neither a date nor "change date unrecorded"
+  (pointer entries to an owning note are exempt). Check free-form prose and thread ownership by reading;
 - files in a topic's `notes/` that its `research.md` and README never reach.
 
 **Info:**
 
+- a main note without `## Current work`. A finished question may omit the section. Check
+  whether the account or an active plan actually has a continuation that needs recording;
 - a `research.md` inside a material or run folder is reported as a study note, including
   one retained in `plan/` or `archive/`. Live main-note placement and Current work rules
   do not apply to it; its ordinary evidence links are still checked.
@@ -127,14 +131,9 @@ Synthetic controls exercise incoming links from outside a topic, source checkout
 environment exclusions, and frozen-copy handling. Their scope is recorded in the
 repository validation account; they are not evidence of scientific correctness.
 
-The integration controls on 2026-11-12 passed under WSL Ubuntu, including the symlink
-escape and alias-collision refusals. A native Windows run was incomplete: two incoming-link
-controls failed and symlink setup lacked the required privilege. Windows drive-letter
-handling and external-link backup paths therefore remain unsupported by this validation;
-do not infer that native Windows `--rewrite-incoming --apply` is safe from the WSL pass.
-In the minimal Windows reproduction, an outside-file backup retained a drive colon in
-its path and failed before moving the source or editing its incoming link. This needs a
-portable backup-key repair, not removal of the preflight safety checks.
+The 2026-11-30 controls exercised incoming-link repair and byte-preserving backups on native
+Windows and WSL Ubuntu. WSL also ran the symlink controls. Native Windows reported a skip for
+those controls because the test account lacked symlink creation privileges.
 
 Not exercised by those controls:
 

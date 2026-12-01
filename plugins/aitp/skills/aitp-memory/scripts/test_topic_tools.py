@@ -5,7 +5,8 @@ Builds a small generic topic with known defects in a temporary folder, then chec
 that each defect is reported, that moves rewrite exactly the expected links, and that
 unsafe moves are refused. Run: python3 test_topic_tools.py   (no arguments, no network)
 """
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECK = os.path.join(HERE, "check_topic.py")
@@ -51,7 +52,7 @@ def build(base):
 
 
 def run(*args):
-    r = subprocess.run([sys.executable, "-I", *args], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-I", "-B", *args], capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -59,7 +60,7 @@ def check(topic, ws, *extra):
     out = os.path.join(os.path.dirname(topic), "check.json")
     code, text = run(CHECK, topic, "--workspace", ws, "--json", out, *extra)
     rep = json.load(open(out, encoding="utf-8"))
-    kinds = sorted((f["kind"], f["where"].split(":")[0].replace(os.sep, "/")) for f in rep["findings"])
+    kinds = sorted((f["kind"], re.sub(r":\d+$", "", f["where"]).replace(os.sep, "/")) for f in rep["findings"])
     return code, kinds, rep, text
 
 
@@ -87,8 +88,35 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(rep["stats"]["incoming_links"] == 2, "two incoming links from the knowledge folder are seen")
     expect(rep["stats"]["external_links"] == 1, "one link leaves the topic and resolves")
     expect(rep["stats"]["nested_repositories_skipped"] == 1, "the nested source repository is skipped")
+    expect(rep["stats"]["main_notes"] == 2 and rep["stats"]["study_notes"] == 1,
+           "the family and branch count as main notes and the run counts as a study")
     expect(not any("results-backup" in w for _, w in kinds),
            "a --frozen backup folder is treated as frozen")
+
+    concluded = Path(tmp, "concluded")
+    concluded.mkdir()
+    main_note = concluded / "research.md"
+    code, kinds, rep, text = check(str(concluded), ws)
+    expect(code == 1 and ("no-main-note", str(concluded).replace(os.sep, "/")) in kinds,
+           "an empty topic cannot get a clean report")
+    (concluded / "existing.tex").write_text("Established account.\n", encoding="utf-8")
+    code, kinds, rep, text = check(str(concluded), ws)
+    expect(code == 0 and rep["findings"][0]["level"] == "warning",
+           "a populated topic without a Markdown main note reports limited checker coverage")
+    missing = Path(tmp, "absent")
+    code, kinds, rep, text = check(str(missing), ws)
+    expect(code == 1 and rep["findings"][0]["kind"] == "missing-topic", "missing topic is a coverage error")
+    main_note.write_text("# Concluded question\n\nThe check closed this thread.\n", encoding="utf-8")
+    code, kinds, rep, text = check(str(concluded), ws, "--strict")
+    expect(code == 0 and ("no-current-work", "research.md") in kinds,
+           "a concluded topic without Current work remains valid in strict mode")
+    code, kinds, rep, text = check(str(concluded), str(missing))
+    expect(code == 1 and any(k == "missing-workspace" for k, _ in kinds), "missing incoming workspace is a coverage error")
+    main_note.write_text("# Question\n\n## Current work\n\n| Thread | Change |\n| --- | --- |\n"
+                         "| A | 2026-03-05 |\n| B | Date missing |\n", encoding="utf-8")
+    code, kinds, rep, text = check(str(concluded), ws, "--strict")
+    expect(code == 1 and [(r["kind"], r["where"]) for r in rep["findings"]] == [("undated-entry", "research.md:8")],
+           "strict mode finds the single undated thread at its table row")
 
     moves = os.path.join(tmp, "moves.tsv")
     with open(moves, "w", encoding="utf-8") as f:
@@ -96,6 +124,9 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # 2. Dry run changes nothing and reports incoming links and code mentions.
     man = os.path.join(tmp, "a-moves.json")
+    code, text = run(MOVE, t1, moves, "--manifest", man, "--incoming", str(missing), "--apply")
+    expect(code != 0 and "cannot inspect incoming links" in text and not os.path.exists(man)
+           and os.path.isfile(os.path.join(t1, "branch", "gate.md")), "unknown incoming scope stops the move before applying")
     before = {p: open(os.path.join(t1, p), "rb").read() for p in ("research.md", "branch/gate.md")}
     code, text = run(MOVE, t1, moves, "--manifest", man, "--incoming", ws)
     m = json.load(open(man, encoding="utf-8"))
@@ -145,11 +176,15 @@ with tempfile.TemporaryDirectory() as tmp:
     t2 = build(os.path.join(tmp, "b"))
     ws2 = os.path.join(tmp, "b", "knowledge")
     man2 = os.path.join(tmp, "b-moves.json")
+    original_index = Path(ws2, "index.md").read_bytes()
     code, text = run(MOVE, t2, moves, "--manifest", man2, "--incoming", ws2, "--rewrite-incoming", "--apply")
     k = open(os.path.join(ws2, "index.md"), encoding="utf-8").read()
     expect(code == 0 and "../topics/fam/branch/notes/gate.md#the-gate" in k, "incoming link rewritten on request")
+    saved = list(Path(tmp, "b-moves-backup", "before", "_outside").rglob("index.md"))
+    expect(len(saved) == 1 and saved[0].read_bytes() == original_index, "external backup retains the original bytes")
     code, kinds, rep, text = check(t2, ws2)
-    expect(not any(x[0].startswith("incoming") for x in kinds), "no incoming problems after the rewrite")
+    expect(rep["stats"]["incoming_links"] == 2 and not any(x[0].startswith("incoming") for x in kinds),
+           "both incoming links resolve after the rewrite")
 
     # 5. Unsafe moves are refused.
     for line, why in [("reports/r1/before/research.md\tnotes/x.md\t", "a frozen source"),
@@ -186,6 +221,8 @@ with tempfile.TemporaryDirectory() as tmp:
                not os.path.exists(os.path.splitext(duplicate_manifest)[0] + "-backup"),
                f"{mode} duplicate refusal preserves any manifest and creates no backup")
 
+
+def check_symlinks(tmp, source_bytes, prior_manifest):
     # 7. Symlinks cannot turn an inside source or destination into an outside path.
     symlink_topic = os.path.join(tmp, "symlink-topic")
     outside = os.path.join(tmp, "outside")
@@ -196,7 +233,13 @@ with tempfile.TemporaryDirectory() as tmp:
     open(inside_source, "wb").write(source_bytes)
     outside_bytes = b"# Outside evidence\n"
     open(outside_source, "wb").write(outside_bytes)
-    os.symlink(outside, os.path.join(symlink_topic, "escape"), target_is_directory=True)
+    try:
+        os.symlink(outside, os.path.join(symlink_topic, "escape"), target_is_directory=True)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            print("SKIP symlink controls: Windows did not grant permission to create a symlink")
+            return
+        raise
     os.symlink(outside_source, os.path.join(symlink_topic, "outside-source.md"))
     os.symlink(os.path.join(outside, "new.md"), os.path.join(symlink_topic, "outside-destination.md"))
     symlink_moves = os.path.join(tmp, "symlink.tsv")
@@ -253,6 +296,9 @@ with tempfile.TemporaryDirectory() as tmp:
                     else not os.path.exists(alias_manifest)) and
                    not os.path.exists(os.path.splitext(alias_manifest)[0] + "-backup"),
                    f"{mode} aliased {collision} refusal preserves any manifest and creates no backup")
+
+with tempfile.TemporaryDirectory() as tmp:
+    check_symlinks(tmp, source_bytes, prior_manifest)
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

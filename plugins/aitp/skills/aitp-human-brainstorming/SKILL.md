@@ -55,16 +55,16 @@ the agreement and is reported at the close.
 | --- | --- |
 | Choosing, changing or stopping a question or branch | The candidates, what each would settle, a recommendation |
 | A consequential method choice: model, approximation, algorithm, convention or route | The options and their consequences, [as below](#make-the-question-answerable) |
-| Cost or irreversibility: a campaign, a cluster submission, an installation, a push, publication, moving other people's files | Memory's [proposal](../aitp-memory/SKILL.md#close-the-task-visibly): purpose, first action, cost and stopping condition |
+| A costly or irreversible action outside the current authorization, such as a campaign, cluster submission, installation, push or publication | Memory's [proposal](../aitp-memory/SKILL.md#close-the-task-visibly) with purpose, first action, cost and stopping condition |
 | A surprise that may change the question: sources that disagree after converting conventions, a failed check, an unexpected number | The evidence side by side, without a forced conclusion, while the investigation continues |
-| A result about to be presented as established in the topic's [story](../aitp-writing/references/story.md) or a manuscript | The claim, its status, its checks and what could still be wrong |
+| Choosing a result as a central claim of the topic's [story](../aitp-writing/references/story.md), a report or a manuscript | The proposed claim, its evidence and conditions, any outstanding objection, and what adopting it would change |
 | Learning, when the researcher asks or is confused | An explanation; any account in their own words is optional and theirs to write |
 | Milestones: closing a branch, revising the story, a paper's novelty, venue or authorship | The changed section or the paper's argument |
 
-A first or provisional result still enters the owning note at its true strength without
-waiting, as memory's [write decision](../aitp-memory/SKILL.md#timing-and-recovery) says.
-The researcher's acceptance is needed only before the story or a manuscript presents it
-as established.
+Record a result at the strength supported by its evidence, including while the
+researcher is deciding how to use it. Preserve that strength wherever the result
+appears. Ask about adopting a central claim when the choice is open and the researcher
+has not delegated it. Reuse an agreed narrative decision within its stated scope.
 
 Algorithm choices can be consequential even when the physical equation is unchanged:
 switching a solver or iteration, introducing a truncation, changing the stopping

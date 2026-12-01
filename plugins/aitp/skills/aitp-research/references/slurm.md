@@ -17,9 +17,9 @@ Unless this class of run is already authorized, put the submission to the resear
 making it: the exact command, the run directory, the requested resources with the estimate
 behind them, and the queue limits read from the site now (for example the QOS). Submit on an
 explicit yes; a recommendation that was not refused is not agreement. After submission,
-record the job identity in the run report and the owning Current work entry
-(`waiting on run`), and follow the job with the read commands below rather than by
-resubmitting.
+record the returned job identity in the run report. If the thread now depends on the
+run, link that report from its owning Current work entry and mark it `waiting on run`.
+Follow the submitted job with the read commands below.
 
 Submit the prepared script with `sbatch --parsable job.sbatch` when authorized.
 Keep the returned identity (which can include a cluster suffix). Submission

@@ -41,6 +41,10 @@ must match for a precedent and which can vary. This can be narrower than finding
 the same research result: a derivation, implementation or numerical test may
 already exist inside a paper whose title describes a different problem.
 
+For a prospective central contribution, distinguish the origin of the operation
+from the novelty of its application or physical consequence. A construction
+suggested in conversation can still have a precedent under a different name.
+
 Search for the operation and its mathematical objects as well as its name. Try
 an equivalent formulation or older terminology, using public terms for the query.
 If useful, hold the operation fixed and widen the model or application. Follow a

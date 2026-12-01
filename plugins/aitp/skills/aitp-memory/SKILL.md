@@ -56,9 +56,10 @@ applies the same cycle. Within an ongoing task, reuse the context already recove
 3. Explain what the task should settle; identify the uncertainty and use the needed
    skills within the agreed scope and plan review. Surface unresolved consequential
    algorithm choices before dependent implementation or runs, using
-   [human brainstorming](../aitp-human-brainstorming/SKILL.md). When this is an
-   investigation, the lead starts or resumes the [research team](../aitp-research/references/research-teams.md)
-   here. A member continues its assigned work in that team.
+   [human brainstorming](../aitp-human-brainstorming/SKILL.md). Handle routine local
+   checks directly. For an investigation, assign the work and independent review
+   using the [research team procedure](../aitp-research/references/research-teams.md).
+   A member continues its assigned work in that team.
 4. Read, reason, synthesize or experiment; use [verification](../aitp-verify/SKILL.md)
    before relying on new, changed or disputed consequential claims. Reuse checks that
    still apply.
@@ -402,10 +403,13 @@ create no wrapper merely to satisfy this check.
 
 ## Close the task visibly
 
-At every substantive close or meaningful pause, say in a few lines what is now
-supported, where it was retained, with a link to each changed file, and what the
-evidence warrants next. Complete routine follow-through within the agreement, propose
-the rest, and record agreed directions in the owning thread's Current work entry.
+At a milestone, a stalled inference or before a substantial increase in effort,
+explain in a few lines what the latest evidence changed, what still separates it
+from the original question, and what success on the current route would settle.
+Link the owning passage and decisive evidence. If two routes now answer different
+questions, name the choice and its consequences in terms the researcher can judge.
+Carry out routine follow-through within the agreement. Record the agreed next
+action in the owning Current work entry. An unchanged poll needs no new milestone.
 An unaccepted suggestion stays a labelled seed. "The question is settled; nothing
 further is warranted" is a valid close.
 
@@ -519,10 +523,11 @@ your account of them. Use it, by judgment, when the record must stand on its own
 | The researcher asks | |
 | The researcher asks for a review across sessions, such as "review this week" | Each session's review saw only its own log; an outcome no session recorded, or a record a later session contradicted, shows only across sessions |
 
-Most sessions need it only after a compaction and at the end: each review covers everything
-no earlier review inspected and rechecks the researcher's questions across the whole session,
-so a review between these points rarely finds what the next one would miss. Do not review
-status answers or routine steps. Read-only work is not exempt, but a "do not edit" instruction
+At compaction and handoff, cover gaps in earlier reviews and revisit prior findings and
+claims affected by later evidence. Check the researcher's questions across the session.
+Use the full available interval when prior coverage cannot be established or the researcher requests it.
+Skip routine steps and ordinary status answers unless the requested review includes them.
+Read-only work is not exempt, but a "do not edit" instruction
 turns the corrections into a report. A host reminder or an orchestrating agent may raise the
 same signals; the review does not depend on who starts it.
 
@@ -531,7 +536,9 @@ the reviewer file, and give it the absolute path of your session log (Codex:
 `$CODEX_HOME/sessions/*/*/*/rollout-*-$CODEX_THREAD_ID.jsonl`; Claude Code:
 `~/.claude/projects/*/$CLAUDE_CODE_SESSION_ID.jsonl`) and the signal that prompted the review,
 and nothing else: no summary and no interval, since it finds its own scope in the log. Only
-independent work continues meanwhile.
+independent work continues meanwhile. For a solo-only or unavailable review, hand off the
+evidence and name the uncovered scope. Identify any checks performed by the author as such.
+Substantial main-note restructuring still waits for its independent preservation review.
 
 For a review across sessions, give it the period the researcher named and, oldest first, the
 session logs in that period that worked in the research: Codex rollouts under

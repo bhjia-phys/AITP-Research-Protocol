@@ -17,8 +17,8 @@ their documentation is not part of the topic's notes. Python and conda environme
 The checker reports; it changes nothing and establishes no scientific claim.
 Errors: broken relative links or #anchors in active notes, unresolved incoming links,
 and files at a topic root that placement-rules.json does not admit. Warnings: links
-leaving TOPIC that do not resolve, loose notes at a topic root, a main note without
-Current work or with undated entries (pointer entries to an owning note are exempt), and notes/ files that no main note or README reaches.
+leaving TOPIC that do not resolve, loose notes at a topic root, undated Current work
+list or table entries (owner pointers are exempt), and notes/ files unreachable from the main note or README.
 Frozen copies (a path component "before", or provenance/snapshots) are reported only
 as counts: they keep the link base of the revision they record.
 
@@ -28,6 +28,9 @@ Standard library only; Python 3.8 or later.
 import argparse, fnmatch, json, os, re, sys, unicodedata, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from topic_layout import current_entries, material_dirs
+
 RULES = os.path.normpath(os.path.join(HERE, "..", "..", "..", "assets", "placement-rules.json"))
 
 LINK = re.compile(r"(!?)\[(?:[^\[\]]|\[[^\[\]]*\])*\]\((<[^>]*>|[^)\s]+)((?:\s+\"[^\"]*\"|\s+'[^']*')?)\)")
@@ -183,9 +186,7 @@ def main():
     rules = json.load(open(a.rules, encoding="utf-8"))
     allow_names = set(rules["root"]["allowNames"])
     allow_ext = set(rules["root"]["allowExtensions"])
-    study_dirs = (set(rules.get("freeDirs", []))
-                  | set(rules["topLevel"].get("canonical", []))
-                  | set(rules["topLevel"].get("legacy", [])))
+    study_dirs = material_dirs(rules)
     rep = Report()
     stats = {"active_markdown": 0, "frozen_markdown": 0, "links": 0, "external_links": 0,
              "frozen_unresolved": 0, "incoming_links": 0}
@@ -224,6 +225,9 @@ def main():
     # 2. Incoming links from the named workspaces.
     for w in a.workspace:
         w = os.path.abspath(w)
+        if not os.path.isdir(w):
+            rep.add("error", "missing-workspace", w, "cannot inspect incoming links from this folder")
+            continue
         for p in walk_md(w, []):
             if p == root or p.startswith(root + os.sep):
                 continue
@@ -253,11 +257,13 @@ def main():
         rel = os.path.relpath(p, root).replace("\\", "/")
         if os.path.basename(p) == "research.md" and not is_frozen(rel):
             mains.append(p)
+    stats["study_notes"] = 0
     for m in mains:
         troot = os.path.dirname(m)
         trel = os.path.relpath(troot, root).replace("\\", "/")
         parts = [] if trel == "." else trel.split("/")
         if any(x in study_dirs for x in parts):
+            stats["study_notes"] += 1
             rep.add("info", "study-note", trel + "/research.md",
                     "study note inside a material or run folder; live main-note rules not applied")
             continue
@@ -276,18 +282,17 @@ def main():
         sec = re.search(r"^## Current work[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         mrel = os.path.relpath(m, root).replace("\\", "/")
         if not sec:
-            rep.add("warning", "no-current-work", mrel, "no '## Current work' section (fine only if no thread continues)")
+            rep.add("info", "no-current-work", mrel, "no Current work section; confirm that no thread continues")
         else:
             body = sec.group(1)
-            start = sec.start(1)
-            for e in re.finditer(r"^- (.*?)(?=^- |^\S|\Z)", body, re.M | re.S):
-                first_line = e.group(1).split("\n")[0]
+            start_line = line_of(text, sec.start(1))
+            for offset, entry in current_entries(body.splitlines()):
+                first_line = entry.splitlines()[0]
                 if POINTER.search(first_line):  # a pointer entry names its owner and needs no date
                     continue
-                if not DATE.search(e.group(1)):
-                    first = e.group(1).strip().split("\n")[0][:70]
-                    rep.add("warning", "undated-entry", f"{mrel}:{line_of(text, start + e.start())}",
-                            f"Current work entry without a date or 'change date unrecorded': {first}")
+                if not DATE.search(entry):
+                    rep.add("warning", "undated-entry", f"{mrel}:{start_line + offset}",
+                            f"Current work entry without a date or 'change date unrecorded': {first_line[:70]}")
         ndir = os.path.join(troot, "notes")
         if os.path.isdir(ndir):
             starts = [x for x in (m, os.path.join(troot, "README.md")) if os.path.exists(x)]
@@ -308,11 +313,16 @@ def main():
                     rep.add("warning", "unreached-note", os.path.relpath(fp, root),
                             "not reached from this topic's research.md or README.md")
 
-    stats["main_notes"] = len(mains)
+    stats["main_notes"] = len(mains) - stats["study_notes"]
+    if not os.path.isdir(root):
+        rep.add("error", "missing-topic", root, "topic folder does not exist")
+    elif not stats["main_notes"]:
+        level = "warning" if os.listdir(root) else "error"
+        rep.add(level, "no-main-note", root, "no live research.md inspected; check the scope or read the established main account")
     stats["nested_repositories_skipped"] = sum(1 for x in SKIPPED_REPOS if x.startswith(root + os.sep))
     errors, warnings = rep.count("error"), rep.count("warning")
     print(f"topic: {root}")
-    print("main notes {main_notes}; active Markdown {active_markdown}; frozen {frozen_markdown}; "
+    print("main notes {main_notes}; study notes {study_notes}; active Markdown {active_markdown}; frozen {frozen_markdown}; "
           "links {links}; leaving the topic {external_links}; incoming {incoming_links}; "
           "frozen unresolved (not repaired) {frozen_unresolved}; nested repositories skipped "
           "{nested_repositories_skipped}".format(**stats))

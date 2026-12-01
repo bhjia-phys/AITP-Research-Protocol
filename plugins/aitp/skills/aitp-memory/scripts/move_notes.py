@@ -209,6 +209,8 @@ def main():
     incoming = []
     for w in a.incoming:
         w = os.path.abspath(w)
+        if not os.path.isdir(w):
+            sys.exit(f"refused: cannot inspect incoming links from {w}")
         for p in md_files(w):
             if p.startswith(root + os.sep) or is_frozen(os.path.relpath(p, w)):
                 continue
@@ -281,8 +283,14 @@ def main():
         sys.exit(f"refused: backup folder exists {bdir}")
     touched = set(M) | set(plan)
     for p in touched:
-        key = os.path.relpath(p, root) if p.startswith(root + os.sep) else "_outside/" + p.lstrip("/")
+        if p.startswith(root + os.sep):
+            key = os.path.relpath(p, root)
+        else:
+            drive, tail = os.path.splitdrive(p)
+            key = os.path.join("_outside", urllib.parse.quote(drive, safe=""), tail.lstrip(os.sep))
         dst = os.path.join(bdir, key)
+        if os.path.exists(dst):
+            sys.exit(f"refused: two source files map to the same backup path {dst}")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(p, dst)
     man["backup"] = bdir

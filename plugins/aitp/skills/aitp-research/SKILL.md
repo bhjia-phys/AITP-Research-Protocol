@@ -14,11 +14,10 @@ standalone explanation needs no new topic files; what it produces lands as memor
 Keep the present step connected to the question. An exploratory topic may need a
 useful question before a hypothesis; do not invent a thesis to satisfy an outline.
 
-When the agreed task calls for research, the lead must start or resume a real
-[research team](references/research-teams.md) before executing dependent work.
-Choose its topology from the evidence dependencies and assign models by the
-scientific judgment each task requires. A member receiving a bounded assignment
-works within the team already started by its lead.
+Handle routine derivations and diagnostics within the agreed route directly. For
+an investigation, use the [research team procedure](references/research-teams.md)
+to assign the primary work and independent check. Add workers for distinct tasks
+as the evidence requires. A member continues its assignment in the existing team.
 
 ## Read when
 
@@ -64,6 +63,15 @@ expensive expansion, while recognizing when a small case removes the very
 obstruction being studied. Do not turn this into fixed phases or require a host
 Goal, Research Mode or Action for ordinary work.
 
+Pursue a promising analogy, counterexample or competing mechanism with a bounded
+test inside the agreed scope. Choose a case where its prediction differs from the
+current account. Bring back the distinguishing evidence or the reason the test
+could not decide. If further work would open a separate branch, change the main
+question or exceed the agreed resources, present that choice to the researcher.
+When an unfamiliar construction of uncertain origin becomes a candidate central
+contribution, [trace the operation across fields](methods/literature/aitp-literature/SKILL.md#trace-prior-work-for-a-single-step)
+before relying on its originality. Its physical consequences can be tested meanwhile.
+
 During a sustained branch, especially when prerequisites multiply, ask what
 perfect success of the next step would establish about the original question.
 Separate an error that refinement can control from a missing physical or model
@@ -74,6 +82,14 @@ sharpen a question; state that purpose and when to reassess it. Persistence keep
 the original objective alive, not every unfinished diagnostic on the critical path.
 
 ## Reason and respond to objections
+
+When a derivation first needs an extra assumption, locate the step that failed
+under the original premises. Explain what physical states, fluctuations or limits
+the assumption excludes, whether the model implies it, and what could test or
+weaken it. State what the conditional result contributes to the original question.
+If the added condition already entails the target, the original inference remains
+open. Explore the conditional case within scope; adopting a materially different
+target follows the researcher's agreed or delegated choice.
 
 Distinguish definitions, exact identities, hypotheses, approximations, numerical
 observations and physical interpretations at the point where they matter.

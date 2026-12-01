@@ -116,9 +116,13 @@ done.
 
 ## Commission a second read
 
-For a consequential result or a manuscript, a second read by another model or a fresh
-session adds evidence when the researcher's authorization and the host allow it; it is not
-a required step for every task. Write a reviewer prompt that stands on its own:
+For a consequential claim about to carry a decision, opening, story or manuscript, reuse
+a qualifying independent check or commission one within the researcher's authorization.
+While it is outstanding, the opening may report the candidate result, the checks actually
+performed and what still needs independent review. Dependent conclusions stay provisional.
+A different calculation in the same session can test the physics. Record who did it.
+For a broader document review, choose a second reader when the task warrants it.
+Write a reviewer prompt that stands on its own:
 
 - the reviewer's role and field, the document's intended reader, the files to read with
   their versions, and the question the document must answer;
@@ -137,9 +141,14 @@ scopes separate; neither replaces the process review of what was actually done.
 The [independent reader](../../agents/aitp-reader.md) runs these reads without the
 conversation. In claim mode it receives a claim's statement, conventions and conditions, not
 its derivation, and checks it by its own route: a small explicit case, a limit, or a script it
-runs outside the research tree, chosen so that a plausible wrong formula would fail. Use it
-before a claim enters an opening as established, the story or a manuscript, and when two
-sources disagree. When its verdicts are compared with an expected answer, that answer must
+runs outside the research tree, chosen so that a plausible wrong formula would fail. Require
+this independent check before relying on a consequential claim in the opening, story or
+manuscript, and to resolve a disagreement between sources. A team's earlier review
+qualifies when the reviewer worked from the premises independently of the primary
+derivation and the recorded evidence covers the same claim, inputs, assumptions and scope.
+Cite that check at its owner. Recheck the affected part when a premise or conclusion
+changes. If the reviewer helped construct a correction, obtain an independent check
+of the correction before relying on it. When verdicts are compared with an expected answer, that answer must
 state the full decisive evidence, not only the conclusion; otherwise a reader that reaches
 the right conclusion by a wrong route passes. The main agent writes any check script that is
 kept, beside the claim's derivation, and records the reader's verdict there in one line.
