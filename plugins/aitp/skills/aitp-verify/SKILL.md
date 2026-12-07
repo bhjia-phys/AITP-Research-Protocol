@@ -154,6 +154,11 @@ the right conclusion by a wrong route passes. The main agent writes any check sc
 kept, beside the claim's derivation, and records the reader's verdict there in one line.
 In Codex, which does not load plugin agents, start a subagent with `fork_turns="none"`, tell
 it to follow the reader file, and give it the mode and that mode's inputs only.
+On Gemini hosts with the local OpenAI Codex CLI (such as Google Antigravity), you can
+also commission a cross-model independent claim check or adversarial review via
+[aitp-codex-collaboration](../aitp-codex-collaboration/SKILL.md) using read-only ephemeral
+execution (`-s read-only --ephemeral`, preferring `-p aitp-theory` when configured); give it
+only the claim, conventions and premises when independence is required.
 
 For research notes, the [AITP reviewer](../../agents/aitp-reviewer.md) is a read-only
 second reader that checks whether the record is faithful to the work: complete, sound,

@@ -56,7 +56,7 @@ git show <commit>:<topic>/research.md    # an earlier version, without touching 
 Uncommitted edits are part of the current state; a view of the last commit alone
 misses them. A diff shows which lines changed, not what they mean. Before a
 substantive revision, read the affected argument in the current note as
-[memory's recovery](../SKILL.md#understand-the-whole-note-before-changing-it) requires.
+[memory's recovery](editing-and-recovery.md#whole-note-comprehension-and-link-following) requires.
 A small diff can change an assumption that the whole account depends on.
 
 ## Record a checkpoint only when it is wanted

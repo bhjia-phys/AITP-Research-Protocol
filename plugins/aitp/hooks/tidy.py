@@ -49,8 +49,16 @@ DECISION_CUE = (
     "'waiting on the researcher'. Never record a decision the researcher did not make."
 )
 
-SKIP_DIRS = {"__pycache__", "node_modules", "build", "dist", "before", ".venv", "venv"}
+SKIP_DIRS = {
+    "__pycache__", "node_modules", "build", "dist", "before", ".venv", "venv",
+    "target", "cmake-build-debug", "cmake-build-release", "CMakeFiles", "htmlcov",
+}
 EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
+
+
+def extra_skip_dirs():
+    raw = os.environ.get("AITP_TIDY_SKIP_DIRS", "")
+    return {item.strip() for item in raw.split(",") if item.strip()}
 LIST_MAX = 20
 SCAN_BUDGET_S = 3.0
 STATE_DIR = os.path.join(os.path.expanduser("~"), ".cache", "aitp", "turns")
@@ -92,7 +100,8 @@ def state_file(session):
 
 def skipped(rel):
     parts = rel.split("/")
-    if any(p.startswith(".") or p in SKIP_DIRS for p in parts[:-1]) or parts[-1].startswith("."):
+    skip = SKIP_DIRS | extra_skip_dirs()
+    if any(p.startswith(".") or p in skip for p in parts[:-1]) or parts[-1].startswith("."):
         return True
     if "provenance" in parts and "snapshots" in parts:
         return True
@@ -102,12 +111,13 @@ def skipped(rel):
 def changed_in(topic, since):
     """Files under topic modified after since: (list of rel, complete)."""
     out, t0 = [], time.time()
+    skip = SKIP_DIRS | extra_skip_dirs()
     for dp, dns, fns in os.walk(topic):
         if dp != topic and any(os.path.exists(os.path.join(dp, x)) for x in (".git", "pyvenv.cfg", "conda-meta")):
             dns[:] = []
             continue
         rel_dir = os.path.relpath(dp, topic).replace(os.sep, "/")
-        dns[:] = [d for d in dns if not d.startswith(".") and d not in SKIP_DIRS
+        dns[:] = [d for d in dns if not d.startswith(".") and d not in skip
                   and not (d == "snapshots" and rel_dir.split("/")[-1] == "provenance")]
         for fn in fns:
             rel = (fn if rel_dir == "." else rel_dir + "/" + fn)

@@ -10,9 +10,15 @@ benchmark procedures, synthesis across sources, reviewed plans, hand-offs and pa
 work, main and supporting note standards, source-based learning and domain methods,
 beyond the published 1.1.0 release below. Real research examples are pending review.
 
-The optional [Gemini collaboration Skill](skills/aitp-gemini-collaboration/SKILL.md)
-uses a host's Computer Use to consult Gemini about a research step or re-explain a
-difficult passage. It is selectable alongside the core Skills on supporting hosts.
+Two optional cross-model collaboration Skills mirror each other by host:
+[aitp-gemini-collaboration](skills/aitp-gemini-collaboration/SKILL.md) uses a GPT
+or Claude host's Computer Use to consult Gemini about a research step or re-explain
+a difficult passage;
+[aitp-codex-collaboration](skills/aitp-codex-collaboration/SKILL.md) lets a Gemini
+host (such as Google Antigravity) delegate independent formula checks, adversarial
+reviews and bounded coding or numerical work to the local OpenAI Codex CLI
+(`codex exec`) in the background while keeping AITP note ownership in the lead
+session.
 
 Install the versioned release in **Hakimi** with:
 

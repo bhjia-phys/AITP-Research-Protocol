@@ -20,9 +20,14 @@ helps resolve research intent and consequential choices;
 adapts explanations to the researcher's conceptual needs and feedback. Neither
 adds a mandatory interview, phase or document.
 
+Two optional cross-model collaboration Skills mirror each other by host:
 [aitp-gemini-collaboration](plugins/aitp/skills/aitp-gemini-collaboration/SKILL.md)
-adds an optional second read through the user's Gemini web session. It helps check
-a research step or rebuild a difficult explanation when the host has Computer Use.
+adds a second read through the user's Gemini web session when a GPT or Claude host
+has Computer Use, while
+[aitp-codex-collaboration](plugins/aitp/skills/aitp-codex-collaboration/SKILL.md)
+lets a Gemini host (such as Google Antigravity) delegate background formula checks,
+adversarial derivation reviews and bounded coding or numerical work to the local
+OpenAI Codex CLI (`codex exec`) while keeping note ownership in the lead session.
 
 A separate **AITP taste** component and further extensions remain to be designed.
 The dedicated writing Skill replaces the former `witten-style-theory-note`

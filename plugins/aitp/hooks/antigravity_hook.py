@@ -47,28 +47,42 @@ def resolve_cwd(event):
     return os.getcwd()
 
 
-def latest_user_step_key(transcript_path):
+def latest_turn_markers(transcript_path):
+    """Return (user_key, wakeup_key) from an Antigravity transcript.
+
+    wakeup_key is only populated when a SYSTEM_MESSAGE arrives after the latest
+    USER_INPUT step (such as a completed background Codex command waking the
+    session after the previous turn already finished).
+    """
     if not isinstance(transcript_path, str) or not transcript_path:
-        return None
-    last_step = None
+        return None, None
+    last_user = None
+    last_wakeup = None
     try:
         with open(transcript_path, encoding="utf-8", errors="replace") as fh:
             for record in tidy.transcript_records(fh):
-                if record.get("type") == "USER_INPUT" and record.get("source") in (None, "USER_EXPLICIT"):
-                    step_idx = record.get("step_index")
+                kind = record.get("type")
+                step_idx = record.get("step_index")
+                ts = record.get("created_at")
+                if kind == "USER_INPUT" and record.get("source") in (None, "USER_EXPLICIT"):
                     if step_idx is not None:
-                        last_step = f"step:{step_idx}"
-                    elif record.get("created_at"):
-                        last_step = f"ts:{record['created_at']}"
+                        last_user = f"step:{step_idx}"
+                    elif ts:
+                        last_user = f"ts:{ts}"
+                    last_wakeup = None
+                elif kind == "SYSTEM_MESSAGE" and record.get("source") == "SYSTEM":
+                    if step_idx is not None:
+                        last_wakeup = f"wakeup:step:{step_idx}"
+                    elif ts:
+                        last_wakeup = f"wakeup:ts:{ts}"
     except OSError:
-        return None
-    return last_step
+        return None, None
+    return last_user, last_wakeup
 
 
-def resolve_turn_key(event):
-    step_key = latest_user_step_key(event.get("transcriptPath"))
-    if step_key:
-        return step_key
+def resolve_user_key(event, user_key):
+    if user_key:
+        return user_key
     initial_steps = event.get("initialNumSteps")
     last_input = str(event.get("lastUserInput") or "")
     digest = hashlib.sha1(last_input.encode("utf-8")).hexdigest()[:12]
@@ -95,18 +109,32 @@ def handle_pre_invocation(event):
     cwd = resolve_cwd(event)
     codex_event = {"session_id": session_id, "cwd": cwd}
     previous = tidy.load_state(codex_event)
-    turn_key = resolve_turn_key(event)
+    raw_user_key, wakeup_key = latest_turn_markers(event.get("transcriptPath"))
+    user_key = resolve_user_key(event, raw_user_key)
+
+    # Detect a post-turn background wakeup (e.g., a completed background Codex job)
+    # without resetting start on mid-turn system messages.
+    is_wakeup = (
+        bool(previous.get("turn_ended"))
+        and bool(wakeup_key)
+        and previous.get("user_key", previous.get("turn_key")) == user_key
+        and previous.get("turn_key") != wakeup_key
+    )
+    turn_key = wakeup_key if is_wakeup else user_key
 
     # PreInvocation fires before every model call in a tool-call loop.
-    # Only run turn-start bookkeeping and cues once per user turn.
+    # Only run turn-start bookkeeping and cues once per user turn or wakeup turn.
     if previous.get("turn_key") == turn_key:
         emit({})
         return 0
 
+    start_ts = (previous.get("stop_time") or time.time()) if is_wakeup else time.time()
     tidy.save_state(codex_event, {
-        "start": time.time(),
+        "start": start_ts,
         "cwd": cwd,
         "turn_key": turn_key,
+        "user_key": user_key,
+        "turn_ended": False,
     })
 
     if os.environ.get("AITP_TIDY", "").lower() not in ("off", "0", "false"):
@@ -171,6 +199,12 @@ def handle_stop(event):
     if isinstance(out, dict) and out.get("decision") == "block" and out.get("reason"):
         emit({"decision": "continue", "reason": out["reason"]})
         return 0
+
+    state = tidy.load_state(codex_event)
+    if state:
+        state["turn_ended"] = True
+        state["stop_time"] = time.time()
+        tidy.save_state(codex_event, state)
 
     emit({})
     return 0

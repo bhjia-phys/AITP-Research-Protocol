@@ -19,6 +19,7 @@ DEFAULT_DEST = os.path.join(os.path.expanduser("~"), ".gemini", "config", "plugi
 
 COPY_DIRS = ("skills", "assets", "examples", "hooks")
 COPY_FILES = ("plugin.json", "hooks.json", "README.md")
+DEFAULT_EXCLUDED_SKILLS = ("aitp-gemini-collaboration",)
 
 # Mapping from Claude/Codex agent tool names used in plugins/aitp/agents/*.md
 # to Antigravity native tool names (read-only + shell, never write/edit).
@@ -86,7 +87,7 @@ def adapt_hooks_json(path, python_cmd):
         fh.write("\n")
 
 
-def install(dest, python_cmd, no_hooks=False):
+def install(dest, python_cmd, no_hooks=False, include_gemini_collaboration=False):
     if not os.path.isfile(os.path.join(SOURCE_PLUGIN, "plugin.json")):
         raise SystemExit(f"Source plugin manifest not found under {SOURCE_PLUGIN}")
 
@@ -98,6 +99,12 @@ def install(dest, python_cmd, no_hooks=False):
         if os.path.isdir(dst_dir):
             shutil.rmtree(dst_dir)
         shutil.copytree(src_dir, dst_dir, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+
+    if not include_gemini_collaboration:
+        for skill_name in DEFAULT_EXCLUDED_SKILLS:
+            excluded_dir = os.path.join(dest, "skills", skill_name)
+            if os.path.isdir(excluded_dir):
+                shutil.rmtree(excluded_dir)
 
     # Remove Claude/Codex hooks/hooks.json from the installed Antigravity copy.
     legacy_hooks = os.path.join(dest, "hooks", "hooks.json")
@@ -165,8 +172,18 @@ def main(argv=None):
         action="store_true",
         help="Install skills and agents without hooks.json",
     )
+    parser.add_argument(
+        "--include-gemini-collaboration",
+        action="store_true",
+        help="Also install the Codex/Claude-host aitp-gemini-collaboration Skill",
+    )
     args = parser.parse_args(argv)
-    install(os.path.abspath(os.path.expanduser(args.dest)), args.python_cmd, no_hooks=args.no_hooks)
+    install(
+        os.path.abspath(os.path.expanduser(args.dest)),
+        args.python_cmd,
+        no_hooks=args.no_hooks,
+        include_gemini_collaboration=args.include_gemini_collaboration,
+    )
     return 0
 
 

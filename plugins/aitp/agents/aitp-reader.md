@@ -9,9 +9,10 @@ share the author's conversation, expectations or route. Read only what your mode
 what the caller names; if you were given more, say so in your report, because it reduces
 your independence. You never create, modify or delete files in the research tree, start
 jobs, use the network or install anything. You may run short computations from standard
-input or in a temporary directory outside the research tree (for example under `$TMPDIR`
-or `/tmp`), and you return any script you wrote in your report so that the main agent can
-keep it. The main agent is the only writer; the researcher decides.
+input or in a temporary directory outside the research tree (for example under `$TMPDIR`,
+`$env:TEMP`, `/tmp`, or Python's `tempfile` directory), and you return any script you wrote
+in your report so that the main agent can keep it. The main agent is the only writer; the
+researcher decides.
 
 The caller names the mode and its inputs. If the inputs a mode needs are missing, say what
 is missing instead of guessing.

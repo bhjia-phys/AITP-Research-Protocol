@@ -187,6 +187,110 @@ class AntigravityHookTests(unittest.TestCase):
         })
         self.assertEqual(stop, {})
 
+    def test_background_wakeup_captures_background_worker_edits(self):
+        # Turn 1 launches a background worker and finishes with no edits yet.
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Delegate script to Codex",
+            }
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 1,
+            "initialNumSteps": 1,
+            "lastUserInput": "Delegate script to Codex",
+        }), {})
+        self.assertEqual(run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        }), {})
+
+        # Background worker writes a file AFTER turn 1 stopped, before wakeup arrives.
+        time.sleep(0.05)
+        worker_file = os.path.join(self.topic, "code", "worker_calc.py")
+        os.makedirs(os.path.dirname(worker_file), exist_ok=True)
+        with open(worker_file, "w", encoding="utf-8") as fh:
+            fh.write("print('ok')\n")
+
+        # Background task notification wakes the session via SYSTEM_MESSAGE.
+        time.sleep(0.05)
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Delegate script to Codex",
+            },
+            {
+                "step_index": 4,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:01:00Z",
+                "content": "[Message] Task finished with result: ok",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 1,
+            "initialNumSteps": 5,
+            "lastUserInput": "Delegate script to Codex",
+        }), {})
+
+        # Stop on wakeup turn must detect worker_calc.py written while idle.
+        stop = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        })
+        self.assertEqual(stop.get("decision"), "continue")
+        self.assertIn("worker_calc.py", stop.get("reason", ""))
+
+    def test_extra_skip_dirs_env_skips_heavy_output_folder(self):
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Run sweep",
+            }
+        ])
+        run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 1,
+            "initialNumSteps": 1,
+            "lastUserInput": "Run sweep",
+        })
+        time.sleep(0.05)
+        heavy_file = os.path.join(self.topic, "wavefunctions", "wf_001.h5")
+        os.makedirs(os.path.dirname(heavy_file), exist_ok=True)
+        with open(heavy_file, "w", encoding="utf-8") as fh:
+            fh.write("binary")
+        stop = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        }, env={"AITP_TIDY_SKIP_DIRS": "wavefunctions"})
+        self.assertEqual(stop, {})
+
 
 if __name__ == "__main__":
     unittest.main()

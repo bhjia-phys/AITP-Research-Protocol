@@ -22,7 +22,9 @@ python scripts/install-antigravity.py
 By default this installs into `~/.gemini/config/plugins/aitp/` (`%USERPROFILE%\.gemini\config\plugins\aitp\`
 on Windows):
 
-- Copies `plugin.json`, `skills/`, `assets/`, `examples/`, `hooks/` and `README.md`.
+- Copies `plugin.json`, `skills/` (excluding the Codex/Claude-host-only
+  `aitp-gemini-collaboration` Skill unless `--include-gemini-collaboration` is
+  passed), `assets/`, `examples/`, `hooks/` and `README.md`.
 - Adapts the installed copies of `agents/aitp-reader.md` and `agents/aitp-reviewer.md`
   to Antigravity's native subagent frontmatter (`subagent: true`, `mainAgent: false`,
   `tools: [read_file, run_command, manage_task]`) without modifying the repository files.
@@ -36,9 +38,11 @@ page. Installation does not rewrite research notes or grant command permissions.
 
 ## Skills, subagents and hooks
 
-- **Skills:** Antigravity discovers the eight top-level Skills under `skills/`
+- **Skills:** Antigravity discovers the eight top-level Skills installed under `skills/`
   (`aitp-memory`, `aitp-research`, `aitp-verify`, `aitp-writing`, `aitp-distill`,
-  `aitp-human-brainstorming`, `aitp-human-learning` and `aitp-gemini-collaboration`).
+  `aitp-human-brainstorming`, `aitp-human-learning` and `aitp-codex-collaboration`).
+  The Codex/Claude-host-only `aitp-gemini-collaboration` Skill remains in the shared
+  repository for other hosts and is omitted by default on Antigravity install.
   Nested domain methods under `skills/aitp-research/methods/` stay at their canonical
   paths and are reached through relative links from `aitp-research` and `aitp-writing`.
 - **Subagents:** `aitp-reader` and `aitp-reviewer` are exposed as read-only subagents
@@ -49,15 +53,19 @@ page. Installation does not rewrite research notes or grant command permissions.
   - `SessionStart` injects [session-start.txt](../plugins/aitp/hooks/session-start.txt)
     as a system message.
   - `PreInvocation` tracks the user-turn boundary via the latest `USER_INPUT` step in
-    `transcriptPath` (falling back to `initialNumSteps`), so `tidy.py` turn-start
-    bookkeeping, `Decision needed:` follow-up cues and daily over-budget consolidation
-    offers run once per user turn rather than on every tool-loop model call.
+    `transcriptPath` (falling back to `initialNumSteps`), and detects post-turn
+    background-task wakeups (`SYSTEM_MESSAGE` arriving after a completed turn) so
+    files edited by background Codex workers are captured without resetting state on
+    mid-turn system messages. `tidy.py` turn-start bookkeeping, `Decision needed:`
+    follow-up cues and daily over-budget consolidation offers run once per turn.
   - `Stop` runs [tidy.py](../plugins/aitp/hooks/tidy.py) on normal turn completion
     (`terminationReason == "NO_TOOL_CALL"`), parses Antigravity `write_file`/`edit_file`
     tool calls and `Decision needed:` lines from `transcript.jsonl`, maps Antigravity's
     `continuationActive` to `stop_hook_active`, and translates `{"decision": "block"}`
     to Antigravity's `{"decision": "continue", "reason": ...}`.
-  - Set `AITP_TIDY=off` (or reinstall with `--no-hooks`) to disable the tidy hooks.
+  - Set `AITP_TIDY=off` (or reinstall with `--no-hooks`) to disable the tidy hooks,
+    and optionally set comma-separated `AITP_TIDY_SKIP_DIRS` to skip heavy local
+    output directories during `Stop` scans.
 
 ## Platform differences
 
@@ -77,6 +85,7 @@ Run the standard-library test suites from the repository root or installed plugi
 ```sh
 python plugins/aitp/hooks/test_tidy.py
 python plugins/aitp/hooks/test_antigravity_hook.py
+python scripts/test_install_antigravity.py
 ```
 
 And check a direct `SessionStart` invocation from `plugins/aitp/`:

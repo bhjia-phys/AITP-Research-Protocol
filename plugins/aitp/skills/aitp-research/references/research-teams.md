@@ -80,7 +80,11 @@ and a distinct route, before integrating the claim.
 Escalate on a failed control, unexplained disagreement or a change of physical
 regime. Give a stronger reasoner the failing evidence and ask for a discriminating
 test before expanding the run. Map these recommendations to the models and
-effort settings the host actually exposes. When settings are inherited or unknown,
+effort settings the host actually exposes. On Gemini hosts with the local Codex CLI
+(such as Google Antigravity), [aitp-codex-collaboration](../../aitp-codex-collaboration/SKILL.md)
+maps the two main worker tiers cleanly via optional local Codex profiles (`-p aitp-theory`
+for independent derivation checks and adversarial reviews; `-p aitp-code` for bounded
+implementation and benchmark scripts). When settings are inherited or unknown,
 say so. Independence comes from separately obtained evidence and can be achieved
 with the same model. Where capability is insufficient for a contested claim, leave
 it open. Model tiers are allocation guidance, not measured accuracy guarantees.
