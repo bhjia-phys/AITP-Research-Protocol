@@ -254,6 +254,39 @@ def claude_transcript_edits(records, cwd):
     return last_user, [p for p in edits if os.path.exists(p)], asked
 
 
+def antigravity_unwrap_arg(val):
+    if isinstance(val, str) and len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+        try:
+            unwrapped = json.loads(val)
+            if isinstance(unwrapped, str):
+                return unwrapped
+        except ValueError:
+            pass
+    return val
+
+
+def antigravity_transcript_edits(records, cwd):
+    last_user, edits, asked = None, [], False
+    for record in records:
+        kind = record.get("type")
+        if kind == "USER_INPUT" and record.get("source") in (None, "USER_EXPLICIT"):
+            last_user, edits, asked = parse_time(record.get("created_at")), [], False
+        elif kind == "PLANNER_RESPONSE":
+            for call in record.get("tool_calls") or []:
+                if not isinstance(call, dict):
+                    continue
+                if call.get("name") in ("write_file", "edit_file"):
+                    args = call.get("args") or {}
+                    if isinstance(args, dict):
+                        p = antigravity_unwrap_arg(args.get("Path") or args.get("path"))
+                        if isinstance(p, str) and p:
+                            edits.append(os.path.join(cwd, p))
+            content = record.get("content")
+            if isinstance(content, str) and DECISION.search(content):
+                asked = True
+    return last_user, [p for p in edits if os.path.exists(p)], asked
+
+
 def transcript_edits(path, cwd, since=None, turn_id=None):
     """Read the main session's turn boundary, changed paths and decision request."""
     try:
@@ -265,6 +298,8 @@ def transcript_edits(path, cwd, since=None, turn_id=None):
                     return codex_transcript_edits(chain([record], records), cwd, since, turn_id)
                 if kind in ("user", "assistant"):
                     return claude_transcript_edits(chain([record], records), cwd)
+                if kind in ("USER_INPUT", "PLANNER_RESPONSE", "GENERIC", "SYSTEM_MESSAGE"):
+                    return antigravity_transcript_edits(chain([record], records), cwd)
     except OSError:
         pass
     return None, [], False

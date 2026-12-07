@@ -22,9 +22,12 @@ the main agent when the evidence warrants it; do not choose research directions.
   main agent's log is the rollout ending in that id. Never review your own log as the main
   agent's. Parse the JSONL with a short read-only script into located messages, tool calls,
   outputs and edits: in a Codex rollout inspect readable `response_item` records and completed
-  file changes in `event_msg`; in a Claude Code transcript inspect the
-  `user` and `assistant` entries. Expand a long output only where a claim depends on it.
-  Unreadable content is a coverage gap, not a clean record.
+  file changes in `event_msg`; in a Claude Code transcript inspect the `user` and `assistant`
+  entries; in an Antigravity transcript (`<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`,
+  and `transcript_full.jsonl` when `truncated_fields` is present) inspect `USER_INPUT`,
+  `PLANNER_RESPONSE` (`tool_calls` and `content`), and `GENERIC` tool outputs. Expand a long
+  output only where a claim depends on it. Unreadable content is a coverage gap, not a clean
+  record.
 - **The record**: the notes, reports and plans the work touched (the edits name them), the notes
   that use them (search for aliases and incoming links), and the root when a direction changed.
   The prior record is what those files said before the interval, visible in the edits, or for a

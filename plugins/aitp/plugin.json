@@ -1,0 +1,19 @@
+{
+  "name": "aitp",
+  "displayName": "AITP",
+  "version": "1.4.4-dev.1+antigravity.20261207",
+  "description": "Physics research around a research.md backbone: aitp-memory runs one research cycle; research, verify, writing, learning, brainstorming and distill grow the root, topic and branch notes.",
+  "author": {
+    "name": "Bohan Jia"
+  },
+  "homepage": "https://github.com/bhjia-phys/AITP-Research-Protocol",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bhjia-phys/AITP-Research-Protocol"
+  },
+  "suggestedPrompts": [
+    "Use aitp-memory and its research cycle for this research topic or discussion.",
+    "Tell me where this topic stands and which of its threads are live.",
+    "Check this derivation, number or reference with aitp-verify before we rely on it."
+  ]
+}

@@ -72,6 +72,20 @@ Claude-specific hooks do not execute merely because the Skills are installed in 
 Research workbench and context plugins are separate capabilities, installed only when
 their own DSH bundle is wanted.
 
+For **Google Antigravity**, install from the repository root:
+
+```sh
+python3 scripts/install-antigravity.py   # macOS / Linux
+python scripts/install-antigravity.py    # Windows
+```
+
+Antigravity uses the native root [`plugin.json`](plugin.json) and [`hooks.json`](hooks.json)
+(bridged via [`hooks/antigravity_hook.py`](hooks/antigravity_hook.py)) alongside the same
+`skills/` and `assets/` tree. The installer copies the bundle to
+`~/.gemini/config/plugins/aitp/`, adapts the installed copies of `agents/aitp-reader.md` and
+`agents/aitp-reviewer.md` to Antigravity's subagent schema, and configures the host Python
+command in `hooks.json`. See the [Antigravity guide](../../docs/antigravity.md) for details.
+
 Start a new host thread after installation.
 
 
@@ -318,7 +332,11 @@ source `compact` after an automatic compaction and pass its output to the model
 One optional end-of-reply check, [tidy.py](hooks/tidy.py), uses two hooks.
 `UserPromptSubmit` records when a reply begins. `Stop` lists the files that reply changed:
 files in the session's topic modified since then (including subagents' work), plus
-cross-topic paths from Claude file-edit calls or Codex completed patch records.
+cross-topic paths from Claude file-edit calls, Codex completed patch records, or Antigravity
+`write_file`/`edit_file` transcript entries. In Antigravity, root [`hooks.json`](hooks.json)
+bridges `SessionStart`, once-per-turn `PreInvocation`, and `Stop` through
+[antigravity_hook.py](hooks/antigravity_hook.py) (`post-compact.txt` is not auto-triggered
+because Antigravity has no `compact` matcher).
 Shell writes outside the session's topic need a separate check when the host supplies
 no changed paths. When changes are found, it asks once for a
 [check](skills/aitp-memory/references/tidy.md) that each is in its home and linked from the

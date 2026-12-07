@@ -1,0 +1,27 @@
+{
+  "aitp-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 hooks/antigravity_hook.py --session-start",
+        "timeout": 5
+      }
+    ]
+  },
+  "aitp-tidy": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 hooks/antigravity_hook.py --pre-invocation",
+        "timeout": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 hooks/antigravity_hook.py --stop",
+        "timeout": 10
+      }
+    ]
+  }
+}

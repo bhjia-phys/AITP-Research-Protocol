@@ -194,6 +194,18 @@ Claude support is in this checkout, not the published `v1.1.0` release.
 The [Claude Code guide](docs/claude-code.md) explains the shared Skill layout,
 natural-language use, verification and updates.
 
+For **Google Antigravity**, install from this repository root:
+
+```sh
+python3 scripts/install-antigravity.py   # macOS / Linux
+python scripts/install-antigravity.py    # Windows
+```
+
+This installs `plugins/aitp` into `~/.gemini/config/plugins/aitp/` with Antigravity's
+native `plugin.json`, adapted read-only subagents (`aitp-reader`, `aitp-reviewer`) and
+lifecycle `hooks.json` (`SessionStart`, once-per-turn `PreInvocation`, and `Stop`).
+See the [Antigravity guide](docs/antigravity.md) for layout, hooks and platform notes.
+
 Start a new host thread after installation. The attached
 [plugin ZIP](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip)
 contains an `aitp/` folder with its manifests, Skills, example and license.
