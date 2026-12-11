@@ -275,13 +275,18 @@ def antigravity_unwrap_arg(val):
     return val
 
 
-def antigravity_transcript_edits(records, cwd):
+def antigravity_transcript_edits(records, cwd, since_step=None):
     last_user, edits, asked = None, [], False
     for record in records:
         kind = record.get("type")
+        step_idx = record.get("step_index")
         if kind == "USER_INPUT" and record.get("source") in (None, "USER_EXPLICIT"):
             last_user, edits, asked = parse_time(record.get("created_at")), [], False
-        elif kind == "PLANNER_RESPONSE":
+            continue
+        if (since_step is not None and isinstance(step_idx, int)
+                and not isinstance(step_idx, bool) and step_idx <= since_step):
+            continue
+        if kind == "PLANNER_RESPONSE":
             for call in record.get("tool_calls") or []:
                 if not isinstance(call, dict):
                     continue
@@ -297,7 +302,7 @@ def antigravity_transcript_edits(records, cwd):
     return last_user, [p for p in edits if os.path.exists(p)], asked
 
 
-def transcript_edits(path, cwd, since=None, turn_id=None):
+def transcript_edits(path, cwd, since=None, turn_id=None, since_step=None):
     """Read the main session's turn boundary, changed paths and decision request."""
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
@@ -309,7 +314,7 @@ def transcript_edits(path, cwd, since=None, turn_id=None):
                 if kind in ("user", "assistant"):
                     return claude_transcript_edits(chain([record], records), cwd)
                 if kind in ("USER_INPUT", "PLANNER_RESPONSE", "GENERIC", "SYSTEM_MESSAGE"):
-                    return antigravity_transcript_edits(chain([record], records), cwd)
+                    return antigravity_transcript_edits(chain([record], records), cwd, since_step=since_step)
     except OSError:
         pass
     return None, [], False
@@ -417,9 +422,12 @@ def reply_end(event):
     cwd = event.get("cwd") or os.getcwd()
     state = load_state(event)
     start = state.get("start")
+    since_step = event["since_step"] if "since_step" in event else state.get("since_step")
     t_user, edited, asked = None, [], False
     if event.get("transcript_path"):
-        t_user, edited, asked = transcript_edits(event["transcript_path"], cwd, start, event.get("turn_id"))
+        t_user, edited, asked = transcript_edits(
+            event["transcript_path"], cwd, start, event.get("turn_id"), since_step=since_step
+        )
     asked = asked or bool(DECISION.search(str(event.get("last_assistant_message") or "")))
     if asked and not state.get("decision_asked"):  # recorded on every stop, continuations included
         state["decision_asked"] = True

@@ -291,6 +291,439 @@ class AntigravityHookTests(unittest.TestCase):
         }, env={"AITP_TIDY_SKIP_DIRS": "wavefunctions"})
         self.assertEqual(stop, {})
 
+    def test_stop_does_not_loop_when_continuation_active_is_false(self):
+        note_path = os.path.join(self.topic, "notes", "loop_guard.md")
+        os.makedirs(os.path.dirname(note_path), exist_ok=True)
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Update note",
+            }
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 1,
+            "lastUserInput": "Update note",
+        }), {})
+
+        time.sleep(0.05)
+        with open(note_path, "w", encoding="utf-8") as fh:
+            fh.write("x = 1\n")
+
+        stop1 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+            "fullyIdle": True,
+        })
+        self.assertEqual(stop1.get("decision"), "continue")
+        self.assertIn("loop_guard.md", stop1.get("reason", ""))
+
+        # Simulate Antigravity continuing into the check turn with Stop-hook
+        # system message in transcript, then firing Stop with continuationActive=False.
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Update note",
+            },
+            {
+                "step_index": 2,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:00:03Z",
+                "content": "<SYSTEM_MESSAGE>\nStop hook blocked termination: AITP reply check\n</SYSTEM_MESSAGE>",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 3,
+            "lastUserInput": "Update note",
+        }), {})
+
+        stop2 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+            "fullyIdle": True,
+        })
+        self.assertEqual(stop2, {})
+
+    def test_stop_stays_silent_when_fully_idle_is_false(self):
+        note_path = os.path.join(self.topic, "notes", "note1.md")
+        worker_file = os.path.join(self.topic, "code", "worker_out.py")
+        os.makedirs(os.path.dirname(note_path), exist_ok=True)
+        os.makedirs(os.path.dirname(worker_file), exist_ok=True)
+
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Start background job",
+            }
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 1,
+            "lastUserInput": "Start background job",
+        }), {})
+
+        time.sleep(0.05)
+        with open(note_path, "w", encoding="utf-8") as fh:
+            fh.write("note1\n")
+
+        # Turn stops while background task is still running -> must stay silent.
+        stop1 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+            "fullyIdle": False,
+        })
+        self.assertEqual(stop1, {})
+
+        time.sleep(0.05)
+        with open(worker_file, "w", encoding="utf-8") as fh:
+            fh.write("print('done')\n")
+
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Start background job",
+            },
+            {
+                "step_index": 4,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:01:00Z",
+                "content": "[Message] Background task finished",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 5,
+            "lastUserInput": "Start background job",
+        }), {})
+
+        stop2 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+            "fullyIdle": True,
+        })
+        self.assertEqual(stop2.get("decision"), "continue")
+        self.assertIn("note1.md", stop2.get("reason", ""))
+        self.assertIn("worker_out.py", stop2.get("reason", ""))
+
+        stop3 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": self.topic,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+            "fullyIdle": True,
+        })
+        self.assertEqual(stop3, {})
+
+    def test_wakeup_does_not_re_report_checked_transcript_edits(self):
+        outside = self.tmp.name
+        first_note = os.path.join(self.topic, "notes", "first.md")
+        second_note = os.path.join(self.topic, "notes", "second.md")
+        os.makedirs(os.path.dirname(first_note), exist_ok=True)
+        with open(first_note, "w", encoding="utf-8") as fh:
+            fh.write("first\n")
+
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Write first note",
+            },
+            {
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:00:02Z",
+                "tool_calls": [
+                    {"name": "write_file", "args": {"Path": json.dumps(first_note)}}
+                ],
+                "content": "Wrote first note.",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 1,
+            "lastUserInput": "Write first note",
+        }), {})
+
+        stop1 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        })
+        self.assertEqual(stop1.get("decision"), "continue")
+        self.assertIn("first.md", stop1.get("reason", ""))
+
+        # Architecture check continuation completes and persists stop_step=1.
+        stop2 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        })
+        self.assertEqual(stop2, {})
+
+        # Later background wakeup with NO new edits must stay silent.
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Write first note",
+            },
+            {
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:00:02Z",
+                "tool_calls": [
+                    {"name": "write_file", "args": {"Path": json.dumps(first_note)}}
+                ],
+                "content": "Wrote first note.",
+            },
+            {
+                "step_index": 4,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:01:00Z",
+                "content": "[Message] Background wakeup",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 5,
+            "lastUserInput": "Write first note",
+        }), {})
+        stop3 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        })
+        self.assertEqual(stop3, {})
+
+        # Subsequent wakeup that edits second.md must report ONLY second.md.
+        with open(second_note, "w", encoding="utf-8") as fh:
+            fh.write("second\n")
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Write first note",
+            },
+            {
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:00:02Z",
+                "tool_calls": [
+                    {"name": "write_file", "args": {"Path": json.dumps(first_note)}}
+                ],
+                "content": "Wrote first note.",
+            },
+            {
+                "step_index": 4,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:01:00Z",
+                "content": "[Message] Background wakeup",
+            },
+            {
+                "step_index": 6,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:02:00Z",
+                "content": "[Message] Second wakeup",
+            },
+            {
+                "step_index": 7,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:02:02Z",
+                "tool_calls": [
+                    {"name": "write_file", "args": {"Path": json.dumps(second_note)}}
+                ],
+                "content": "Wrote second note.",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 7,
+            "lastUserInput": "Write first note",
+        }), {})
+        stop4 = run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        })
+        self.assertEqual(stop4.get("decision"), "continue")
+        self.assertIn("second.md", stop4.get("reason", ""))
+        self.assertNotIn("first.md", stop4.get("reason", ""))
+
+    def test_decision_cue_waits_for_next_user_turn_across_background_wakeup(self):
+        outside = self.tmp.name
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Should we keep A?",
+            },
+            {
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:00:02Z",
+                "tool_calls": [],
+                "content": "Options ready.\n\nDecision needed: keep method A or switch to B?",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 1,
+            "lastUserInput": "Should we keep A?",
+        }), {})
+        self.assertEqual(run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        }), {})
+
+        # Background wakeup must NOT consume DECISION_CUE before the user replies.
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Should we keep A?",
+            },
+            {
+                "step_index": 1,
+                "source": "MODEL",
+                "type": "PLANNER_RESPONSE",
+                "created_at": "2026-12-07T10:00:02Z",
+                "tool_calls": [],
+                "content": "Options ready.\n\nDecision needed: keep method A or switch to B?",
+            },
+            {
+                "step_index": 4,
+                "source": "SYSTEM",
+                "type": "SYSTEM_MESSAGE",
+                "created_at": "2026-12-07T10:01:00Z",
+                "content": "[Message] Background task finished",
+            },
+        ])
+        self.assertEqual(run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 5,
+            "lastUserInput": "Should we keep A?",
+        }), {})
+        self.assertEqual(run_hook("--stop", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "terminationReason": "NO_TOOL_CALL",
+            "continuationActive": False,
+        }), {})
+
+        # Next real USER_INPUT receives DECISION_CUE once.
+        self.write_transcript([
+            {
+                "step_index": 0,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:00:00Z",
+                "content": "Should we keep A?",
+            },
+            {
+                "step_index": 6,
+                "source": "USER_EXPLICIT",
+                "type": "USER_INPUT",
+                "created_at": "2026-12-07T10:02:00Z",
+                "content": "Keep A.",
+            },
+        ])
+        next_turn = run_hook("--pre-invocation", {
+            "conversationId": self.conv_id,
+            "cwd": outside,
+            "transcriptPath": self.transcript,
+            "invocationNum": 0,
+            "initialNumSteps": 7,
+            "lastUserInput": "Keep A.",
+        })
+        steps = next_turn.get("injectSteps") or []
+        self.assertEqual(len(steps), 1)
+        self.assertIn("Decision needed:", steps[0]["systemMessage"]["systemMessage"])
+
 
 if __name__ == "__main__":
     unittest.main()
