@@ -6,19 +6,15 @@
 
 Set $m = -2 + \delta$ with $|\delta| \ll 1$ and expand $\mathbf{d}(\mathbf{k}) = (\sin k_x, \sin k_y, m + \cos k_x + \cos k_y)$ for small $k = \sqrt{k_x^2 + k_y^2} \ll 1$:
 $$\mathbf{d}(\mathbf{k}) = \left(k_x,\; k_y,\; \delta - \frac{k^2}{2}\right) + O(k^3).$$
-Keeping the leading linear Dirac cone $\mathbf{d}_0(\mathbf{k}) = (k_x, k_y, \delta)$ (where $v_F = 1$ and $|\mathbf{d}_0| = \sqrt{k^2 + \delta^2}$), the lower-band Berry curvature is
-$$\Omega_{xy}(\mathbf{k}) = \frac{1}{2 |\mathbf{d}_0|^3}\, \mathbf{d}_0 \cdot \left(\partial_{k_x}\mathbf{d}_0 \times \partial_{k_y}\mathbf{d}_0\right).$$
-Since $\partial_{k_x}\mathbf{d}_0 = (1, 0, 0)$ and $\partial_{k_y}\mathbf{d}_0 = (0, 1, 0)$, we have $\partial_{k_x}\mathbf{d}_0 \times \partial_{k_y}\mathbf{d}_0 = (0, 0, 1)$ and therefore
-$$\Omega_{xy}(\mathbf{k}) = \frac{\delta}{2\left(k^2 + \delta^2\right)^{3/2}}.$$
-Notice the sign check: in our FHS sign convention (`loop = <u00|u10><u10|u11><u11|u01><u01|u00>` = $\exp(-i \oint \mathbf{A}\cdot d\mathbf{k}) \approx \exp(-i \Phi_{\text{Berry}})$ for `u` eigenvector of `-|d|`), wait — let us check the sign directly against [`fhs_chern.py`](../code/fhs_chern.py)!
-At $m = -1.95$ ($\delta = +0.05$), the QWZ gap at $\Gamma$ just closed from $m<-2$ ($C=0$) into $m\in(-2,0)$ ($C=-1$), so the $\Gamma$ contribution gives $\Delta C = -1$ (negative Berry flux near $\Gamma$). In [`fhs_chern.py`](../code/fhs_chern.py), `loop = <u00|u10><u10|u11><u11|u01><u01|u00>` uses the bra-first convention $\langle u(\mathbf{k})|u(\mathbf{k}+d\mathbf{k})\rangle \approx 1 + d\mathbf{k}\cdot\langle u|\nabla u\rangle = 1 + i\,d\mathbf{k}\cdot\mathbf{A}$ (with $\mathbf{A} = -i\langle u|\nabla u\rangle$), so $\operatorname{Im}\ln(\text{loop}) = +\oint \mathbf{A}\cdot d\mathbf{k} = -\Omega_{xy}\,dk_x\,dk_y$? Wait: let us keep the exact sign relation explicit:
-In [`fhs_chern.py`](../code/fhs_chern.py), `naive_finite_diff_chern` uses $\Omega = -2\operatorname{Im}\langle\partial_x u|\partial_y u\rangle = \partial_x A_y - \partial_y A_x$ with $A_\mu = i\langle u|\partial_\mu u\rangle$, for which the lower band at $\mathbf{d}_0 = (k_x, k_y, \delta)$ has
-$$\Omega_{\text{lower}}(\mathbf{k}) = -\frac{\delta}{2(k^2 + \delta^2)^{3/2}}.$$
-For $\delta > 0$, $\Omega_{\text{lower}} < 0$, matching $C = -1$ when $m = -1.95$ ($\delta = +0.05$).
+Keeping the leading linear Dirac cone $\mathbf{d}_0(\mathbf{k}) = (k_x, k_y, \delta)$ (where $v_F = 1$ and $|\mathbf{d}_0| = \sqrt{k^2 + \delta^2}$) and using the Berry connection convention $\mathbf{A}(\mathbf{k}) = i\langle u_-(\mathbf{k})|\nabla_{\mathbf{k}} u_-(\mathbf{k})\rangle$ from `naive_finite_diff_chern` ($\Omega_{xy} = \partial_{k_x} A_y - \partial_{k_y} A_x = -2\operatorname{Im}\langle\partial_{k_x} u_- | \partial_{k_y} u_-\rangle$), the lower-band Berry curvature is
+$$\Omega_{xy}(\mathbf{k}) = \frac{1}{2 |\mathbf{d}_0|^3}\, \mathbf{d}_0 \cdot \left(\partial_{k_x}\mathbf{d}_0 \times \partial_{k_y}\mathbf{d}_0\right) = \frac{\delta}{2\left(k^2 + \delta^2\right)^{3/2}}.$$
+Note how the plaquette loop sign in [`fhs_chern.py`](../code/fhs_chern.py) aligns with this convention: each link overlap $\langle u_-(\mathbf{k})|u_-(\mathbf{k}+d\mathbf{k})\rangle \approx 1 - i\,d\mathbf{k}\cdot\mathbf{A}$, so the counterclockwise FHS Wilson-loop phase carries the opposite sign:
+$$\Phi_p = \operatorname{Im}\ln\!\left(\langle u_{00}|u_{10}\rangle\langle u_{10}|u_{11}\rangle\langle u_{11}|u_{01}\rangle\langle u_{01}|u_{00}\rangle\right) \approx -\Omega_{xy}(\mathbf{k})\,\Delta k^2.$$
+For $\delta > 0$ ($m = -1.95$), $\Phi_p < 0$, matching $C_{\text{FHS}} = \frac{1}{2\pi}\sum_p \Phi_p = -1$.
 
 ## 2. Flux enclosed in a disk of radius $R$
 
-Integrating $\Omega_{\text{lower}}(\mathbf{k})$ over $k \in [0, R]$ in polar coordinates:
+Integrating $-\Omega_{xy}(\mathbf{k})$ over $k \in [0, R]$ in polar coordinates:
 $$\Phi_{\text{cone}}(R) = \int_0^R 2\pi k\,dk \left(-\frac{\delta}{2(k^2+\delta^2)^{3/2}}\right) = -\pi\delta \left[ -\frac{1}{\sqrt{k^2+\delta^2}} \right]_0^R = -\pi\operatorname{sgn}(\delta)\left(1 - \frac{|\delta|}{\sqrt{R^2 + \delta^2}}\right).$$
 
 ## 3. Why a coarse plaquette wraps across $\pm\pi$

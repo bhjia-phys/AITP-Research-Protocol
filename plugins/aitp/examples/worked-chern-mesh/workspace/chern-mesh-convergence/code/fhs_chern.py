@@ -28,10 +28,9 @@ def d_vec(kx: float, ky: float, m: float) -> Tuple[float, float, float]:
 def lower_band_state(kx: float, ky: float, m: float) -> Tuple[complex, complex]:
     """Return normalized lower-band eigenvector |u_-(k)> of d(k).sigma.
 
-    Uses the south-pole spinor gauge when dz <= 0 (smooth at dz = -|d|, singular seam
-    as dx, dy -> 0 with dz > 0) and switches patch when dz > 0.999 * |d| only to
-    prevent 0/0 division, leaving an intentional Dirac-string gauge discontinuity in
-    the naive finite-difference derivative while leaving FHS link variables invariant.
+    Uses the north-pole-regular spinor gauge away from nz = -1 (singular Dirac-string
+    seam at nz = -1), leaving an intentional gauge discontinuity in the naive
+    finite-difference derivative while leaving FHS link variables invariant.
     """
     dx, dy, dz = d_vec(kx, ky, m)
     norm = math.sqrt(dx * dx + dy * dy + dz * dz)
@@ -39,23 +38,13 @@ def lower_band_state(kx: float, ky: float, m: float) -> Tuple[complex, complex]:
         raise ValueError(f"Gap closes at (kx={kx}, ky={ky}, m={m}); eigenvector undefined.")
     nx, ny, nz = dx / norm, dy / norm, dz / norm
 
-    # Fixed south-pole-regular gauge away from exact north pole nz = +1:
-    # H |u_-> = -|d| |u_-> => (1 - nz) u0 + (nx - i ny) u1 = 0
-    # Regular at nz = -1: u0 = (nx - i ny) / sqrt(2*(1 + nz)) ... wait:
-    # Check: (nz + 1) (- (nx - i ny)) + (nx - i ny)(1 + nz) = 0? Let's verify directly:
-    # H_hat = [[nz, nx - i ny], [nx + i ny, -nz]].
-    # Trial |u_-> = [ -(nx - i ny), 1 + nz ] / sqrt(2 * (1 + nz)):
-    # Row 1: nz*(-nx+i*ny) + (nx-i*ny)*(1+nz) = nx - i*ny = -(-nx+i*ny) -> wait sign is +1!
-    # So trial with -1 eigenvalue: |u_-> = [ nx - i*ny, -(1 + nz) ] / sqrt(2*(1+nz)):
-    # Row 1: nz*(nx-i*ny) - (nx-i*ny)*(1+nz) = -(nx-i*ny) = -1 * u0. Exact!
-    # Row 2: (nx+i*ny)*(nx-i*ny) - nz*(-(1+nz)) = (1 - nz^2) + nz + nz^2 = 1 + nz = -1 * u1. Exact!
-    # Regular at nz = +1; singular at nz = -1 (Dirac string).
+    # Lower-band eigenvector with H_hat |u_-> = -|u_-> (regular at nz = +1, singular at nz = -1).
     if nz > -0.999999999999:
         denom = math.sqrt(2.0 * (1.0 + nz))
-        return ((dx / norm - 1j * dy / norm) / denom, -(1.0 + nz) / denom)
-    # Near exact north/south pole fallback (nz <= -1 + 1e-12):
+        return ((nx - 1j * ny) / denom, -(1.0 + nz) / denom)
+    # Fallback near exact south pole (nz <= -1 + 1e-12).
     denom = math.sqrt(2.0 * (1.0 - nz))
-    return ((1.0 - nz) / denom, -(dx / norm + 1j * dy / norm) / denom)
+    return ((1.0 - nz) / denom, -(nx + 1j * ny) / denom)
 
 
 def inner(u: Tuple[complex, complex], v: Tuple[complex, complex]) -> complex:
