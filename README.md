@@ -29,6 +29,11 @@ lets a Gemini host (such as Google Antigravity) delegate background formula chec
 adversarial derivation reviews and bounded coding or numerical work to the local
 OpenAI Codex CLI (`codex exec`) while keeping note ownership in the lead session.
 
+AITP has no daemon, database, or dispatcher: see
+[the visual research-loop flowcharts](docs/research-loop.md) and the self-contained
+[worked Chern-mesh example](plugins/aitp/examples/worked-chern-mesh/README.md) to trace
+how the loop operates across sessions.
+
 A separate **AITP taste** component and further extensions remain to be designed.
 The dedicated writing Skill replaces the former `witten-style-theory-note`
 and absorbs `computational-physics-note`.
@@ -363,9 +368,11 @@ an explicit distillation request or repeated failure is not required. Concepts
 and theorems remain explanations. No new learning means no additional write;
 retaining a local method does not install or publish it.
 
-Proposed LibRPA and topological-phase/anomaly notes are being prepared outside
-the public tree for author review. They may be published in part after that
-review. The former oscillator exercise is retired from the current example set;
+A runnable, self-contained [worked Chern-mesh example](plugins/aitp/examples/worked-chern-mesh/README.md)
+and [visual research-loop flowcharts](docs/research-loop.md) demonstrate the complete
+AITP loop end to end. Proposed LibRPA and topological-phase/anomaly notes are being
+prepared outside the public tree for author review. They may be published in part after
+that review. The former oscillator exercise is retired from the current example set;
 its release snapshot and observations remain historical evidence. See
 [example status](plugins/aitp/examples/README.md), [validation](docs/validation.md)
 and [the transition](docs/transition.md).

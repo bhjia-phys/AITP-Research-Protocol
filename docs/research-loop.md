@@ -1,0 +1,128 @@
+# How AITP Works: The Research Loop & Worked Walkthrough
+
+AITP has **no daemon, database, or dispatcher**. Instead, it runs a single recurring
+research loop around ordinary Markdown files (`research.md`), guided by
+[aitp-memory](../plugins/aitp/skills/aitp-memory/SKILL.md) and its companion Skills.
+
+To see every step of this loop instantiated in concrete physics files, open the
+self-contained worked example:
+[`plugins/aitp/examples/worked-chern-mesh/`](../plugins/aitp/examples/worked-chern-mesh/README.md).
+
+---
+
+## 1. The Complete AITP Research Loop
+
+Every user turn or session follows this decision and integration cycle:
+
+```mermaid
+flowchart TD
+    U["User request arrives"] --> R["aitp-memory: recover request, root research.md, topic research.md"]
+    R --> K["If theory or study: read knowledge/index.md once"]
+    K --> Q{"Request type?"}
+
+    Q -->|"Status / history / recall"| RO["Answer from existing notes; make NO edits"]
+    Q -->|"Concept difficulty / study"| HL["aitp-human-learning: explain coherent step and adapt"]
+    Q -->|"Unresolved goal / algorithm / scope choice"| HB["aitp-human-brainstorming: present options and tradeoffs, wait for choice"]
+    Q -->|"Authorized derivation, code, or literature"| AR["aitp-research + domain methods + optional cross-model check"]
+
+    HB -->|"Researcher decides"| AR
+    HL --> V["aitp-verify: check new, changed, or disputed consequential claims"]
+    AR --> V
+    V -->|"Optional second read"| RD["aitp-reader subagent: independent claim or story check"]
+    RD --> W{"Timing and recovery: durable change?"}
+    V --> W
+
+    W -->|"No durable change"| NW["Reply directly without editing memory"]
+    W -->|"Detail only"| SN["Update supporting note, code, or run report only"]
+    W -->|"Changed conclusion, assumption, or next step"| MN["aitp-writing: revise main research.md, Current work, and parent/root uses"]
+    MN --> SK["At natural pause: provisional knowledge/index.md row + aitp-distill if reusable method"]
+
+    SK --> PR{"Handoff, compaction, or restructuring?"}
+    SN --> PR
+    PR -->|"Yes"| RV["aitp-reviewer subagent: audit session log vs files"]
+    PR -->|"No"| CL["Close visibly: evidence changed, remaining gap, warranted next move"]
+    RV -->|"Lead fixes valid findings"| CL
+    CL -->|"Next session"| U
+```
+
+---
+
+## 2. Four-Session Walkthrough (Mapped to `worked-chern-mesh`)
+
+Here is how a real multi-session physics investigation moves through the loop in
+[`worked-chern-mesh`](../plugins/aitp/examples/worked-chern-mesh/README.md):
+
+```mermaid
+sequenceDiagram
+    actor R as Researcher
+    participant L as Lead Agent
+    participant F as Topic Notes and Code
+    participant S as Subagents (reader / reviewer)
+
+    Note over R,S: Session 1 - Start topic and hit naive-gauge failure
+    R->>L: Check Chern number convergence for 2-band QWZ model
+    L->>F: Read workspace/research.md and knowledge/index.md
+    L->>F: Run naive FD in fhs_chern.py -> C_naive = 0.000000 at m = -1.0
+    L->>F: Create chern-mesh-convergence/research.md (record failed route)
+    L-->>R: Propose algorithm choice (FHS plaquettes vs smooth-gauge sewing)
+
+    Note over R,S: Session 2 - FHS sweep, Dirac aliasing, verification, distillation
+    R->>L: Choose FHS plaquettes and test near gap closing m = -2 + delta
+    L->>F: Run sweep -> C_FHS flips to 0 on (0.5, 0.5) grid at N=16, m=-1.99
+    L->>F: Derive radial flux bound in notes/dirac-peak-mesh-bound.md
+    L->>S: aitp-reader (claim mode): check linearized Dirac flux bound
+    S-->>L: Confirmed Phi(R) -> -pi as R >> |delta|
+    L->>F: Integrate into research.md, add provisional row in knowledge/index.md
+    L->>F: Distill method into SKILL.example.md via aitp-distill
+    L->>S: aitp-reviewer: audit session log against all edited files
+    S-->>L: Clean preservation and evidence links verified
+    L-->>R: Visible close with Phi_max < 0.25*pi rule and next gap
+
+    Note over R,S: Session 3 - Status-only check (read-only fast path)
+    R->>L: Where does Chern mesh convergence stand right now?
+    L->>F: Read opening and Current work of research.md
+    L-->>R: Summarize answer and gap (ZERO files edited)
+
+    Note over R,S: Session 4 - Open independent child branch
+    R->>L: Extend to disordered real-space Bott index
+    L->>F: Create branch-disorder-bott/research.md (owns disorder question + next step)
+    L->>F: Update parent Current work pointer (contribution + limit only)
+    L-->>R: Confirm child branch ready for first ED test
+```
+
+---
+
+## 3. When to Write and Where Outcomes Land
+
+AITP **never** appends session logs to `research.md`. Instead, each outcome updates
+its single owning home ([when-to-write.md](when-to-write.md)):
+
+```mermaid
+flowchart LR
+    E["Session outcome"] --> D{"What changed?"}
+    D -->|"Status check or already-documented explanation"| A1["No file edit"]
+    D -->|"Failed route or new quantitative limitation"| A2["Replace or qualify claim in topic research.md"]
+    D -->|"Long derivation or run table"| A3["Put detail in notes/ or results/ and link from research.md"]
+    D -->|"Cross-topic insight (provisional)"| A4["Add provisional question row in knowledge/index.md"]
+    D -->|"Researcher confirms shared result"| A5["Promote to shared atom in knowledge/atoms/"]
+    D -->|"Repeatable diagnostic procedure"| A6["Distill into topic skills/ via aitp-distill"]
+    D -->|"Branch answer or limit changed"| A7["Update child research.md AND parent using passage"]
+```
+
+---
+
+## 4. Backbone & Storage Topology
+
+Every fact has **one primary owner**, linked rather than duplicated, while heavy binaries
+and PDFs stay outside Git and are cited by exact location:
+
+```mermaid
+flowchart TB
+    ROOT["Root research.md: directions, seeds, standing agreements"] --> TOPIC["Topic research.md: opening, Current work, argument, decisions"]
+    ROOT --> KI["knowledge/index.md: shared atoms and provisional topic pointers"]
+    TOPIC --> CHILD["Child branch research.md: owns sub-question and its own next step"]
+    TOPIC --> NOTES["notes/ and code/: derivations and small scripts"]
+    TOPIC --> RES["results/: verified run reports and small tables"]
+    RES -.->|"Location and provenance link (outside Git)"| EXT["External storage: Google Drive, cluster, or raw runs"]
+    TOPIC -.->|"Semantic milestones only"| GIT["Git history: text checkpoints, never a second memory"]
+```

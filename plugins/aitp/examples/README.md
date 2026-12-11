@@ -1,8 +1,16 @@
 # Research examples
 
-The active examples are being redesigned around LibRPA development and use,
-and learning topological phases and quantum anomalies. Their proposed structure
-and notes are prepared outside this public tree for the researcher's review.
+- **[Worked Chern-mesh convergence example](worked-chern-mesh/README.md):** a
+  self-contained, runnable two-band Qi–Wu–Zhang mini-workspace demonstrating the full
+  AITP loop—root and topic `research.md`, retained failed route, supporting analytic
+  derivation, verified numerical report, child branch separation, shared knowledge
+  (confirmed atom + provisional pointer), and a distilled local diagnostic method.
+- **[Research-loop flowcharts](../../../docs/research-loop.md):** visual sequence and
+  decision diagrams tracing how `aitp-memory` and its companion Skills loop across
+  sessions, mapped directly onto the Chern-mesh example.
+
+Additional examples around LibRPA development and learning topological phases and
+quantum anomalies are prepared outside this public tree for the researcher's review.
 Only approved portions will be included in a later publication of AITP.
 
 The former oscillator exercise is retired from this development tree. Its
