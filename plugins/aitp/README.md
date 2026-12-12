@@ -153,6 +153,9 @@ covers model capability, live review and how the lead changes course.
   researcher's consequential choices and turns ideas into seeds or agreed branches.
 - [aitp-distill](skills/aitp-distill/SKILL.md) turns a demonstrated procedure into a
   focused local Skill.
+- [aitp-cloud-storage](skills/aitp-cloud-storage/SKILL.md) manages 1:1 split GitHub +
+  Google Drive/Cloud topic storage (`<topic>/CLOUD.md`, per-role selective pull/push,
+  provenance tracking, and container disk dehydration).
 
 ```mermaid
 flowchart TB

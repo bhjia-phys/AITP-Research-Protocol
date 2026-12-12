@@ -38,9 +38,10 @@ page. Installation does not rewrite research notes or grant command permissions.
 
 ## Skills, subagents and hooks
 
-- **Skills:** Antigravity discovers the eight top-level Skills installed under `skills/`
+- **Skills:** Antigravity discovers the nine top-level Skills installed under `skills/`
   (`aitp-memory`, `aitp-research`, `aitp-verify`, `aitp-writing`, `aitp-distill`,
-  `aitp-human-brainstorming`, `aitp-human-learning` and `aitp-codex-collaboration`).
+  `aitp-human-brainstorming`, `aitp-human-learning`, `aitp-codex-collaboration`, and
+  `aitp-cloud-storage`).
   The Codex/Claude-host-only `aitp-gemini-collaboration` Skill remains in the shared
   repository for other hosts and is omitted by default on Antigravity install.
   Nested domain methods under `skills/aitp-research/methods/` stay at their canonical

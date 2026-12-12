@@ -6,6 +6,7 @@
       "research.md",
       "README.md",
       "story.md",
+      "CLOUD.md",
       ".gitignore"
     ],
     "allowExtensions": [
@@ -125,5 +126,31 @@
     "theory",
     "analysis",
     "runs"
-  ]
+  ],
+  "storageTiers": {
+    "git": {
+      "description": "Lightweight versioned reasoning, TeX sources, reusable code, run reports, small summary tables, and CLOUD.md maps.",
+      "examples": ["research.md", "README.md", "CLOUD.md", "story.md", "notes/", "plan/", "archive/", "code/", "manuscripts/*.tex", "calculations/<run>/report.md"]
+    },
+    "remote-mirror": {
+      "description": "1:1 AITP-path-mirrored heavy binaries, PDFs, media, and raw calculation outputs synced with Google Drive or cloud object storage.",
+      "examples": ["references/*.pdf", "manuscripts/*.pdf", "calculations/<run>/*.h5", "data/raw/", "figures/*.png", "reports/*.pdf"]
+    },
+    "ephemeral-local": {
+      "description": "Host-specific build trees, environments, caches, and compiled binaries excluded from both Git and cloud mirrors.",
+      "examples": ["builds/", "envs/", ".venv/", "__pycache__/", "*.o", "*.so"]
+    }
+  },
+  "roleStorage": {
+    "plan": {"git": "open stage designs and developing arguments", "remoteMirror": "rare; heavy stage attachments only"},
+    "archive": {"git": "closed stage records and qualified outcomes", "remoteMirror": "optional large closed-stage archives"},
+    "notes": {"git": "Markdown derivations, discussions, and reading notes", "remoteMirror": "attached binary figures or source scans if large"},
+    "references": {"git": "bibliographies (.bib, .ris) and citation indexes", "remoteMirror": "literature PDFs and supplemental archives"},
+    "code": {"git": "reusable source, scripts, and small tests", "remoteMirror": "none (keep builds and binaries local-only)"},
+    "calculations": {"git": "launch scripts, inputs, logs summary, and report.md", "remoteMirror": "raw matrices, wavefunctions, checkpoints, and large outputs"},
+    "manuscripts": {"git": "LaTeX sources (.tex, .sty, .bib) and build instructions", "remoteMirror": "compiled PDFs, high-res figure bundles, and slide decks"},
+    "data": {"git": "small reference tables and schema descriptions", "remoteMirror": "raw datasets (raw/) and heavy derived arrays (derived/)"},
+    "figures": {"git": "generating scripts and small presentation figures when kept in repo", "remoteMirror": "high-resolution plots, video, and sweep galleries"},
+    "reports": {"git": "dated group-meeting summaries and Markdown decks", "remoteMirror": "compiled talk PDFs, Keynote/PPTX, and media"}
+  }
 }

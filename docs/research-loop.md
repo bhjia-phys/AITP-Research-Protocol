@@ -126,3 +126,17 @@ flowchart TB
     RES -.->|"Location and provenance link (outside Git)"| EXT["External storage: Google Drive, cluster, or raw runs"]
     TOPIC -.->|"Semantic milestones only"| GIT["Git history: text checkpoints, never a second memory"]
 ```
+
+## 5. Cloud & Multi-Machine Split Storage (Git + 1:1 Remote Mirror)
+
+When a workspace shares topics across laptops, servers, and cloud containers (such as GitHub Codespaces) using [`aitp-cloud-storage`](../plugins/aitp/skills/aitp-cloud-storage/SKILL.md):
+
+```mermaid
+flowchart LR
+    GH["Git / GitHub (lightweight)<br/>research.md · README.md · CLOUD.md · notes/ · code/ · tex"] <-->|"1:1 AITP relative paths<br/>via drive_sync.py + manifest"| GD["Google Drive / Cloud (heavy)<br/>&lt;topic&gt;/references · manuscripts/*.pdf · calculations · data · figures"]
+    GD -.->|"Selective pull by path/role"| GH
+    GH -.->|"Push heavy run + update CLOUD.md & report.md"| GD
+```
+
+- `research.md` stays focused on physics, assumptions, and `Current work`; `<topic>/CLOUD.md` (linked from `<topic>/README.md`) exposes the topic's cloud inventory, SHA-256 digests, and direct cloud links inside GitHub.
+- `check_topic.py` auto-discovers `drive-manifest.json` (or `.aitp/cloud-manifest.json`) so unpulled cloud-mirrored assets count as `remote-mirrored` rather than broken links.

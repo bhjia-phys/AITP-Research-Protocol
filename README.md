@@ -93,10 +93,13 @@ Use `aitp-research` for the scientific work. At task completion or handoff,
 `aitp-memory` decides whether nothing needs recording, only supporting detail
 needs updating, or the main argument has changed. `aitp-writing` shapes the first
 note and substantive revisions; `aitp-distill` teaches demonstrated reusable
-methods from the note and its evidence. The two human interaction Skills help
+methods from the note and its evidence, and
+[`aitp-cloud-storage`](plugins/aitp/skills/aitp-cloud-storage/SKILL.md) manages 1:1
+split Git + Google Drive/Cloud topic storage (`<topic>/CLOUD.md` and selective sync)
+across machines and cloud containers. The two human interaction Skills help
 when a consequential choice or learning need arises, and `aitp-verify` checks a
-consequential claim before it is relied on. All seven roles work around the same
-backbone, without requiring seven documents or mandatory phases.
+consequential claim before it is relied on. All roles work around the same
+backbone, without requiring separate documents or mandatory phases.
 
 Read the whole `research.md` (or established TeX main note) before a substantive
 revision. Follow supporting links as needed.

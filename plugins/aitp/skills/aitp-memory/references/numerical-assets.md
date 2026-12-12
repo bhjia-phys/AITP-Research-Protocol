@@ -37,7 +37,7 @@ entry, and the research notes record only what is needed to recreate it.
 Keep a trusted baseline and its inputs intact. Put a new attempt's outputs in
 a fresh working location, including unsuccessful attempts whose failure remains
 scientifically useful. Do not replace original results with a reformatted report.
-Large raw data may remain remote: record host and precise path, how the retained
+Large raw data may remain remote: record host (or 1:1 cloud-mirror path and manifest digest per [cloud storage](cloud-storage.md)) and precise path, how the retained
 local analysis relates to it, and any currently unavailable dependency.
 
 Independent questions can use one code checkout and build infrastructure. Give

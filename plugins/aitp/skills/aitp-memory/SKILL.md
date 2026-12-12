@@ -21,8 +21,9 @@ The other skills grow the backbone:
 difficulty, [aitp-human-brainstorming](../aitp-human-brainstorming/SKILL.md) for the
 researcher's choices, [aitp-research](../aitp-research/SKILL.md) for investigation,
 synthesis and computation, [aitp-verify](../aitp-verify/SKILL.md) for checking claims,
-[aitp-writing](../aitp-writing/SKILL.md) for notes, papers and PDFs, and
-[aitp-distill](../aitp-distill/SKILL.md) for reusable methods.
+[aitp-writing](../aitp-writing/SKILL.md) for notes, papers and PDFs,
+[aitp-distill](../aitp-distill/SKILL.md) for reusable methods, and
+[aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) for managing 1:1 split GitHub + Google Drive/Cloud topic storage.
 
 For cross-model collaboration when a second model can test a consequential step or
 offload bounded work: on GPT or Claude hosts with Computer Use, use
@@ -98,6 +99,7 @@ staged work, follow [plans](references/plans.md).
 | A whole-topic check, or moving several files inside a topic | [Checks and moves](references/checks-and-moves.md) |
 | The end-of-reply architecture check, or the researcher says "tidy" | [Reply check](references/tidy.md) |
 | Source trees, builds, environments, tests and runs | [Numerical assets](references/numerical-assets.md) |
+| Cloud-mirrored topics (`CLOUD.md`, Google Drive / Cloud 1:1 split storage) | [Cloud storage](references/cloud-storage.md) and [aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) |
 | Shared concepts, source readings or a pointer row for a result | [Shared knowledge](references/shared-knowledge.md) |
 | Where a new result, failure or correction goes | The [placement table](../aitp-writing/references/research-note.md#add-move-and-remove-material-without-losing-the-thread) |
 | Notes under Git: checkpoints or earlier versions | [Version history](references/version-history.md) |

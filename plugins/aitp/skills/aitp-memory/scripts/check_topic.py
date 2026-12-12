@@ -166,6 +166,69 @@ class Report:
         return sum(r["level"] == level for r in self.rows)
 
 
+def find_cloud_manifest(start):
+    """Search upward from start for drive-manifest.json or .aitp/cloud-manifest.json."""
+    cur = os.path.abspath(start)
+    if os.path.isfile(cur):
+        cur = os.path.dirname(cur)
+    while True:
+        for rel in ("drive-manifest.json", os.path.join(".aitp", "cloud-manifest.json")):
+            cand = os.path.join(cur, rel)
+            if os.path.isfile(cand):
+                return cand
+        if os.path.exists(os.path.join(cur, ".git")):
+            return None
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            return None
+        cur = parent
+
+
+def load_cloud_paths(manifest_path):
+    """Load normalized absolute paths known to exist in remote cloud storage."""
+    if not manifest_path or not os.path.isfile(manifest_path):
+        return set()
+    try:
+        with open(manifest_path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return set()
+    if not isinstance(data, dict):
+        return set()
+    mp = os.path.abspath(manifest_path)
+    if os.path.basename(os.path.dirname(mp)) == ".aitp":
+        base = os.path.dirname(os.path.dirname(mp))
+    else:
+        base = os.path.dirname(mp)
+    rels = []
+    dbp = data.get("drive_backed_paths")
+    if isinstance(dbp, list):
+        rels.extend(p for p in dbp if isinstance(p, str))
+    files = data.get("files")
+    if isinstance(files, dict):
+        for k, v in files.items():
+            if isinstance(k, str):
+                rels.append(k)
+            if isinstance(v, dict):
+                for key in ("path", "aitp_path"):
+                    if isinstance(v.get(key), str):
+                        rels.append(v[key])
+    elif isinstance(files, list):
+        for item in files:
+            if isinstance(item, str):
+                rels.append(item)
+            elif isinstance(item, dict):
+                for key in ("path", "aitp_path"):
+                    if isinstance(item.get(key), str):
+                        rels.append(item[key])
+    slices = data.get("role_slices")
+    if isinstance(slices, dict):
+        for sl in slices.values():
+            if isinstance(sl, dict) and isinstance(sl.get("paths"), list):
+                rels.extend(p for p in sl["paths"] if isinstance(p, str))
+    return {os.path.normpath(os.path.join(base, p)) for p in rels if p}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("topic")
@@ -174,6 +237,7 @@ def main():
     ap.add_argument("--frozen", action="append", default=[], help="folder-name pattern treated as a frozen copy")
     ap.add_argument("--include-repos", action="store_true", help="also check nested source repositories")
     ap.add_argument("--rules", default=RULES, help="placement-rules.json (default: AITP's copy)")
+    ap.add_argument("--cloud-manifest", default=None, help="cloud manifest JSON listing unpulled remote-mirrored paths")
     ap.add_argument("--json", help="write the full report as JSON")
     ap.add_argument("--strict", action="store_true", help="exit 1 on warnings too")
     a = ap.parse_args()
@@ -184,12 +248,14 @@ def main():
     FROZEN_GLOBS.extend(a.frozen)
     SKIP_REPOS = not a.include_repos
     rules = json.load(open(a.rules, encoding="utf-8"))
+    manifest_path = os.path.abspath(a.cloud_manifest) if a.cloud_manifest else find_cloud_manifest(root)
+    cloud_paths = load_cloud_paths(manifest_path)
     allow_names = set(rules["root"]["allowNames"])
     allow_ext = set(rules["root"]["allowExtensions"])
     study_dirs = material_dirs(rules)
     rep = Report()
     stats = {"active_markdown": 0, "frozen_markdown": 0, "links": 0, "external_links": 0,
-             "frozen_unresolved": 0, "incoming_links": 0}
+             "frozen_unresolved": 0, "incoming_links": 0, "remote_mirrored": 0}
     graph = {}
 
     # 1. Links and anchors inside TOPIC.
@@ -209,6 +275,8 @@ def main():
             if not os.path.exists(tgt):
                 if frozen:
                     stats["frozen_unresolved"] += 1
+                elif os.path.normpath(tgt) in cloud_paths:
+                    stats["remote_mirrored"] += 1
                 elif inside:
                     rep.add("error", "broken-link", where, raw)
                 else:
@@ -245,7 +313,10 @@ def main():
                 stats["incoming_links"] += 1
                 where = f"{p}:{line_of(text, pos)}"
                 if not os.path.exists(tgt):
-                    rep.add("error", "incoming-broken", where, raw)
+                    if os.path.normpath(tgt) in cloud_paths:
+                        stats["remote_mirrored"] += 1
+                    else:
+                        rep.add("error", "incoming-broken", where, raw)
                 elif anchor and tgt.endswith(".md") and os.path.isfile(tgt):
                     an = anchors_of(tgt)
                     if an is not None and urllib.parse.unquote(anchor).lower() not in an:
@@ -322,10 +393,11 @@ def main():
     stats["nested_repositories_skipped"] = sum(1 for x in SKIPPED_REPOS if x.startswith(root + os.sep))
     errors, warnings = rep.count("error"), rep.count("warning")
     print(f"topic: {root}")
+    remote_note = f"; remote-mirrored (not pulled) {stats['remote_mirrored']}" if stats["remote_mirrored"] else ""
     print("main notes {main_notes}; study notes {study_notes}; active Markdown {active_markdown}; frozen {frozen_markdown}; "
           "links {links}; leaving the topic {external_links}; incoming {incoming_links}; "
           "frozen unresolved (not repaired) {frozen_unresolved}; nested repositories skipped "
-          "{nested_repositories_skipped}".format(**stats))
+          "{nested_repositories_skipped}".format(**stats) + remote_note)
     for r in rep.rows:
         print(f"{r['level'].upper():7s} {r['kind']:22s} {r['where']}  {r['message']}")
     print(f"{errors} error(s), {warnings} warning(s)")

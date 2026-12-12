@@ -300,5 +300,33 @@ def check_symlinks(tmp, source_bytes, prior_manifest):
 with tempfile.TemporaryDirectory() as tmp:
     check_symlinks(tmp, source_bytes, prior_manifest)
 
+    # 9. CLOUD.md at topic root and remote-mirrored links in drive-manifest.json pass cleanly.
+    cloud_ws = Path(tmp, "cloud-ws")
+    cloud_topic = cloud_ws / "demo-topic"
+    cloud_know = cloud_ws / "knowledge"
+    cloud_topic.mkdir(parents=True)
+    cloud_know.mkdir(parents=True)
+    (cloud_topic / "README.md").write_text("# Map\n\n> [CLOUD.md](CLOUD.md) · [research](research.md)\n", encoding="utf-8")
+    (cloud_topic / "CLOUD.md").write_text("# Cloud Assets\n\n- `references/paper.pdf`\n", encoding="utf-8")
+    (cloud_topic / "research.md").write_text(
+        "# Cloud topic\n\n## Current work\n\n- **Run 1** — active · 2026-12-12.\n\n"
+        "## Account\n\nSee [paper](references/paper.pdf).\n",
+        encoding="utf-8",
+    )
+    (cloud_know / "index.md").write_text(
+        "# Knowledge\n\nSee [raw](../demo-topic/calculations/run1/raw.h5).\n",
+        encoding="utf-8",
+    )
+    (cloud_ws / "drive-manifest.json").write_text(json.dumps({
+        "schema_version": 2,
+        "drive_backed_paths": ["demo-topic/references/paper.pdf"],
+        "files": {
+            "demo-topic/calculations/run1/raw.h5": {"topic": "demo-topic", "role": "calculations"}
+        },
+    }), encoding="utf-8")
+    code, kinds, rep, text = check(str(cloud_topic), str(cloud_know), "--strict")
+    expect(code == 0 and not kinds and rep["stats"]["remote_mirrored"] == 2,
+           f"CLOUD.md and remote-mirrored manifest links pass --strict (got code={code}, kinds={kinds}, stats={rep['stats']})")
+
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

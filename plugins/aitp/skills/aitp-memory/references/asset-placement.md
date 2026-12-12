@@ -9,7 +9,7 @@ change both together.
 
 | Location | Holds |
 | --- | --- |
-| `research.md`, `README.md`, optional `story.md` | The living scientific argument, the map of actual material locations and, when kept, the [story for the researcher](../../aitp-writing/references/story.md). Independent subquestions have their own homes. |
+| `research.md`, `README.md`, optional `story.md`, optional `CLOUD.md` | The living scientific argument, the map of actual material locations, the [story for the researcher](../../aitp-writing/references/story.md), and the auto-generated [cloud-storage map](cloud-storage.md). Independent subquestions have their own homes. |
 | `plan/<stage>/` | An open stage's design and any stage-owned developing argument. The plan links to the question, foundations, literature method, benchmarks and dependencies. |
 | `archive/<stage>/` | A closed stage's design and qualified outcome, including useful negative results or stopped routes. Archiving does not establish a proof. |
 | `notes/` | Derivations, reading explanations and discussions, including cross-stage arguments and established supporting notes (Markdown). |
@@ -43,3 +43,7 @@ folder nesting records working ownership, not every scientific dependency.
 - Shell redirection is not a placement mechanism: write research files through the host's file tools, and keep command output inside the run.
 - Historical evidence is not rewritten to match a new layout; document its location in `README.md` and link it from `research.md`.
 - Keep a paused stage in `plan/`. At closure, move only its stage-owned design and argument together to `archive/`, preserving existing evidence owners and repairing affected links.
+
+## Split Git and cloud-mirror storage
+
+When a workspace splits Git (lightweight reasoning, TeX, and code) from Google Drive or cloud object storage, follow `storageTiers` and `roleStorage` in `plugins/aitp/assets/placement-rules.json`: keep `research.md`, `notes/`, `plan/`, `archive/`, `code/`, TeX sources, and `report.md` in Git (`git` tier), mirror heavy PDFs, compiled manuscripts, figures, talks, and raw numerical runs 1:1 at `<topic>/<role>/...` (`remote-mirror` tier) indexed by `<topic>/CLOUD.md`, and keep `builds/` and virtual/conda environments host-only (`ephemeral-local` tier). See [cloud storage](cloud-storage.md) and [aitp-cloud-storage](../../aitp-cloud-storage/SKILL.md).

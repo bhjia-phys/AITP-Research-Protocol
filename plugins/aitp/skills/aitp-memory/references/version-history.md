@@ -36,8 +36,9 @@ refusal and its reason instead.
 | Small data that a figure or table in a note depends on, when the researcher wants it kept | Credentials, tokens, personal data of other people |
 
 A run report keeps the precise location, size and provenance of an output that
-stays outside Git. A `.gitignore` prevents new files from being added; it does not
-remove files already committed. Never rewrite history to remove a file without the
+stays outside Git; for 1:1 Git + Google Drive/Cloud topic mirroring (`CLOUD.md` and
+workspace manifests), see [cloud storage](cloud-storage.md). A `.gitignore` prevents new
+files from being added; it does not remove files already committed. Never rewrite history to remove a file without the
 researcher's explicit request.
 
 ## Read what changed before relying on a remembered state

@@ -27,6 +27,7 @@ class InstallAntigravityTests(unittest.TestCase):
 
         skills_dir = os.path.join(self.dest, "skills")
         self.assertTrue(os.path.isfile(os.path.join(skills_dir, "aitp-codex-collaboration", "SKILL.md")))
+        self.assertTrue(os.path.isfile(os.path.join(skills_dir, "aitp-cloud-storage", "SKILL.md")))
         self.assertFalse(os.path.exists(os.path.join(skills_dir, "aitp-gemini-collaboration")))
         self.assertFalse(os.path.exists(os.path.join(self.dest, "hooks", "hooks.json")))
 
