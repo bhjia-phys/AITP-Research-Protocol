@@ -1,25 +1,51 @@
-# Split Git and cloud-mirror storage for research topics
+# Cross-machine research and storage
 
-Use this when a research workspace keeps lightweight text and code in Git (for example GitHub) while mirroring heavy files (literature PDFs, compiled manuscripts, figures, and large numerical outputs) to cloud storage (such as Google Drive) at matching relative paths. Operational commands and Drive backend steps live in [aitp-cloud-storage](../../aitp-cloud-storage/SKILL.md).
+Git normally holds the reasoning, code, scripts, parameters, small tables and
+run reports. Heavy data, PDFs and compiled artifacts can live in remote storage.
+Builds, environments and caches normally stay local. Follow existing locations
+and [placement rules](../../../assets/placement-rules.json). A new workspace
+does not need a cloud account or a specific layout.
 
-## 1:1 path mirror and manifest
+## Decide what is actually known
 
-Cloud storage mirrors the topic and [asset placement](asset-placement.md) role folders (`<topic>/<role>/...`) 1:1 with the local checkout, while `.gitignore` prevents heavy binaries from entering Git. A fast bootstrap `bundles/` archive tier may coexist on the remote alongside the per-role mirror tree.
+Use [when to check, fetch or store](../../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+at the point of need, when closing a retained run and before a cross-machine
+handoff. Keep these observations distinct.
 
-The machine-readable tier definitions live in [placement-rules.json](../../../assets/placement-rules.json) under `storageTiers` and `roleStorage`:
-- **`git`:** `research.md`, `README.md`, `CLOUD.md`, `story.md`, `notes/`, `plan/`, `archive/`, `code/`, TeX sources, small summary tables, launch scripts, and `report.md`.
-- **`remote-mirror`:** `references/*.pdf`, compiled `manuscripts/*.pdf`, large `figures/` media, `reports/*.pdf`, and heavy `calculations/<run>/` or `data/` outputs.
-- **`ephemeral-local`:** non-portable `builds/`, `.venv/` or conda environments, caches, and compiled binaries kept local-only.
+| Observation | What it supports |
+| --- | --- |
+| An old path list names a file | A lead to investigate. No confirmed remote location |
+| An entry is pending, incomplete or contradictory | An unresolved dependency |
+| Explicit local-archive-only, even if another list includes the path | Recover from the named workstation archive. Do not claim a cloud backup |
+| A file has a direct reference or belongs to a declared slice or bundle | A candidate remote source. The link checker cannot verify the provider |
+| Provider readback matches the trusted object ID, size and digest | Remote object metadata matches. Archive members have not yet been restored |
+| A local file matches its expected digest | Those exact bytes are present locally |
+| A restore into a clean destination succeeds | The selected content was recoverable from that source at the time of the drill |
+| A quantity was recomputed from those bytes | Report the tested quantity, method and limitations |
 
-## Visibility from Git without polluting research.md
+When a reading only needs a report, cite the report and its scope. Do not
+promote archived claims to independently checked results by copying files.
+Never repair an apparently missing scientific link just because a checkout
+is thin. Investigate an incomplete or conflicting declaration.
 
-Keep `research.md` focused strictly on the scientific question, assumptions, derivations, evidence, and `Current work`. Put the per-role cloud inventory, checksums, Google Drive URLs, and selective sync commands in `<topic>/CLOUD.md`, linked in one line from `<topic>/README.md`.
+## Resume or transfer work
 
-When recovering a topic in a thin checkout or cloud container:
-- Read `<topic>/CLOUD.md` or the workspace manifest (`drive-manifest.json` / `.aitp/cloud-manifest.json`) to separate `remote-only` assets from genuinely missing files, and `local-archive-only` files from assets already uploaded to the cloud.
-- Never remove a link to a cloud-mirrored asset merely because it has not been pulled locally. Both workspace checks and `check_topic.py` treat manifest-listed paths as valid `remote-mirrored` assets rather than broken links.
-- Never report uninspected numbers from an unpulled remote binary as checked locally; state what the Git-tracked `report.md` establishes offline and pull selectively when verification or reanalysis needs the underlying binary.
+Recover the owning question, Git revision, uncommitted differences, relevant
+run and last supported finding. Identify the smallest missing input that
+could change the next inference. Continue independent reasoning or local
+checks while access is unavailable. Do not restart an expensive calculation
+merely because raw output is elsewhere.
 
-## Checkpointing and closing in a cloud session
+For an authorized shared checkpoint, freeze writers or choose a stable run.
+Keep a separate immutable archive per selection and a trusted digest outside
+the archive. Only one writer integrates a shared note or inventory. Check the
+base revision again before integration. If it moved, compare both edits with
+the base and preserve conflicts for explicit resolution. An edited manifest
+and a successful file transfer are separate facts.
 
-Keep lightweight reproduction context in Git beside every remote-mirrored output: input parameters, launch script revision, summary table, remote path, and digest. Multi-file numerical runs should be archived per run (`calculations/<run>/`) before upload rather than pushing hundreds of individual small arrays. Run link, size, and secret checks before `git push` so binaries and credentials never enter Git history.
+Use an existing inventory such as `CLOUD.md` or the run report for storage
+details. Keep the scientific implication and the next authorized step in the
+owning note. At [handoff](handoffs.md), give only the revision, unresolved
+changes, exact evidence location, expected digest and last verified action
+needed to resume. Do not send credentials, signed URLs or private material
+outside the agreed scope. No routine new log files are needed.

@@ -59,6 +59,13 @@ difference, ratio or percentage. Confirm that units, normalization and condition
 match the text. Mark each number as traced, mismatched (with both values and both
 locations) or untraceable. Correct a number only from its source; otherwise flag it.
 
+For copied or [remote evidence](../aitp-memory/references/cloud-storage.md),
+trace the run ID, input revision and bytes actually inspected. If raw verification
+needs missing data, [retrieve the matching evidence](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+within scope. If only a summary is accessible, verify its internal arithmetic
+and leave raw reproduction open. A verified transfer can preserve an incorrect
+calculation exactly.
+
 ## Verify references and attributions
 
 Check each reference's authors, title, journal, volume, pages, year and DOI against the
@@ -66,6 +73,13 @@ publisher's or Crossref's record, and check that the cited passage supports the 
 attributed to it. A real paper cited for a claim it does not make is an error.
 
 ## Test claims against their evidence
+
+When a premise changes, find the first step using it and follow its dependent
+numbers, figures and claims. Preserve checks of unaffected steps. Two pipelines
+reading one wrong preprocessing output can agree exactly. Test the shared
+operation against a small independent input. For example, identical orbital
+labels do not guarantee identical projector frames. Check the parent space,
+actual projection, spin channel and weights before interpreting a difference.
 
 Compare each claim's strength with what was shown. Agreement between codes that share an
 approximation is not validation of that approximation, a finite-size trend is not a

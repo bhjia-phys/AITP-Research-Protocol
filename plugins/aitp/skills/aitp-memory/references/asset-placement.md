@@ -46,4 +46,11 @@ folder nesting records working ownership, not every scientific dependency.
 
 ## Split Git and cloud-mirror storage
 
-When a workspace splits Git (lightweight reasoning, TeX, and code) from Google Drive or cloud object storage, follow `storageTiers` and `roleStorage` in `plugins/aitp/assets/placement-rules.json`: keep `research.md`, `notes/`, `plan/`, `archive/`, `code/`, TeX sources, and `report.md` in Git (`git` tier), mirror heavy PDFs, compiled manuscripts, figures, talks, and raw numerical runs 1:1 at `<topic>/<role>/...` (`remote-mirror` tier) indexed by `<topic>/CLOUD.md`, and keep `builds/` and virtual/conda environments host-only (`ephemeral-local` tier). See [cloud storage](cloud-storage.md) and [aitp-cloud-storage](../../aitp-cloud-storage/SKILL.md).
+When a workspace splits Git from Google Drive or another store, follow
+`storageTiers` and `roleStorage` in [placement rules](../../../assets/placement-rules.json).
+Git holds the research backbone, notes, plans, code, TeX and run reports.
+The mirror maps retained PDFs, figures, talks and raw numerical runs to
+`<topic>/<role>/...` via the existing inventory. Builds and environments stay
+local. Placement determines where an asset belongs. Follow the
+[storage agreement](../../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+to decide when to transfer it, and distinguish [evidence states](cloud-storage.md).

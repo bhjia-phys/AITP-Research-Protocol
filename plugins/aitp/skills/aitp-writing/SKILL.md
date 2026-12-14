@@ -116,6 +116,13 @@ prose edit.
 
 ## Organize by what establishes the answer
 
+For each figure, name the inference that would be lost if it disappeared.
+Keep distinct controls, including null results that rule out an alternative.
+Put dense comparisons, units and uncertainties where they can be read together.
+Explain in prose what physical mechanism the comparison tests and what
+the finite data leave unresolved. For a requested critique alone, return
+observations and a revision plan without changing the draft.
+
 Privately identify the question, strongest supported answer, assumptions,
 decisive mechanism, evidence and unresolved obstacle. Use this to decide the
 order of explanation; do not create another required status document. Give each section an explanatory job:
@@ -196,6 +203,10 @@ the [claim table](references/paper-design.md#state-each-claim-at-the-strength-of
 matches phrasing to each status, from a definition to a conjecture.
 
 ## Keep the evidence in the right document
+
+For a missing source figure or a completed PDF or figure bundle retained in
+a split workspace, follow [the storage agreement](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
+Ordinary text edits and intermediate builds need no Drive transfer.
 
 In a research-memory note, retain useful relative links to TeX, PDFs, code,
 inputs, numerical reports and figures beside the statements they support. Long

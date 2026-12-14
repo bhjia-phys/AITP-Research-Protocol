@@ -31,6 +31,12 @@ class InstallAntigravityTests(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(skills_dir, "aitp-gemini-collaboration")))
         self.assertFalse(os.path.exists(os.path.join(self.dest, "hooks", "hooks.json")))
 
+        for rel in ("README.md", "skills/aitp-memory/SKILL.md", "skills/aitp-human-learning/SKILL.md"):
+            with open(os.path.join(self.dest, rel), encoding="utf-8") as fh:
+                self.assertNotIn("aitp-gemini-collaboration/SKILL.md", fh.read())
+        for rel in ("aitp-memory/scripts/cloud_catalog.py", "aitp-cloud-storage/scripts/cloud.py"):
+            self.assertTrue(os.path.isfile(os.path.join(skills_dir, rel)))
+
         # hooks.json should rewrite python3 -> python.
         hooks_path = os.path.join(self.dest, "hooks.json")
         self.assertTrue(os.path.isfile(hooks_path))

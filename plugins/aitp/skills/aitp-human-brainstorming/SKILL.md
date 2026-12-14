@@ -27,6 +27,11 @@ reasoning and evidence.
 
 ## Decide whether a human answer is needed
 
+A question about the reason for a choice asks for an explanation. Recover the
+original objective and evidence, test the objection, and say what observation
+would change the answer. Keep a supported decision in force unless the
+researcher changes the objective or the evidence warrants revision.
+
 First read the relevant request, decisions and notes, and inspect evidence that
 can resolve the uncertainty. Ask what would be done differently under the
 plausible answers. A question is useful when it settles the researcher's purpose,

@@ -9,6 +9,11 @@ not the correctness of any claim.
 
 ## Check a topic
 
+For [cloud-backed evidence](cloud-storage.md), missing archive-only entries
+warn, and pending or unknown entries fail. Explicit status overrides older
+lists. Legacy path declarations and unverified remote references are counted
+separately. This command never verifies remote objects.
+
 ```bash
 python3 scripts/check_topic.py TOPIC \
   --workspace TOPICS_ROOT --workspace KNOWLEDGE_COLLECTION \

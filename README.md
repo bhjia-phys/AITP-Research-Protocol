@@ -94,9 +94,11 @@ Use `aitp-research` for the scientific work. At task completion or handoff,
 needs updating, or the main argument has changed. `aitp-writing` shapes the first
 note and substantive revisions; `aitp-distill` teaches demonstrated reusable
 methods from the note and its evidence, and
-[`aitp-cloud-storage`](plugins/aitp/skills/aitp-cloud-storage/SKILL.md) manages 1:1
-split Git + Google Drive/Cloud topic storage (`<topic>/CLOUD.md` and selective sync)
-across machines and cloud containers. The two human interaction Skills help
+[`aitp-cloud-storage`](plugins/aitp/skills/aitp-cloud-storage/SKILL.md) helps
+resume a thin checkout, identify missing evidence and transfer an exact run
+across machines. The [portable helper](plugins/aitp/skills/aitp-cloud-storage/scripts/cloud.py)
+previews Git changes, compares selected files, seals and selectively restores backups using the Python
+standard library. Cloud transport stays with the authorized host adapter. The two human interaction Skills help
 when a consequential choice or learning need arises, and `aitp-verify` checks a
 consequential claim before it is relied on. All roles work around the same
 backbone, without requiring separate documents or mandatory phases.
@@ -170,7 +172,9 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-The Codex marketplace on `main` provides AITP `1.4.4-dev.1+codex.20261201` with independent research checks and Gemini collaboration.
+This checkout targets AITP `1.4.4-dev.3+codex.20261214` for Codex. Check the
+actual host's installed manifest and available skills before relying on a
+development feature. A pinned marketplace does not track the working tree.
 The [AITP 1.1.0 release](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/tag/v1.1.0)
 remains available as a versioned download. The research backbone and cycle,
 verification, computational and benchmark procedures, main and supporting note
@@ -178,10 +182,10 @@ standards, source-based learning, domain methods and numerical layouts in this
 development tree are newer than that release. This development tree exposes seven core
 Skills to Codex, Claude Code and Hakimi; the published release has four. The release
 contains the former teaching exercise; the current research examples are pending review.
-Codex and Claude Code additionally expose three nested LibRPA domain Skills:
-development, Ren GW/RPA notation and Ren GW/RPA writing. Hakimi discovers the
-containing bundles. The linked method library works in all
-three.
+The source contains three additional top-level skills for storage and
+cross-model collaboration and five nested methods covering LibRPA development,
+GW notation and writing, literature and monitored dynamics. Discovery depends on
+the host. The default Antigravity bundle omits the Gemini browser skill.
 
 For **Codex**, run in a terminal:
 

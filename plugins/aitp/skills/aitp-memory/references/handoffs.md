@@ -25,6 +25,10 @@ not say, and leave no dated hand-off files in the topic.
 - **Files and evidence:** exact paths for the inputs, scripts, reports and figures needed,
   with the inspected revision or dated snapshot, distinguished from later changes that
   were not inspected.
+- **Across machines:** include the [storage evidence](cloud-storage.md) only
+  for dependencies of the next step. Give the run-relative path, expected
+  digest, availability and tested recovery scope. Name the writer of any
+  shared note or inventory. Recheck the base before combining concurrent edits.
 - **Live work:** existing jobs and their run reports, who owns submission and integration,
   and which files the receiver may edit and which stay with the coordinator.
 - **Checks:** how the receiver should verify its own result.

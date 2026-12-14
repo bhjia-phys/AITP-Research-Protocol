@@ -1,29 +1,67 @@
-# Google Drive and Cloud Backends
+# Provider adapters for AITP backups
 
-`aitp-cloud-storage` keeps one workspace manifest (`drive-manifest.json`) and one 1:1 `<topic>/<role>/` directory layout across three execution backends. Choose the backend matched to the host.
+Keep provider access separate from [local verification and recovery](../SKILL.md).
+Select the adapter available to the current host. Check its live help, identity,
+scope and target folder before a transfer. Do not install a tool or change an
+account to answer a status question.
 
-## 1. Google Antigravity (`gdrive` CLI)
+## Existing workspace
 
-Antigravity installs the `gdrive` CLI and injects the user's OAuth credentials only when `gdrive` is invoked directly from the shell (`run_command`), not when spawned as a child process inside Python (`no credentials found`).
+If a workspace has a sync helper, check its actual commands and manifest version.
+For a slice, use the key containing the exact path, expected archive SHA-256,
+member path, file size and file digest. A direct download or an existing
+bootstrap bundle may be cheaper. Check the size before a large transfer.
+Do not assume a selective pull, role creation, remote registration or deletion
+is implemented. Use a scratch download and the bundled recover command if
+an adapter would replace working files.
 
-- **Read vs. mutate:** Always inspect with `gdrive readonly ls <folder_id> --json`, `gdrive readonly tree <folder_id>`, `gdrive readonly info <id>`, or `gdrive readonly url <id>`. Use `gdrive mutate mkdir`, `gdrive mutate upload`, or `gdrive mutate update` only after confirming the target does not already exist with the expected byte size.
-- **Two-step shell + Python workflow:**
-  1. Download or upload via bare `gdrive` in the shell (verify remote existence on retry with `readonly ls` so interrupted uploads never create duplicate Drive copies).
-  2. Hand off to `drive_sync.py extract` (SHA-256 check + safe extraction) or `drive_sync.py register` (updates `drive-manifest.json`, `<topic>/CLOUD.md`, and `STORAGE.md`).
-- **Quota and bundle sizing:** Shared Drive API query quotas (`403 rateLimitExceeded`) and transient `502` responses occur under rapid parallel requests or multi-hundred-MB single-stream uploads. Keep slice archives around or below 200–250 MB, limit concurrent uploads to two workers, and retry with exponential backoff (`15s, 30s, 45s, 60s...`).
+## Google Drive
 
-## 2. Linux Servers, Laptops, and Codespaces (`rclone`)
+In Antigravity Remote Agents, check the project's attached Drive resources
+and the remote Google Drive plugin first. Use the native read surface for
+an attached paper. For a current backup check request live object metadata.
+Use shell tools only when actually available in this environment. A local
+desktop mount, local OAuth session or desktop plugin does not establish
+remote access. A viewer URL cannot be passed to the archive helper as bytes.
 
-On standalone workstations, HPC login nodes, and GitHub Codespaces where Antigravity's OAuth wrapper is absent, configure [`rclone`](https://rclone.org/) once with a Google Drive remote named `gdrive`:
+Choose the [operation](../SKILL.md#when-to-use-google-drive) first. Use the
+host's Drive connector or its authenticated CLI. For a split workspace,
+resolve the topic and role from the existing map. Prefer a recorded object
+ID. If needed, search within the agreed folder and match the run and version.
+Treat a local-only record as local until separate evidence establishes a copy.
 
-```sh
-rclone config          # create remote named "gdrive" scoped to Drive
-python tools/drive_sync.py status
-python tools/drive_sync.py pull --topic quantum-chaos --role manuscripts
-```
+**Check availability.** Read the ID, parent, trash state, type, size and
+available checksum of the actual target, resolving shortcuts. Compare with
+the trusted entry. An inaccessible object is unconfirmed. A missing digest
+limits what a metadata check establishes. Do not download an archive to
+answer a status question. An unindexed archive cannot locate a specific member.
 
-When syncing large batches with `rclone`, pass throttling flags such as `--tpslimit 8 --transfers 2` if Google Drive returns rate-limit responses.
+**Read content.** Confirm the requested version and prefer a direct file,
+then the smallest known slice covering the path, then a suitable bundle.
+For binary recovery, materialize the original bytes in scratch and verify
+SHA-256 against a trusted receipt, even if provider metadata matched. Verify
+the member separately. A file reference alone is not a completed download.
+Use the host's native document reader for a Google document. An export cannot
+substitute for the original bytes of a stored binary.
 
-## 3. Google Cloud Storage (`gsutil` / `gcloud storage`, optional scale-out)
+For authorized backup, keep the content-addressed archive name in the chosen
+folder. Reuse only an exact verified match. A name collision, ambiguous parent
+or different digest stops the upload. On timeout look up the object before
+retrying. Read back the object and retain its stable ID and expected digest.
+If the provider omits SHA-256, use a fresh download for the agreed integrity
+check or report verification pending. Keep the source and previous versions.
 
-If numerical datasets exceed convenient Google Drive file operations (multi-terabyte sweeps or cluster checkpoints), keep the identical AITP relative path layout inside a GCS bucket (`gs://<bucket>/<workspace>/<topic>/<role>/...`), record exact `gs://...` URIs, byte sizes, and checksums in the same per-topic `CLOUD.md` and `report.md` provenance entries, and apply object-versioning or nearline lifecycle policies on the bucket rather than splitting the directory convention.
+Some hosts inject credentials only for a top-level command. Use that supported
+transport directly, with no credential copying. Pass the downloaded file to
+the AITP helper. Keep the original archive for registration and readback.
+Repacking a directory can change the archive hash.
+
+## Configured rclone or object storage
+
+Use the existing named remote and exact object key. Prefer an immutable object
+or create-only operation, with versioning where available. For a mounted
+cloud directory, seal the archive in separate local staging first. An upstream
+sync indicator or a file in a local mirror does not verify provider persistence.
+Check the actual provider object and use a fresh download for a restore drill.
+If no adapter is available, keep the verified local archive, state that remote
+transfer remains pending and continue work that does not depend on it.

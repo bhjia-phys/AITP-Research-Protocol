@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PLUGIN_ROOT = os.path.dirname(HERE)
@@ -32,6 +33,9 @@ def run_hook(flag, payload, env=None):
 class AntigravityHookTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
+        home = patch.dict(os.environ, {"HOME": self.tmp.name, "USERPROFILE": self.tmp.name})
+        home.start()
+        self.addCleanup(home.stop)
         self.topic = os.path.join(self.tmp.name, "topic")
         os.makedirs(self.topic)
         with open(os.path.join(self.topic, "research.md"), "w", encoding="utf-8") as fh:

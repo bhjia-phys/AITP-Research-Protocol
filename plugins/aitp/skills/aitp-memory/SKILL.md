@@ -23,7 +23,7 @@ researcher's choices, [aitp-research](../aitp-research/SKILL.md) for investigati
 synthesis and computation, [aitp-verify](../aitp-verify/SKILL.md) for checking claims,
 [aitp-writing](../aitp-writing/SKILL.md) for notes, papers and PDFs,
 [aitp-distill](../aitp-distill/SKILL.md) for reusable methods, and
-[aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) for managing 1:1 split GitHub + Google Drive/Cloud topic storage.
+[aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) for cross-machine work, backups and selective recovery.
 
 For cross-model collaboration when a second model can test a consequential step or
 offload bounded work: on GPT or Claude hosts with Computer Use, use
@@ -40,12 +40,19 @@ session.
 Start research work and substantive physics discussions here; a skill opened directly
 applies the same cycle. Within an ongoing task, reuse the context already recovered.
 
+In an Antigravity Remote Agent with an attached GitHub project, use the
+[remote workspace guide](references/antigravity-remote.md) on first use.
+Start from the attached checkout even when a local installation, submodule or
+Drive connection is absent.
+
 1. Recover the request, existing agreement and relevant backbone note; without a topic,
    start from the root without creating one.
 2. Read what the operation needs: opening and Current work for recall or status; the
    changed passage and its users for a local update; the whole affected account before
    a reinterpretation or restructuring; plus the parent passage for branch work and
-   the knowledge index once for theory or study.
+   the knowledge index once for theory or study. Use local evidence when it
+   suffices. For a requested Drive version, live backup check or missing
+   dependency, follow [when to use Google Drive](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
 3. Explain what the task should settle; surface unresolved consequential algorithm or
    material method choices before dependent edits or runs using
    [human brainstorming](../aitp-human-brainstorming/SKILL.md). Handle routine local
@@ -57,10 +64,21 @@ applies the same cycle. Within an ongoing task, reuse the context already recove
 5. At a natural pause or handoff, apply the [write decision](#timing-and-recovery) to
    the result and any demonstrated reusable method. Retain durable outcomes in their
    primary homes and repair affected uses within scope; read-only work makes no edits.
+   At a completed milestone or handoff in a shared project, apply the
+   [checkpoint rules](../aitp-cloud-storage/SKILL.md#when-to-publish-a-research-checkpoint).
+   Check [backup coverage](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+   for retained files under the storage agreement. Surface gaps even if the note is unchanged.
    When the record must stand on its own, run
    [independent process review](#independent-process-review).
 6. Close with the supported answer and warranted next move: do authorized routine work,
    propose consequential choices, and retain agreed directions in the backbone.
+
+When the researcher wants to learn or review each scientific inference as
+work proceeds, [teach the step as it happens](../aitp-human-learning/SKILL.md#teach-a-research-step-as-it-happens).
+Recover the latest scope of autonomy, reserved reviews and requested
+[dependency view](../aitp-human-learning/SKILL.md#show-dependencies-and-delegated-decisions)
+before continuing. A newer delegation supersedes only the restrictions it
+changes. Keep scientific support separate from permission to act.
 
 The cycle repeats when evidence changes the question; select guidance for an unmet
 need, not every linked skill. Explain an intended consequential change before making
@@ -99,7 +117,7 @@ staged work, follow [plans](references/plans.md).
 | A whole-topic check, or moving several files inside a topic | [Checks and moves](references/checks-and-moves.md) |
 | The end-of-reply architecture check, or the researcher says "tidy" | [Reply check](references/tidy.md) |
 | Source trees, builds, environments, tests and runs | [Numerical assets](references/numerical-assets.md) |
-| Cloud-mirrored topics (`CLOUD.md`, Google Drive / Cloud 1:1 split storage) | [Cloud storage](references/cloud-storage.md) and [aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) |
+| Another machine, Google Drive, backup, missing raw data, new heavy evidence or partial checkout | [When to check, fetch or store](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) and [evidence states](references/cloud-storage.md) |
 | Shared concepts, source readings or a pointer row for a result | [Shared knowledge](references/shared-knowledge.md) |
 | Where a new result, failure or correction goes | The [placement table](../aitp-writing/references/research-note.md#add-move-and-remove-material-without-losing-the-thread) |
 | Notes under Git: checkpoints or earlier versions | [Version history](references/version-history.md) |
@@ -146,6 +164,13 @@ TeX main note) via the working folder and README links:
 State briefly what this session should settle. For Atlas context blocks, host goals,
 side investigations and whole-note reading depth, read
 [editing and recovery details](references/editing-and-recovery.md).
+
+When the question is “where is the actual file?”, follow the producing report
+to its script, inputs and outputs. If a note search misses it, search filenames
+in the relevant workspace including permitted ignored outputs. Check the
+candidate against the run and revision. A path in a note, a local file and
+a [remote declaration](references/cloud-storage.md) support different answers.
+State the search scope if unresolved. Do not reconstruct an input from memory.
 
 ## Repair an outdated main note during use
 

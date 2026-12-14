@@ -29,6 +29,7 @@ import argparse, fnmatch, json, os, re, sys, unicodedata, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from cloud_catalog import link_states
 from topic_layout import current_entries, material_dirs
 
 RULES = os.path.normpath(os.path.join(HERE, "..", "..", "..", "assets", "placement-rules.json"))
@@ -184,49 +185,19 @@ def find_cloud_manifest(start):
         cur = parent
 
 
-def load_cloud_paths(manifest_path):
-    """Load normalized absolute paths known to exist in remote cloud storage."""
-    if not manifest_path or not os.path.isfile(manifest_path):
-        return set()
-    try:
-        with open(manifest_path, encoding="utf-8") as fh:
-            data = json.load(fh)
-    except (OSError, ValueError):
-        return set()
-    if not isinstance(data, dict):
-        return set()
-    mp = os.path.abspath(manifest_path)
-    if os.path.basename(os.path.dirname(mp)) == ".aitp":
-        base = os.path.dirname(os.path.dirname(mp))
+def cloud_link(states, target, stats, rep, where, raw):
+    state = states.get(target)
+    if state is None:
+        return False
+    if state == 'declared':
+        stats['remote_mirrored'] += 1
+    elif state == 'legacy':
+        stats['legacy_declarations'] += 1
     else:
-        base = os.path.dirname(mp)
-    rels = []
-    dbp = data.get("drive_backed_paths")
-    if isinstance(dbp, list):
-        rels.extend(p for p in dbp if isinstance(p, str))
-    files = data.get("files")
-    if isinstance(files, dict):
-        for k, v in files.items():
-            if isinstance(k, str):
-                rels.append(k)
-            if isinstance(v, dict):
-                for key in ("path", "aitp_path"):
-                    if isinstance(v.get(key), str):
-                        rels.append(v[key])
-    elif isinstance(files, list):
-        for item in files:
-            if isinstance(item, str):
-                rels.append(item)
-            elif isinstance(item, dict):
-                for key in ("path", "aitp_path"):
-                    if isinstance(item.get(key), str):
-                        rels.append(item[key])
-    slices = data.get("role_slices")
-    if isinstance(slices, dict):
-        for sl in slices.values():
-            if isinstance(sl, dict) and isinstance(sl.get("paths"), list):
-                rels.extend(p for p in sl["paths"] if isinstance(p, str))
-    return {os.path.normpath(os.path.join(base, p)) for p in rels if p}
+        stats['unavailable_cloud'] += 1
+        rep.add("warning" if state == 'archive-only' else "error",
+                "cloud-" + state, where, raw)
+    return True
 
 
 def main():
@@ -249,12 +220,18 @@ def main():
     SKIP_REPOS = not a.include_repos
     rules = json.load(open(a.rules, encoding="utf-8"))
     manifest_path = os.path.abspath(a.cloud_manifest) if a.cloud_manifest else find_cloud_manifest(root)
-    cloud_paths = load_cloud_paths(manifest_path)
+
     allow_names = set(rules["root"]["allowNames"])
     allow_ext = set(rules["root"]["allowExtensions"])
     study_dirs = material_dirs(rules)
     rep = Report()
-    stats = {"active_markdown": 0, "frozen_markdown": 0, "links": 0, "external_links": 0,
+    try:
+        cloud_paths = link_states(manifest_path) if manifest_path else {}
+    except (OSError, ValueError, TypeError) as exc:
+        rep.add("error", "cloud-manifest", manifest_path, str(exc))
+        cloud_paths = {}
+    stats = {"legacy_declarations": 0, "unavailable_cloud": 0,
+             "active_markdown": 0, "frozen_markdown": 0, "links": 0, "external_links": 0,
              "frozen_unresolved": 0, "incoming_links": 0, "remote_mirrored": 0}
     graph = {}
 
@@ -275,8 +252,8 @@ def main():
             if not os.path.exists(tgt):
                 if frozen:
                     stats["frozen_unresolved"] += 1
-                elif os.path.normpath(tgt) in cloud_paths:
-                    stats["remote_mirrored"] += 1
+                elif cloud_link(cloud_paths, tgt, stats, rep, where, raw):
+                    pass
                 elif inside:
                     rep.add("error", "broken-link", where, raw)
                 else:
@@ -313,8 +290,8 @@ def main():
                 stats["incoming_links"] += 1
                 where = f"{p}:{line_of(text, pos)}"
                 if not os.path.exists(tgt):
-                    if os.path.normpath(tgt) in cloud_paths:
-                        stats["remote_mirrored"] += 1
+                    if cloud_link(cloud_paths, tgt, stats, rep, where, raw):
+                        pass
                     else:
                         rep.add("error", "incoming-broken", where, raw)
                 elif anchor and tgt.endswith(".md") and os.path.isfile(tgt):
@@ -393,7 +370,9 @@ def main():
     stats["nested_repositories_skipped"] = sum(1 for x in SKIPPED_REPOS if x.startswith(root + os.sep))
     errors, warnings = rep.count("error"), rep.count("warning")
     print(f"topic: {root}")
-    remote_note = f"; remote-mirrored (not pulled) {stats['remote_mirrored']}" if stats["remote_mirrored"] else ""
+    remote_note = f"; remote declarations (unverified) {stats['remote_mirrored']}" if stats["remote_mirrored"] else ""
+    if stats["legacy_declarations"]:
+        remote_note += f"; legacy path declarations (unverified) {stats['legacy_declarations']}"
     print("main notes {main_notes}; study notes {study_notes}; active Markdown {active_markdown}; frozen {frozen_markdown}; "
           "links {links}; leaving the topic {external_links}; incoming {incoming_links}; "
           "frozen unresolved (not repaired) {frozen_unresolved}; nested repositories skipped "

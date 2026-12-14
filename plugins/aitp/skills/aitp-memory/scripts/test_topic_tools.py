@@ -321,12 +321,32 @@ with tempfile.TemporaryDirectory() as tmp:
         "schema_version": 2,
         "drive_backed_paths": ["demo-topic/references/paper.pdf"],
         "files": {
-            "demo-topic/calculations/run1/raw.h5": {"topic": "demo-topic", "role": "calculations"}
+            "demo-topic/calculations/run1/raw.h5": {"tier_status": "remote-only", "drive_id": "demo"}
         },
     }), encoding="utf-8")
     code, kinds, rep, text = check(str(cloud_topic), str(cloud_know), "--strict")
-    expect(code == 0 and not kinds and rep["stats"]["remote_mirrored"] == 2,
-           f"CLOUD.md and remote-mirrored manifest links pass --strict (got code={code}, kinds={kinds}, stats={rep['stats']})")
+    expect(code == 0 and not kinds and rep["stats"]["remote_mirrored"] == 1
+           and rep["stats"]["legacy_declarations"] == 1, "legacy and remote declarations stay distinct")
+
+    for row, kind in [
+        ({"tier_status": "local-archive-only", "drive_id": "stale"}, "cloud-archive-only"),
+        ({"status": "pending"}, "cloud-pending"),
+        ({"tier_status": "remote-only", "role_slice": "absent"}, "cloud-unknown"),
+        ({}, "cloud-unknown"),
+    ]:
+        paths = ["demo-topic/references/paper.pdf", "demo-topic/calculations/run1/raw.h5"]
+        (cloud_ws / "drive-manifest.json").write_text(json.dumps({
+            "drive_backed_paths": paths, "files": {k: row for k in paths},
+        }), encoding="utf-8")
+        code, kinds, rep, text = check(str(cloud_topic), str(cloud_know), "--strict")
+        expect(code == 1 and rep["stats"]["remote_mirrored"] == 0 and
+               [r["kind"] for r in rep["findings"]].count(kind) == 2,
+               f"{kind} overrides legacy declarations on incoming and internal links")
+
+    (cloud_ws / "drive-manifest.json").write_text('{"files":', encoding="utf-8")
+    code, kinds, rep, text = check(str(cloud_topic), str(cloud_know))
+    expect(code == 1 and any(r["kind"] == "cloud-manifest" for r in rep["findings"]),
+           "invalid manifest is a coverage error")
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

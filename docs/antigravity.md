@@ -1,5 +1,29 @@
 # AITP in Google Antigravity
 
+## Remote Agents with a GitHub repository
+
+For [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/),
+ship the research Skills with the attached repository. The desktop installer
+below is separate. From an AITP checkout, export into a fresh staging directory.
+
+```sh
+python3 scripts/export-antigravity-workspace.py /tmp/aitp-remote-candidate
+```
+
+Review the result and integrate its contents under the research repository's
+`.agents/`, preserving any unrelated customizations. Link the repository
+`AGENTS.md` to `.agents/skills/aitp-memory/SKILL.md` and its
+[remote guide](../plugins/aitp/skills/aitp-memory/references/antigravity-remote.md).
+Validate in a plain checkout without submodules before publication. Start a
+fresh remote conversation on the resulting revision. This profile has eight
+top-level Skills with linked methods and standard-library helpers. It excludes
+desktop hooks, global configuration and the two desktop collaboration adapters.
+Review prompts are references, with no assumption of registered agents.
+The export records its base revision and actual file digests, including working
+edits to tracked files. Stage new resources before a development export.
+Use a clean, committed revision for a release. Regenerate when updating the workspace copy. Local plugin updates do
+not automatically update an attached repository.
+
 Google Antigravity uses the same `plugins/aitp/skills/` files, `assets/`, and
 standard-library Python helpers as Codex, Claude Code, DSH and Hakimi. Its native
 [plugin manifest](../plugins/aitp/plugin.json) and root

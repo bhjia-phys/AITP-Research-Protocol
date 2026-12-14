@@ -11,6 +11,14 @@ or connections. Answer it from the existing records only: no note creation, on-u
 repair or close write-back, even when records look stale. Report stale or conflicting
 records instead of editing them.
 
+Distinguish "where did we leave off?" from "is the job running now?".
+The first needs the last supported result and unsolved step. The second needs
+a live observation where possible. A status entry, remote worktree or file
+timestamp cannot by itself establish a current job state. For a thin checkout,
+[check storage declarations](cloud-storage.md) without pulling data. If the
+question concerns current remote availability, [check live metadata](../../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
+Distinguish a recorded location from a copy observed now and a tested recovery.
+
 Determine the scope the question asks about, such as a topic, a campaign or all its
 materials, from the main notes' links and the calculation locations. Gather the main
 note's current answer and, from Current work, each relevant thread's disposition, date

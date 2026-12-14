@@ -119,6 +119,17 @@ def install(dest, python_cmd, no_hooks=False, include_gemini_collaboration=False
             continue
         shutil.copy2(os.path.join(SOURCE_PLUGIN, filename), os.path.join(dest, filename))
 
+    if not include_gemini_collaboration:
+        # A filtered bundle must not ask a learner to open a removed file.
+        for rel in ("README.md", "skills/aitp-memory/SKILL.md", "skills/aitp-human-learning/SKILL.md"):
+            path = os.path.join(dest, rel)
+            with open(path, encoding="utf-8") as fh:
+                text = fh.read()
+            text = re.sub(r"\[([^\]]+)\]\((?:\.\./|skills/)aitp-gemini-collaboration/SKILL\.md\)",
+                          r"\1 (optional on other hosts, omitted here)", text)
+            with open(path, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(text)
+
     if not no_hooks:
         adapt_hooks_json(os.path.join(dest, "hooks.json"), python_cmd)
 

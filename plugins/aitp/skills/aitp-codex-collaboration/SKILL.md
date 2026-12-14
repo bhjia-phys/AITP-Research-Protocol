@@ -1,6 +1,6 @@
 ---
 name: aitp-codex-collaboration
-description: Delegate background independent formula checks, adversarial derivation reviews, and bounded coding or numerical implementation to the local OpenAI Codex CLI (codex exec) while the lead session runs the research discussion and owns AITP notes. Use when a second model check or background coding worker helps the current task.
+description: On a Gemini-led host with a local Codex CLI, delegate background independent formula checks, adversarial derivation reviews, and bounded coding or numerical implementation to the local OpenAI Codex CLI (codex exec) while the lead session runs the research discussion and owns AITP notes. Use when a second model check or background coding worker helps the current task.
 ---
 
 # Work with Codex in the background
@@ -37,6 +37,10 @@ a delegation round. In research, reuse the context recovered by
   genuinely independent. Ask Codex to derive the result, test dimensions or
   limiting cases, or search for a minimal counterexample. Record exactly what
   context Codex saw when reporting independence.
+  Use a clean scratch directory containing only the authorized inputs for
+  a blind check. Ephemeral history alone does not hide answers in project
+  instructions, notes or prior outputs. If the worker saw the answer, describe
+  it as a review of an existing result.
 - **Adversarial review or formula discussion.** Use read-only execution
   (`-s read-only`, keeping the session resumable if a follow-up round may be
   needed) with the theory/reasoning profile (`-p aitp-theory` when present).

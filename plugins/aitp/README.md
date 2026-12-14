@@ -26,7 +26,7 @@ Install the versioned release in **Hakimi** with:
 /plugins install https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip
 ```
 
-For **Codex**, install AITP from the repository marketplace on `main`. The Codex version is recorded in the [plugin manifest](.codex-plugin/plugin.json).
+For **Codex**, install AITP from the repository marketplace on `main`. The source checkout records the Codex version in `plugins/aitp/.codex-plugin/plugin.json`.
 
 ```sh
 codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
@@ -90,7 +90,7 @@ Antigravity uses the native root [`plugin.json`](plugin.json) and [`hooks.json`]
 `skills/` and `assets/` tree. The installer copies the bundle to
 `~/.gemini/config/plugins/aitp/`, adapts the installed copies of `agents/aitp-reader.md` and
 `agents/aitp-reviewer.md` to Antigravity's subagent schema, and configures the host Python
-command in `hooks.json`. See the [Antigravity guide](../../docs/antigravity.md) for details.
+command in `hooks.json`. The repository guide is in `docs/antigravity.md`.
 
 Start a new host thread after installation.
 
@@ -153,9 +153,14 @@ covers model capability, live review and how the lead changes course.
   researcher's consequential choices and turns ideas into seeds or agreed branches.
 - [aitp-distill](skills/aitp-distill/SKILL.md) turns a demonstrated procedure into a
   focused local Skill.
-- [aitp-cloud-storage](skills/aitp-cloud-storage/SKILL.md) manages 1:1 split GitHub +
-  Google Drive/Cloud topic storage (`<topic>/CLOUD.md`, per-role selective pull/push,
-  provenance tracking, and container disk dehydration).
+- [aitp-cloud-storage](skills/aitp-cloud-storage/SKILL.md) checks storage
+  declarations, backs up exact runs and restores verified files across machines.
+  [When to use Google Drive](skills/aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+  distinguishes live status checks, selective reads and authorized backups.
+  [Preview a handoff](skills/aitp-cloud-storage/SKILL.md#preview-a-handoff)
+  before combining local and remote edits. The
+  [bundled helper](skills/aitp-cloud-storage/scripts/cloud.py) works without
+  workspace-specific scripts. Remote transfers use the host's authorized tools.
 
 ```mermaid
 flowchart TB
@@ -323,7 +328,7 @@ plugin-agent discovery use its instructions in a fresh subagent or separate sess
 
 <a id="session-reminders"></a>
 
-Codex and Claude Code use one optional [SessionStart hook](hooks/hooks.json) at
+Codex and Claude Code use one optional SessionStart hook (`plugins/aitp/hooks/hooks.json` in the repository) at
 startup, resume, clear and compaction. It reads only the bundled
 [short reminder](hooks/session-start.txt), and after a compaction also the
 [compaction notice](hooks/post-compact.txt); it neither reads research files nor

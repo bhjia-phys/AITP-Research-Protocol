@@ -27,6 +27,7 @@ as the evidence requires. A member continues its assignment in the existing team
 | Combining several sources into one argument | [Synthesis across sources](references/literature.md#synthesize-several-sources) |
 | Designing, running or debugging a calculation; developing code; a benchmark; reproducing a paper; comparing with an earlier value | [Computational work](references/computational-work.md) |
 | Preparing, observing or diagnosing a batch job | [Slurm work](references/slurm.md) |
+| A needed input is missing locally, a run produces stable evidence, or the next analysis moves to another machine | [Selective reads and backup decisions](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) |
 | A field's methods, conventions and standard sources | [Domain methods](#domain-methods) |
 | Checking a consequential claim, number or reference | [aitp-verify](../aitp-verify/SKILL.md) |
 | Learning from chosen authors | [Exemplar authors](references/exemplar-authors.md) |
@@ -62,6 +63,14 @@ different outcomes would mean. Use the smallest informative case before an
 expensive expansion, while recognizing when a small case removes the very
 obstruction being studied. Do not turn this into fixed phases or require a host
 Goal, Research Mode or Action for ordinary work.
+
+When explanations compete, state their differing predictions for the same
+observable before choosing the next test. For a moving finite-size crossing,
+identify which held-out size or change of boundary conditions would separate
+the proposed drift laws. Report an unbracketed crossing as such. If all
+predictions fit within the uncertainty, explain the missing independent
+constraint. In a derivation, attempt the first missing bound and identify
+the assumption needed to make its constant uniform.
 
 Pursue a promising analogy, counterexample or competing mechanism with a bounded
 test inside the agreed scope. Choose a case where its prediction differs from the

@@ -139,6 +139,11 @@ second input-description protocol for an ordinary reader change.
 
 ## Solid calculations require band paths
 
+This section applies when preparing or running a solid-material calculation.
+Reviewing a PR, tracing existing data, reproducing a frozen record or testing
+a reader on a fixture does not create a new material run. Use the workspace's
+material method for input preparation and carry forward its agreed settings.
+
 For solid-material runs in this workflow, include a band path as part of the
 calculation, including bounded material pilots. Before any submission, recover
 an already agreed path; otherwise ask the researcher which path to use or

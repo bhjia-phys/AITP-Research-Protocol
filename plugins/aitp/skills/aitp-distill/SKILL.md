@@ -81,7 +81,9 @@ agent can perform with existing tools.
 ## Check with a concrete use
 
 Check name, description, local references and unfinished placeholders with the
-host's available Skill validator. Then, when practical, apply the instructions
+host's available Skill validator. When discovery matters, try a request that omits
+the Skill name and inspect the evidence actually selected. Include a near miss
+where the right response should do less. Then, when practical, apply the instructions
 to a small different instance that changes a consequential assumption or input, and
 include a plausible case it should reject or qualify. Repeating the motivating example
 only demonstrates replay. If no transfer check is feasible, retain that limit and the

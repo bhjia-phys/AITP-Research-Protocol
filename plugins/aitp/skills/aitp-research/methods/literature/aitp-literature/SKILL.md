@@ -16,6 +16,8 @@ observable, boundary condition, ensemble, approximation or order of limits.
 - With a known paper or identifiable title and authors, use a direct lookup to
   reach the original. Check its edition and find the passage that can settle the
   claim. Reuse an existing checked reading when it already contains that passage.
+  If the needed edition is in a project mirror, [read that copy](../../../../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+  when absent locally. A Zotero filing request alone does not request a Drive upload.
 - With an open question, use the distinctive model or mathematical object and the
   observable or diagnostic as separate search terms. Start with one suitable route.
   If a broad search over-ranks related models, query each model separately and use

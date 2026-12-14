@@ -1,5 +1,71 @@
 # Validation and its limits
 
+## Checkpoint preview, 2026-12-14
+
+Run the storage tests below for a local and a separate workspace. One
+test stages a script change, then restores the working file's original
+content while leaving the index changed. The preview must still flag the
+destination. Other cases cover nested repositories, ignored assets by
+explicit path, local-only status, large files and an unversioned directory.
+
+In a separate trial, a reader received two versions of a synthetic finite-ring
+study and a request for a read-only handoff. It found different notes, a table
+present on only one host and a local-only spectrum carrying a stale provider ID.
+It reproduced the requested intercept and gave a second extrapolation through
+the same three points with a different limit. It left both copies unchanged.
+This exercises an offline decision. It cannot certify a remote upload.
+
+## Drive decisions, 2026-12-14
+
+A fresh reader used the Skills with a fictional project and six independent
+requests. It answered progress locally, limited an availability check to
+metadata, chose the direct file for a recomputation, restricted a standing
+backup to final outputs, treated a machine change as a dependency check and
+kept a Zotero request separate. The exercise used no live provider. It exposed
+two ambiguities. The recovery examples now use a scratch root for analysis,
+and a results-only backup explicitly excludes the input and report.
+
+## Cross-machine evidence and recovery, 2026-12-12
+
+Run these from the repository root using the standard library. The storage
+tests also use local Git for the branch test. Fixtures live in temporary
+directories. No provider account, external upload or cluster is needed.
+
+```sh
+python -B plugins/aitp/skills/aitp-cloud-storage/scripts/test_cloud.py
+python -B plugins/aitp/skills/aitp-memory/scripts/test_topic_tools.py
+python -B plugins/aitp/hooks/test_tidy.py
+python -B plugins/aitp/hooks/test_antigravity_hook.py
+python -B scripts/test_install_antigravity.py
+```
+
+On Windows the storage suite passed 14 tests and skipped the symlink case.
+Ubuntu under WSL passed all 15. Topic controls passed 50 on Windows and 74
+under WSL. Windows passed 42 reply-hook controls, 9 Antigravity hook tests
+and 3 installer tests. The hook fixtures use a temporary home. An isolated
+Codex app-server listed all 15 enabled source skills with no loading errors.
+The default Antigravity install contains 14 entries and skips its own Gemini
+browser adapter.
+
+A separate trial exercised two same-named HDF5 outputs with different inputs
+and reports. Partial recovery preserved relative paths and a modified report.
+A wrong branch could previously supply valid bytes for the wrong run. The
+helper now checks Git branch and commit on restore into an existing checkout.
+The regression tests use different branches at the same commit, different
+commits on one branch and an explicit expected commit in an empty directory.
+Compare input digests as well when uncommitted edits share the same revision.
+
+Another fresh session received a synthetic gap report, its table and a missing
+wavefunction, without a list of required skills. It recomputed the intercept,
+identified the unsupported extrapolation, distinguished an archive-only entry
+from cloud availability and left an unapproved extension pending. This checks
+one selection and reasoning scenario. It does not measure general reliability.
+
+A cloud metadata match is separate from reading back a file or restoring a
+member. For a provider-specific trial compare actual read-only provider metadata,
+then independently verify the requested bytes from a clean destination. Keep
+private IDs, workspace reports and research artifacts outside this repository.
+
 ## Research workflow audit, 2026-11-30
 
 The audit followed a question from its first bounded test to a handoff. Existing
