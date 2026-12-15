@@ -20,6 +20,22 @@ reviews and bounded coding or numerical work to the local OpenAI Codex CLI
 (`codex exec`) in the background while keeping AITP note ownership in the lead
 session.
 
+## Where to start
+
+Choose the [workspace mode](skills/aitp-memory/references/workspace-modes.md)
+from the request and project agreement. Start locally by default. Hybrid
+shares selected work. Cloud uses a remote copy with temporary execution space.
+The [directory example](skills/aitp-memory/references/workspace-modes.md#find-a-file)
+works in all three modes. Keep the files and their links in place.
+
+| Need | Skill or directory |
+| --- | --- |
+| Core research | [Memory](skills/aitp-memory/SKILL.md), [research](skills/aitp-research/SKILL.md), [verification](skills/aitp-verify/SKILL.md), [writing](skills/aitp-writing/SKILL.md) and [distillation](skills/aitp-distill/SKILL.md) |
+| Human interaction | [Brainstorming](skills/aitp-human-brainstorming/SKILL.md) and [learning](skills/aitp-human-learning/SKILL.md) |
+| Collaboration | The optional host adapters above. Keep one owner for each edit. |
+| Storage | [Backups, selective recovery and shared checkpoints](skills/aitp-cloud-storage/SKILL.md) when needed |
+| Domain methods | [Method library](skills/aitp-research/references/method-library.md) under `skills/aitp-research/methods/` |
+
 ## Installation
 
 Codex and Google Antigravity are the two maintained platforms. Other host

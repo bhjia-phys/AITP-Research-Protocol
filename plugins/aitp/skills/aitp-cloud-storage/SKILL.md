@@ -1,6 +1,6 @@
 ---
 name: aitp-cloud-storage
-description: Decide when to check Google Drive, fetch missing research evidence or back up stable results in AITP. Use for Git checkpoint decisions, comparing local and remote workspaces, backup status, thin checkouts, handoffs and selective recovery.
+description: Handle requested backups, selective recovery and agreed Hybrid or Cloud handoffs. Compare selected evidence across machines. Ordinary Local research needs no storage setup or provider access.
 ---
 
 # Work across machines without losing evidence
@@ -8,6 +8,12 @@ description: Decide when to check Google Drive, fetch missing research evidence 
 Use [memory](../aitp-memory/SKILL.md#the-research-cycle) for the question and
 the owning note. The bundled helper operates on local files. The host performs
 any live [provider operations](references/google-drive-backends.md).
+
+First resolve [Local, Hybrid or Cloud](../aitp-memory/references/workspace-modes.md).
+A local-only task stays offline for storage, including metadata checks.
+For an explicit local backup use the archive helper with a separate local
+destination. In a hosted workspace, temporary files can disappear at session
+end. Verify the durable copy before describing a handoff as complete.
 
 ## When to use Google Drive
 
@@ -41,9 +47,10 @@ Git publication, permission changes or cleanup.
 
 ## When to publish a research checkpoint
 
-Use the same rule locally and remotely. Save edits in the working copy as
-you go. A checkpoint is a unit another session can use, including a checked
-negative result. Preview it when one of these events happens.
+Save edits in the working copy as you go. For **Local**, stop there unless
+local versioning or a backup was requested. The following preview and
+publication steps apply only to a requested or agreed shared handoff.
+A checkpoint is a unit another session can use, including a checked negative result.
 
 | Event | What to keep |
 | --- | --- |

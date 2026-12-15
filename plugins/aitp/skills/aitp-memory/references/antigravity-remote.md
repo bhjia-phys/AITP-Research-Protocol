@@ -1,4 +1,10 @@
-# Research in an Antigravity remote conversation
+# Research in Codex Cloud or Antigravity Remote
+
+In either environment, follow the checked-in instructions and inspect the
+available tools for this session. Use the selected remote branch as the
+starting point for [Cloud](workspace-modes.md) work. In Hybrid, check
+whether the last desktop handoff reached that branch. A remote checkout
+alone cannot establish the status of unshared data.
 
 Use the attached repository that owns the question. If multiple repositories
 are attached, locate the research root via its README, root note and workspace
@@ -69,4 +75,4 @@ Separate two review questions.
   available diff, run records and note. Call this a partial evidence check.
   Do not reconstruct a conversation or certify full process compliance.
 
-Before leaving, follow the [checkpoint rules](../../aitp-cloud-storage/SKILL.md#when-to-publish-a-research-checkpoint).
+For an authorized shared handoff, follow the [checkpoint rules](../../aitp-cloud-storage/SKILL.md#when-to-publish-a-research-checkpoint).

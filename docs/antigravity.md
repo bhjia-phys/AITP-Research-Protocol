@@ -2,6 +2,11 @@
 
 ## Remote Agents with a GitHub repository
 
+The same portable export works as repository instructions for Codex Cloud.
+Keep the existing export command and directory layout for both hosts.
+Link the repository entry to the [workspace modes](../plugins/aitp/skills/aitp-memory/references/workspace-modes.md).
+Use the host's actual permissions and available storage tools.
+
 For [Antigravity Remote Agents](https://antigravity.google/docs/remote-agents/),
 ship the research Skills with the attached repository. The desktop installer
 below is separate. From an AITP checkout, export into a fresh staging directory.

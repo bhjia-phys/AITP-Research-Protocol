@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export repository skills to a NEW staging directory. No Git or host writes."""
+"""Export shared Codex Cloud and Antigravity Remote instructions to a new directory."""
 import argparse
 import hashlib
 import json
@@ -57,7 +57,8 @@ def collect():
     if any('skills/' + skill + '/SKILL.md' not in result for skill in SKILLS):
         raise ValueError('incomplete skill set')
     for required in ('aitp-cloud-storage/scripts/cloud.py', 'aitp-memory/scripts/cloud_catalog.py',
-                     'aitp-memory/references/antigravity-remote.md'):
+                     'aitp-memory/references/antigravity-remote.md',
+                     'aitp-memory/references/workspace-modes.md'):
         if 'skills/' + required not in result:
             raise ValueError('missing tracked resource ' + required)
     return result
@@ -68,6 +69,9 @@ def export(destination):
     meta = dict(source='bhjia-phys/AITP-Research-Protocol',
                 base=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=SOURCE, text=True).strip(),
                 profile='antigravity-remote', skills=sorted(SKILLS),
+                # Keep the profile name for existing consumers.
+                hosts=['codex-cloud', 'antigravity-remote'],
+                version=json.loads((PLUGIN / 'plugin.json').read_text(encoding='utf8'))['version'].split('+')[0],
                 sha256={k: hashlib.sha256(v).hexdigest() for k, v in sorted(files.items())})
     destination.mkdir(parents=True, exist_ok=False)
     for name, data in files.items():

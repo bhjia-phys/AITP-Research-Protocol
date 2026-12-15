@@ -5,7 +5,23 @@ across sessions. Its memory is an editable article with links to derivations,
 code, calculations, references and figures. The agent reads and edits ordinary
 files with the host's existing tools.
 
-AITP currently has three parts:
+## Start with your files
+
+Open an existing topic or begin with a question. AITP works with one set of
+notes in three [workspace modes](plugins/aitp/skills/aitp-memory/references/workspace-modes.md).
+
+| Mode | Where work is kept | What you need |
+| --- | --- | --- |
+| **Local** (default) | Your research folder | Files and an agent. Git and cloud storage are optional. |
+| **Hybrid** | A working folder with selected shared copies | An agreed destination and scope for handoffs |
+| **Cloud** | A remote repository and storage for retained evidence | A hosted workspace with access to the specific files. No permanent desktop copy is required. |
+
+Use the same topic paths on either supported platform. Read the
+[example directory map](plugins/aitp/skills/aitp-memory/references/workspace-modes.md#find-a-file) and
+[test one handoff](plugins/aitp/skills/aitp-memory/references/workspace-modes.md#test-a-handoff) before relying on remote recovery.
+A storage choice does not grant transfer or deletion rights.
+
+## How AITP works
 
 | Part | What it does |
 | --- | --- |
@@ -42,8 +58,9 @@ Writing and research guidance do not constitute the future taste component.
 ## Supported platforms
 
 Active development and release checks cover **Codex** and **Google Antigravity**.
-Both use the same research Skills. Antigravity has a desktop plugin and a
-repository export for remote agents. See [installation](#use-and-installation).
+Both use the same research Skills. Hosted tasks can read the
+[portable repository export](docs/antigravity.md#remote-agents-with-a-github-repository)
+without desktop hooks or a global plugin. See [installation](#use-and-installation).
 
 Claude Code, DeepSeek Harness and Hakimi integrations are on hold. Their
 existing manifests and older documentation remain available for reference.
@@ -169,14 +186,14 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.4`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.5`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
 | --- | --- | --- |
 | Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 10 top-level Skills and 5 nested methods |
 | Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 9 top-level Skills by default and the same nested methods |
-| Antigravity remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 8 top-level Skills and nested methods, without desktop adapters or hooks |
+| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 8 top-level Skills and nested methods, without desktop adapters or hooks |
 
 The [LibRPA method](plugins/aitp/skills/aitp-research/methods/librpa/README.md)
 covers code review, QSGW and cRPA setup with Oh My LibRPA, and retrieving
@@ -203,7 +220,7 @@ See the [Antigravity guide](docs/antigravity.md) for layout, hooks and platform 
 
 Start a new session after installation. For local Codex development, register
 the checkout path in place of the GitHub source and install `aitp@aitp-protocol`.
-For Antigravity remote agents, regenerate the repository export separately.
+For hosted workspaces, regenerate the repository export separately.
 A desktop update leaves attached research repositories unchanged.
 
 The repository and marketplace keep their historical names; the product and

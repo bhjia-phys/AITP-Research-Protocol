@@ -1,6 +1,6 @@
 # Cross-machine research and storage
 
-Git normally holds the reasoning, code, scripts, parameters, small tables and
+For [Hybrid or Cloud](workspace-modes.md) projects, Git commonly holds the reasoning, code, scripts, parameters, small tables and
 run reports. Heavy data, PDFs and compiled artifacts can live in remote storage.
 Builds, environments and caches normally stay local. Follow existing locations
 and [placement rules](../../../assets/placement-rules.json). A new workspace

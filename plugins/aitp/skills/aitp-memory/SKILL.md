@@ -39,7 +39,14 @@ session.
 Start research work and substantive physics discussions here; a skill opened directly
 applies the same cycle. Within an ongoing task, reuse the context already recovered.
 
-In an Antigravity Remote Agent with an attached GitHub project, use the
+Use the existing research folder by default (**Local**). No Git, manifest,
+cloud account or backup prompt is required. Follow an agreed **Hybrid**
+or **Cloud** workflow only for the relevant scope. A local-only instruction
+takes priority. See [workspace modes](references/workspace-modes.md) for
+directory choices, switching machines and testing recovery. A change of host
+alone never authorizes synchronization or cleanup.
+
+In Codex Cloud or Antigravity Remote with an attached repository, use the
 [remote workspace guide](references/antigravity-remote.md) on first use.
 Start from the attached checkout even when a local installation, submodule or
 Drive connection is absent.
@@ -50,8 +57,8 @@ Drive connection is absent.
    changed passage and its users for a local update; the whole affected account before
    a reinterpretation or restructuring; plus the parent passage for branch work and
    the knowledge index once for theory or study. Use local evidence when it
-   suffices. For a requested Drive version, live backup check or missing
-   dependency, follow [when to use Google Drive](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
+   suffices. For a requested remote check or missing dependency in scope
+   under a shared storage agreement, follow [when to use Google Drive](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
 3. Explain what the task should settle; surface unresolved consequential algorithm or
    material method choices before dependent edits or runs using
    [human brainstorming](../aitp-human-brainstorming/SKILL.md). Handle routine local
@@ -63,10 +70,10 @@ Drive connection is absent.
 5. At a natural pause or handoff, apply the [write decision](#timing-and-recovery) to
    the result and any demonstrated reusable method. Retain durable outcomes in their
    primary homes and repair affected uses within scope; read-only work makes no edits.
-   At a completed milestone or handoff in a shared project, apply the
+   For a shared milestone or handoff covered by an agreement, apply the
    [checkpoint rules](../aitp-cloud-storage/SKILL.md#when-to-publish-a-research-checkpoint).
-   Check [backup coverage](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
-   for retained files under the storage agreement. Surface gaps even if the note is unchanged.
+   Only for covered files check [backup coverage](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
+   and surface gaps even if the note is unchanged.
    When the record must stand on its own, run
    [independent process review](#independent-process-review).
 6. Close with the supported answer and warranted next move: do authorized routine work,

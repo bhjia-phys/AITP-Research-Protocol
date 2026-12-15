@@ -16,6 +16,12 @@ Preserve old adapters and historical evidence. Leave Claude Code, DeepSeek
 Harness and Hakimi manifests, packaging and compatibility work on hold unless
 the maintainer explicitly reopens them. Old adapter versions can differ.
 
+Treat [Local, Hybrid and Cloud](plugins/aitp/skills/aitp-memory/references/workspace-modes.md)
+as storage choices independent of the host. Preserve the no-setup Local
+path and stable topic links. Test the portable export from a checkout
+without desktop tools. Keep the export's source revision aligned with any
+pinned submodule used by that research workspace.
+
 ## Repository scope
 
 The user authorized replacing the legacy ledger implementation with this design

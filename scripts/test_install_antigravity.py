@@ -74,6 +74,14 @@ class InstallAntigravityTests(unittest.TestCase):
                 for guide in ("oml-workflow.md", "materials-database.md"):
                     self.assertIn("references/" + guide, entry)
                     self.assertTrue(os.path.isfile(os.path.join(method, "references", guide)))
+                memory = os.path.join(root, "skills", "aitp-memory")
+                with open(os.path.join(memory, "SKILL.md"), encoding="utf-8") as fh:
+                    self.assertIn("references/workspace-modes.md", fh.read())
+                guide = os.path.join(memory, "references", "workspace-modes.md")
+                with open(guide, encoding="utf-8") as fh:
+                    modes = fh.read()
+                for mode in ("Local", "Hybrid", "Cloud"):
+                    self.assertIn("| **" + mode + "** |", modes)
         self.assertEqual(versions[0], versions[1])
 
     def test_include_gemini_collaboration_flag_keeps_both(self):
