@@ -29,8 +29,6 @@ and no manual interval, since it finds its own scope in the log:
   (noting `transcript_full.jsonl` alongside it when `truncated_fields` is present).
 - **Codex:** Start a subagent with `fork_turns="none"` and pass
   `$CODEX_HOME/sessions/*/*/*/rollout-*-$CODEX_THREAD_ID.jsonl`.
-- **Claude Code:** Invoke the `aitp-reviewer` subagent and pass
-  `~/.claude/projects/*/$CLAUDE_CODE_SESSION_ID.jsonl`.
 
 Only independent work continues meanwhile. For a solo-only or unavailable review,
 hand off the evidence and name the uncovered scope; identify any checks performed by
@@ -48,8 +46,6 @@ period that worked in the research:
   whose workspace or touched paths belong to the research.
 - **Codex:** Rollouts under `$CODEX_HOME/sessions/YYYY/MM/DD/` whose first line names
   a working folder in the research.
-- **Claude Code:** Transcripts under `~/.claude/projects/` for the research root and
-  its subdirectories.
 
 Without a named period, continue from the coverage the last such review reported, or
 ask. Cross-session review runs on request at a natural pause, not as a background

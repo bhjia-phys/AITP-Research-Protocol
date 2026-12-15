@@ -1,102 +1,98 @@
 ---
 name: developing-librpa
-description: Review, simplify, or extend LibRPA numerical code by tracing its active GW/RPA paths, API and driver boundaries, matrix ownership, and relevant regressions. Use for LibRPA source development and PR review, not merely to launch an existing calculation.
+description: Develop or review LibRPA numerical code and PRs, trace GW/RPA execution and select meaningful tests. Guide QSGW iterations and cRPA model selection, screening and coupled U. Also use for Oh My LibRPA case checks, LibRPA materials database queries, basis and benchmark reuse, and database contribution preparation. Follow the project's material workflow for production runs.
 ---
 
-# Develop LibRPA through its existing numerical path
+# Develop and verify LibRPA calculations
 
 For research-topic work, use
 [aitp-memory](../../../../aitp-memory/SKILL.md), reusing current context.
-Establish the requested behavior and the quantity that should change or remain
-invariant. A source explanation, implementation cleanup, new feature, and change
-of physical approximation need different evidence.
+Choose the relevant entry below. A database query or case check can end there.
+
+- For a record, band comparison, PP/NAO/auxiliary basis, archived inputs
+  or a proposed data contribution, use the [materials database guide](references/materials-database.md).
+- For QSGW or cRPA, follow the [task guides](references/oml-workflow.md#qsgw-and-crpa).
+  Distinguish the state used for a GW update from its output. For U specify
+  the local frame, excluded transitions, frequency and spin average.
+- For Oh My LibRPA (OML), a producer handoff, an input template or a failed run,
+  use the [case workflow](references/oml-workflow.md) with the project's
+  material method. Apply [solid band paths](#solid-calculations-require-band-paths)
+  to new solid calculations. Neither a lookup nor a check starts a calculation.
+- For code, use the steps below and the relevant parts of the
+  [architecture guide](references/architecture.md). For a numerical discrepancy,
+  [locate the first differing quantity](../README.md#first-divergence-audit).
 
 ## Find the active implementation
 
-Identify the intended checkout, branch, local edits, upstream target, and, when
-running calculations, executable and build configuration. For a PR review,
-inspect the complete change against its actual base; comparison with the remote
-PR head answers only what the next update adds. Preserve unrelated work.
-Read the current discussion, submitted reviews and inline threads of every
-affected PR. An outdated or unresolved thread does not by itself establish
-whether its request is satisfied: check the reviewed source and all dependent
-stages. Distinguish a specific required correction from advice for future PRs.
-For a complete-history request, enumerate the author's PRs in all states on the
-current upstream and known predecessor repositories; a title search or open-PR
-list can miss earlier work. Trace an old comment to today's active code before
-acting. Bot suggestions are hypotheses to check, not project requirements;
-merged status does not prove that every old finding was fixed.
+State the requested change or invariant. Identify the actual checkout, local
+edits, target repository and base/head commits. Verify remote tips for current
+comparisons. Distinguish `AESM-Group/LibRPA:master`, a contributor's fork and
+`AroundPeking/LibRPA:master_ghj`. A local tracking ref, directory name or open
+PR cannot establish what upstream includes. For calculations identify the
+executed binary, build and dependency sources. Preserve unrelated work.
 
-Read applicable repository instructions and Minye's developer guidance in
-`docs/develop/develop_tips.md`. Use `driver/CMakeLists.txt` and
-`src/CMakeLists.txt` to check which files execute: `driver/tasks/g0w0.cpp` and
-`driver/tasks/qsgw.cpp` are distinct from older `driver/task_*.cpp` drafts.
-Follow the existing GW/RPA/EXX caller before introducing a parallel mechanism.
+Read the target's `AGENTS.md`, `CONTRIBUTING.md` and
+`docs/develop/develop_tips.md` where present. Use `REVIEW.md` for every review,
+including a local one. Check `CHANGELOG.md` for migrations, then trace the
+parser, task dispatch, CMake registrations and actual caller. A preset, comment
+or old `driver/task_*.cpp` draft can disagree with the compiled path.
 
-For an unfamiliar subsystem, API change, runtime option, or build decision,
-read the relevant section of the [architecture and change guide](references/architecture.md).
-Resolve its source pointers against the current checkout; branch layouts evolve.
+## Review and prepare changes for upstream
+
+For an initial review compare the complete change against its actual base.
+Read discussion, submitted reviews and inline threads. Check which findings
+still apply in the code and dependent stages. Follow
+[review and history guidance](references/architecture.md#apply-public-review-requirements-across-a-change)
+for later rounds, predecessor PRs and complete-history requests.
+
+For AESM-Group, run `python utilities/check_risk_tier.py --base <actual-base>`
+on the candidate commits. The script compares committed revisions and gives
+a minimum. Inspect pending edits separately. Raise to H for changes to defaults,
+formats, installed files, conventions (including data ownership), or existing
+numerical results even when path checks miss them. For example, changing a
+k-star weight inside a kernel changes normalization. Give the equation and check
+the implementation against it whenever existing computed results change.
+Report affected versions, triggering inputs and known error size in the
+`Fixed` section of `CHANGELOG.md` for a wrong result.
+
+Use the target PR template and Conventional Commits title. Include the tier
+and reason, behavior, evidence beyond CI, reversion and actual agent review
+status. Keep private paths and run identifiers out of public drafts. Follow
+the current size/design-issue and independent review rules. Preparing a change
+does not authorize posting, resolving threads, merging or submitting jobs.
 
 ## Keep the change within its purpose
 
-Include changes that implement the requested behavior, preserve required
-compatibility, or provide its necessary validation/documentation. Judge scope
-by dependencies and behavior, not file count: synchronizing a shared option
-across C and Fortran is necessary work even when it touches several files.
-Earlier explicit decisions, including accepted shared defaults, remain in scope.
-For new submissions, separate a new feature from independent numerical fixes;
-include each change's tests, justified reference updates and documentation with
-it. Shared files or one application name alone do not make changes dependent.
-Preserve a researcher-agreed existing PR grouping unless its revision is part
-of the request; a reviewer's future-PR advice is not an instruction to repartition
-an already agreed stack.
+Keep each fix or feature with its tests, justified reference changes and
+documentation. Separate independent numerical fixes from features in new PRs.
+Preserve an agreed stack, shared defaults and unrelated work. Report
+consequential issues outside scope separately. A formatting or cleanup request
+leaves the physical approximation intact.
 
-Leave unrelated refactoring, renaming, formatting, logging redesign, new
-frameworks, and changes of physical approximation out of a focused fix or
-cleanup. An improvement that can stand alone and is not needed for the requested
-result normally belongs in separate work. Note a consequential unrelated issue
-without silently fixing it. Continue the authorized task; ask for clarification
-only when an unresolved scope choice actually blocks a correct implementation.
-
-Before adopting or replacing a consequential algorithm, apply AITP's default of
-researcher selection unless already settled or explicitly delegated. No workspace
-copy of that rule is needed. An unchanged GW/RPA equation does not
-settle a switch of mixing/solver, continuation method, truncation or convergence
-criterion. Use [human brainstorming](../../../../aitp-human-brainstorming/SKILL.md)
-to present the viable options, evidence and numerical consequences before dependent
-edits or runs. Restore an agreed method's intended behavior without asking again;
-do not present an unagreed method replacement as ordinary debugging.
+Restore an agreed algorithm without asking again. For a consequential choice
+of solver, mixing, continuation, truncation or convergence criterion, use
+[human brainstorming](../../../../aitp-human-brainstorming/SKILL.md)
+before dependent work unless the researcher has settled or delegated it.
+The same formal equation can admit numerically different methods.
 
 ## Place the change at the right boundary
 
-- Keep concrete input-file selection, producer filenames, task-specific reading,
-  unit decoding, and task output in the driver. Generic readers for standard
-  formats, such as CSC/ELSI, may live in `src/io`. Public computation/input APIs
-  accept data and do not read input files; library-generated restart files are
-  the exception. Numerical operations receive matrices, conventions, and
-  mean-field data rather than filenames.
-- Implement new public behavior through the C API under `src/api`, with public
-  declarations grouped by responsibility in the existing input, compute and
-  options headers. Avoid a parallel feature-header classification. Prefer the
-  existing caller-buffer convention; a public concrete result needs a defined
-  layout, shapes, units, ownership and lifetime. Keep opaque handles distinct
-  from numerical result structures. C++ and supported Fortran interfaces wrap
-  the C layer. Check direct C inclusion and installed headers after reorganizing
-  declarations. Keep host-program presets in the driver.
-- Prefer public setters and getters over mutating a handler's Dataset from the
-  driver. Implement new QSGW/cRPA task assembly in core with thin API adapters;
-  preserve existing API-owned state and the established G0W0/RPA caller and
-  output architecture. A prototype exception in the developer guide does not
-  authorize expanding internal access or migrating an existing task.
-- Assemble physics from existing core objects and reusable math/MPI helpers.
-  Follow the developer guide's dependency rules, including the isolation of
-  `src/interface`. Check ownership and actual callers before moving a helper.
-
-Separate driver-only parameters from `LibrpaOptions`. A filename change should
-not grow the public numerical options struct. A shared option needs its C,
-Fortran, initializer, parser, and documentation paths checked as applicable.
-Trace defaults and overrides: the shared `nfreq` default affects RPA/GW as well
-as QSGW, while the driver supplies some defaults that a library caller must set.
+- Keep producer presets, file selection, unit decoding and task presentation
+  in the driver. Pass data and conventions through the public API. Reserve
+  library file access for library-generated restarts and generic format
+  helpers such as CSC/ELSI. Avoid new inventory protocols for ordinary inputs.
+- Implement public behavior in C first. Use the existing input, compute and
+  options headers and caller buffers. Specify shapes, units, layout, rank
+  participation, ownership and lifetime. Check direct C inclusion, installed
+  headers, C++ and supported Fortran wrappers.
+- Keep filenames in driver parameters. Follow [runtime options](references/architecture.md#runtime-option-or-default)
+  through initialization, overrides, bindings and documentation. Check every
+  task affected by a shared default such as `nfreq`.
+- Respect Dataset ownership. Use public setters and getters from the driver.
+  Keep QSGW/cRPA assembly in core with thin API adapters, and preserve the
+  established G0W0/RPA callers. Reuse math and MPI helpers. Check the
+  [active numerical paths](references/architecture.md#numerical-paths-and-controls)
+  for dispatch, state invalidation and targeted controls.
 
 ## Trace the numerical state before simplifying it
 
@@ -127,15 +123,14 @@ Use the communicator owned by the handler or numerical object throughout its
 call graph. If an API accepts independent communicators, a multi-rank world
 test alone can miss cross-group reductions; use distinct subgroup inputs when
 checking that invariant.
-Match MPI thread requirements to the exercised call path. A test whose MPI calls
-all run on the initializing thread can use FUNNELED even when local numerical
-work is threaded; retain a check of the support actually needed. Do not infer
-the same minimum for production paths that call MPI from worker threads.
-
-Remove wrappers whose work is already expressed by the existing path; retain
-physical conversion, projection, lifetime management, and required communication.
-Use ordinary native inputs. Do not introduce manifests, hash inventories, or a
-second input-description protocol for an ordinary reader change.
+Coordinate stdout with the repository helpers. Use `lib_printf_root` for
+shared text and `lib_printf_coll` for rank-specific text only when every
+participating rank reaches it. Use `printf_comm_root` or `printf_comm_coll`
+on the intended communicator. The collective form gathers and synchronizes.
+Check the MPI thread level needed by the actual caller. FUNNELED can cover
+main-thread collectives with threaded local work. A worker calling MPI
+changes that requirement. Preserve conversions, projections, lifetimes
+and communication when removing wrappers.
 
 ## Solid calculations require band paths
 
@@ -177,36 +172,27 @@ Follow the agreed acceptance scope. Before adding a test, identify a plausible
 error introduced by the change and why the existing cases would miss it. Reuse
 or extend an existing numerical end-to-end case and comparator when it can
 distinguish that error. Add a small full calculation for an uncovered producer
-or band path. Use a component test for a specific uncovered numerical or
-distributed invariant. Do not add dedicated input/output, file-reader, parser,
-log-format, source-text, invalid-input, or error-message tests. Numerical
-end-to-end regressions may read output files to compare physical results;
-that does not require separate tests of their I/O implementation.
+or band path when relevant. A bug fix needs a test that fails without it.
+Prefer a physical output comparison over a new parser, log, source-text,
+invalid-input or error-message suite. When the defect itself concerns restart
+integrity, lost data or collective failure, exercise that behavior through the
+real path. Respect a narrower agreed test scope and report any remaining gap.
+Use a component test for an uncovered numerical or distributed invariant.
 Name a new regression for its task, actual producer and material or synthetic
 model. Inspect the payload/generator before naming it; ABACUS-format output
 from a Python model does not make ABACUS its producer. Put backend requirements
 in build metadata rather than a new `_libri` suffix. Rename testcase and
 reference paths together and update suite, scripts, CI and documentation while
-preserving original payloads. Keep `run_regression.py` the only script at the
-regression root; place companions in an appropriate subdirectory and update
-their fixture paths and real CI invocations.
+preserving original payloads. Use `regression_tests/testsuite.xml` with
+stored values for a regression. Use `regression_tests/verification/` to
+compare multiple runs or recompute from outputs without stored references.
+Keep `run_regression.py` as the root runner. Check both users of shared
+fixtures. Reject unsupported inputs before use and propagate failures to the
+participating ranks.
 
-Reject malformed or unsupported input directly with a useful error. Keep the
-runtime checks needed to detect it before using the data, and propagate failures
-across participating MPI ranks. The absence of error-path tests is not a reason
-to omit those checks or silently accept invalid input. Apply the same testing
-scope to generic format helpers and avoid duplicate intermediate tests around
-an already validated workflow.
-
-Omit or remove redundant test additions within the change being prepared:
-checks that mirror implementation details, assert incidental output formatting,
-or repeat the same failure coverage without an additional relevant invariant.
-An end-to-end pass alone does not establish that every component test is
-redundant. Do not expand this cleanup into deleting unrelated upstream tests or
-other contributors' work. When removing an in-scope test, identify the retained
-coverage or obsolete behavior, and remove its unused registration/helper only
-after checking other callers. Do not add production abstractions solely to
-support a test that the requested behavior does not need.
+Avoid tests that duplicate the same failure coverage. When removing an
+in-scope test, identify the retained evidence and check callers of its helpers.
+Leave unrelated upstream tests intact.
 
 Choose controls that expose the suspected error: asymmetric mixing weights,
 more than one update for reference mutation, or nontrivial complex/distributed
@@ -233,31 +219,20 @@ only for a new change or unresolved concern.
 
 ## Integrate and report the reviewed behavior
 
-When agent delegation is available and authorized, assign only independent,
-bounded tasks. Give each worker the checkout/base, relevant source or Skill,
-allowed files, and expected evidence. A review of input conventions can accompany
-kernel work without two writers changing the same files. The coordinator reviews
-the resulting diff and validates the combined tree; worker summaries alone do
-not establish integration correctness.
+When delegation is available and authorized, give independent tasks clear
+ownership and evidence requirements. Review the integrated diff yourself,
+including build registrations, shared defaults, documentation and tests.
+Report changed behavior, source locations, remaining limits and the command
+with relevant output for each successful check. Keep regression agreement
+separate from physical convergence.
 
-Report the resulting behavior, the important source locations, checks actually
-performed, and remaining limits. Before delivery, review the full proposed diff,
-including build registrations, defaults, tests, and documentation. Remove
-incidental additions from the prepared change and report consequential deferred
-issues briefly; no separate audit file or checklist framework is required.
-Keep added theory in source-only `docs/theory`, explicitly excluded from the
-documentation build until publication is requested. Task usage belongs under
-the existing user-guide hierarchy, rather than alongside its parent topic.
-For an authorized PR update, recheck its target
-and final combined tree after incorporating upstream numerical or dependency
-changes. Explain net behavior and shared-default effects; separate regression
-agreement from physical convergence. Keep useful evidence in the established
-working location without another recording protocol.
-Retain focused differences and merge order for dependent PRs. Propagate shared
-corrections through later stages, then check the final combined source and
-remote file sets. Read back published heads and descriptions; distinguish new
-CI from earlier successful runs. Addressing a comment in code does not approve
-the review or authorize resolving the maintainer's threads.
+Place derivations in `docs/theory/`. Follow the documentation build rules and
+keep unpublished theory excluded. Put task guides under their user-guide parent.
+For dependent PRs preserve merge order, propagate shared corrections, recheck
+the base and combined tree after dependency updates, and keep each diff focused.
+After authorized publication read back heads, file sets, descriptions and
+CI for the actual revisions. A source fix leaves thread resolution and
+maintainer approval separate.
 
 When revising these development instructions, consult the
 [Codex/Kimi source study](references/agent-development-patterns.md). It explains

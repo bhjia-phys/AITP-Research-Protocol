@@ -22,10 +22,10 @@ adds a mandatory interview, phase or document.
 
 Two optional cross-model collaboration Skills mirror each other by host:
 [aitp-gemini-collaboration](plugins/aitp/skills/aitp-gemini-collaboration/SKILL.md)
-adds a second read through the user's Gemini web session when a GPT or Claude host
-has Computer Use, while
+adds a second read through the user's Gemini web session when Codex has
+Computer Use, while
 [aitp-codex-collaboration](plugins/aitp/skills/aitp-codex-collaboration/SKILL.md)
-lets a Gemini host (such as Google Antigravity) delegate background formula checks,
+lets Google Antigravity delegate background formula checks,
 adversarial derivation reviews and bounded coding or numerical work to the local
 OpenAI Codex CLI (`codex exec`) while keeping note ownership in the lead session.
 
@@ -39,19 +39,16 @@ The dedicated writing Skill replaces the former `witten-style-theory-note`
 and absorbs `computational-physics-note`.
 Writing and research guidance do not constitute the future taste component.
 
-## Atlas in DeepSeek Harness
+## Supported platforms
 
-[AITP Atlas](https://github.com/bhjia-phys/aitp-atlas) is a workbench for
-theoretical physics inside DeepSeek Harness. It opens the same `research.md`
-files, derivations, papers and calculation reports that AITP uses. A researcher
-can discuss a selected passage beside its source, review changes to the notes,
-and follow a claim back to the evidence that supports it.
+Active development and release checks cover **Codex** and **Google Antigravity**.
+Both use the same research Skills. Antigravity has a desktop plugin and a
+repository export for remote agents. See [installation](#use-and-installation).
 
-AITP supplies the research cycle and Skills. Atlas supplies the interface for
-reading, writing and discussing that work in DeepSeek Harness. Install the
-[AITP Skills bundle for DSH](plugins/aitp/README.md) alongside Atlas and point
-Atlas at the directory containing the root `research.md`. The same notes
-remain readable and editable in other hosts.
+Claude Code, DeepSeek Harness and Hakimi integrations are on hold. Their
+existing manifests and older documentation remain available for reference.
+[AITP Atlas](https://github.com/bhjia-phys/aitp-atlas) is a separate workbench
+that reads the same research notes.
 
 ## A topic is a living research note
 
@@ -172,20 +169,18 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets AITP `1.4.4-dev.3+codex.20261214` for Codex. Check the
-actual host's installed manifest and available skills before relying on a
-development feature. A pinned marketplace does not track the working tree.
-The [AITP 1.1.0 release](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/tag/v1.1.0)
-remains available as a versioned download. The research backbone and cycle,
-verification, computational and benchmark procedures, main and supporting note
-standards, source-based learning, domain methods and numerical layouts in this
-development tree are newer than that release. This development tree exposes seven core
-Skills to Codex, Claude Code and Hakimi; the published release has four. The release
-contains the former teaching exercise; the current research examples are pending review.
-The source contains three additional top-level skills for storage and
-cross-model collaboration and five nested methods covering LibRPA development,
-GW notation and writing, literature and monitored dynamics. Discovery depends on
-the host. The default Antigravity bundle omits the Gemini browser skill.
+This checkout targets `1.4.4-dev.4`. Check the installed manifest and Skill
+inventory on each host. A pinned marketplace can lag behind the working tree.
+
+| Target | Entry point | Included Skills |
+| --- | --- | --- |
+| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 10 top-level Skills and 5 nested methods |
+| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 9 top-level Skills by default and the same nested methods |
+| Antigravity remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 8 top-level Skills and nested methods, without desktop adapters or hooks |
+
+The [LibRPA method](plugins/aitp/skills/aitp-research/methods/librpa/README.md)
+covers code review, QSGW and cRPA setup with Oh My LibRPA, and retrieving
+comparable results and basis data from the materials database.
 
 For **Codex**, run in a terminal:
 
@@ -193,23 +188,6 @@ For **Codex**, run in a terminal:
 codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
 codex plugin add aitp@aitp-protocol
 ```
-
-For **Hakimi**, run inside a session:
-
-```text
-/plugins install https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip
-```
-
-For **Claude Code**, install this development checkout from its repository root:
-
-```sh
-claude plugin marketplace add .
-claude plugin install aitp@aitp-protocol --scope user
-```
-
-Claude support is in this checkout, not the published `v1.1.0` release.
-The [Claude Code guide](docs/claude-code.md) explains the shared Skill layout,
-natural-language use, verification and updates.
 
 For **Google Antigravity**, install from this repository root:
 
@@ -223,16 +201,10 @@ native `plugin.json`, adapted read-only subagents (`aitp-reader`, `aitp-reviewer
 lifecycle `hooks.json` (`SessionStart`, once-per-turn `PreInvocation`, and `Stop`).
 See the [Antigravity guide](docs/antigravity.md) for layout, hooks and platform notes.
 
-Start a new host thread after installation. The attached
-[plugin ZIP](https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip)
-contains an `aitp/` folder with its manifests, Skills, example and license.
-Hakimi uses this ZIP; GitHub's automatic source archives contain the full
-repository, where the plugin is nested under `plugins/aitp`.
-
-For local development, add this checkout as the Codex marketplace source and
-install `aitp@aitp-protocol`, use the Claude Code commands above, or give Hakimi
-the absolute path to `plugins/aitp`.
-Without installation, an agent can read the memory Skill and the topic's main note.
+Start a new session after installation. For local Codex development, register
+the checkout path in place of the GitHub source and install `aitp@aitp-protocol`.
+For Antigravity remote agents, regenerate the repository export separately.
+A desktop update leaves attached research repositories unchanged.
 
 The repository and marketplace keep their historical names; the product and
 plugin are **AITP**, with plugin identifier `aitp`. AITP does not

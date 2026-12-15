@@ -1,5 +1,8 @@
 # AITP in Claude Code
 
+> This adapter is on hold. These historical instructions describe an earlier
+> checkout. See [supported platforms](../README.md#supported-platforms).
+
 Claude Code uses the same `plugins/aitp/skills/` files as Codex and Hakimi.
 Its [plugin manifest](../plugins/aitp/.claude-plugin/plugin.json) supplies native
 metadata; the [marketplace](../.claude-plugin/marketplace.json) points to that

@@ -53,6 +53,29 @@ class InstallAntigravityTests(unittest.TestCase):
             self.assertIn("mainAgent: false\n", text)
             self.assertIn("tools: [read_file, run_command, manage_task]\n", text)
 
+    def test_maintained_plugins_share_release_and_librpa_guides(self):
+        installer.install(self.dest, python_cmd="python")
+        versions = []
+        for host, root, manifest in (
+            ("codex", installer.SOURCE_PLUGIN, ".codex-plugin/plugin.json"),
+            ("antigravity", self.dest, "plugin.json"),
+        ):
+            with self.subTest(host=host):
+                with open(os.path.join(root, manifest), encoding="utf-8") as fh:
+                    data = json.load(fh)
+                self.assertEqual(data["name"], "aitp")
+                version, _, build = data["version"].partition("+")
+                self.assertTrue(build.startswith(host + "."))
+                versions.append(version)
+                method = os.path.join(root, "skills", "aitp-research", "methods",
+                                      "librpa", "developing-librpa")
+                with open(os.path.join(method, "SKILL.md"), encoding="utf-8") as fh:
+                    entry = fh.read()
+                for guide in ("oml-workflow.md", "materials-database.md"):
+                    self.assertIn("references/" + guide, entry)
+                    self.assertTrue(os.path.isfile(os.path.join(method, "references", guide)))
+        self.assertEqual(versions[0], versions[1])
+
     def test_include_gemini_collaboration_flag_keeps_both(self):
         installer.install(
             self.dest,

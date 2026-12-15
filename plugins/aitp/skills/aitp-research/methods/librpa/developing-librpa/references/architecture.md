@@ -1,14 +1,13 @@
 # LibRPA architecture and change guide
 
-Use only the sections implicated by the task. Paths below are relative to the
-LibRPA checkout, not this Skill. Later task paths refer to the functional PR
-branches and may not yet be on upstream master. Recheck build registrations
-and the actual branch rather than applying a historical prototype map.
-The maintained starting points are Minye Zhang's
-[development tips](https://github.com/AESM-Group/LibRPA/blob/master/docs/develop/develop_tips.md),
-`docs/user_guide/api_usage.md`, and `docs/develop/dataset_format.md` in the actual
-checkout. The map locates implementations; developer rules and the agreed scope
-determine which boundaries a change may alter.
+Use the sections implicated by the change. Paths refer to the LibRPA
+checkout. The implementation examples were checked against
+[AESM-Group master at d6c1f5dc](https://github.com/AESM-Group/LibRPA/tree/d6c1f5dc1a3824e14878739c5c0dc49a8be1f01f).
+QSGW, cRPA and periodic Hartree are built there. Confirm the actual target
+with `src/CMakeLists.txt`, `driver/CMakeLists.txt` and task dispatch.
+Read its `docs/develop/develop_tips.md`, `docs/user_guide/api_usage.md`
+and `docs/develop/dataset_format.md` as applicable. Earlier reviews below
+explain past choices. Current repository rules govern new changes.
 
 ## Find a change through its caller
 
@@ -24,7 +23,7 @@ determine which boundaries a change may alter.
 | cRPA task and coupling | `driver/tasks/crpa.cpp`, `src/api/compute_crpa.cpp`, `src/core/crpa_task.*` | Separate local-frame construction, response model, screened interaction and QSGW task coupling; check actual filenames in the branch. |
 | Existing validation | `src/test/CMakeLists.txt`, `driver/test/CMakeLists.txt`, `binding/fortran/test/`, `regression_tests/testsuite.xml` | Determine enabled targets and what each case actually measures. |
 
-The active standalone path is:
+Trace ordinary single-shot GW through these calls.
 
 ```text
 driver/main.cpp: MPI -> parse options -> initialize LibRPA -> common input -> task
@@ -61,12 +60,11 @@ Concrete input-file reading and producer-specific orchestration belong in the
 driver. Generic standard-format readers, including CSC/ELSI decoding, may live
 under `src/io`. Public input/computation APIs receive data rather than reading
 input files; library-generated restart files are the documented exception.
-Reject invalid input directly, retaining necessary runtime validation and MPI
-failure propagation. Do not add dedicated I/O or error-path tests, including
-for generic readers; use the agreed numerical regressions for calculation
-acceptance.
+Reject invalid input directly and propagate MPI failures. Keep coverage tied
+to the behavior under change, including a restart that silently mixes runs
+or a rank that misses a collective. See [numerical paths](#numerical-paths-and-controls).
 
-For the functional QSGW/cRPA branches, numerical tasks live in core and borrow
+For QSGW/cRPA, numerical tasks live in core and borrow
 API-owned mean-field/response objects through small adapters. Existing G0W0/RPA
 assembly, Dataset and output helpers remain in their established locations.
 Extending a new peer task does not require migrating the existing G0W0 workflow.
@@ -75,6 +73,24 @@ reference eigenvectors. A historical driver prototype is not authority to add
 direct handler mutation in a new driver implementation.
 
 ## Apply public review requirements across a change
+
+Use the target's [review guide](https://github.com/AESM-Group/LibRPA/blob/d6c1f5dc1a3824e14878739c5c0dc49a8be1f01f/REVIEW.md),
+[development rules](https://github.com/AESM-Group/LibRPA/blob/d6c1f5dc1a3824e14878739c5c0dc49a8be1f01f/docs/develop/develop_tips.md)
+and [PR template](https://github.com/AESM-Group/LibRPA/blob/d6c1f5dc1a3824e14878739c5c0dc49a8be1f01f/.github/pull_request_template.md).
+At this revision begin with the counts of Important findings and Nits (at most
+three Nits). For each error class give the active file and line, trigger,
+consequence and remedy. Mark pre-existing defects and conditional risks.
+Check analogous paths. Skip formatter noise and commentary on fixture or
+third-party contents. Do not repeat existing threads. After round two review
+only the delta, open findings and affected callers. After round three stop
+the agent loop for author/maintainer review, without implying approval.
+
+Split or justify over 1,000 added production lines in a PR. More than 3,000
+added lines across the complete work calls for a design issue first. Check
+the current exclusions and actual base. Planning an issue leaves publication
+to an authorized action. H requires independent area-owner review. An agent
+review is advisory. In a branch comparison check the behavior and public
+contract on each side, including upstream fixes missing from a fork.
 
 Read the discussion, submitted reviews and inline threads as well as the diff.
 Compare the reviewed change with upstream and each declared predecessor. A
@@ -201,7 +217,7 @@ First determine whether the value is driver policy or library computation.
 | --- | --- |
 | Driver filename, producer selection, task-only control | `DriverParams` in `driver/driver.h`; constructor/format in `driver/driver.cpp`; parse/validation in `driver/inputfile.cpp`; reader/task caller. |
 | Shared numerical option | `include/librpa_options.h`; initializer in `src/api/options.cpp`; driver parsing/formatting if exposed; `LibrpaOptions_c`, high-level `LibrpaOptions`, and `sync_opts` in `binding/fortran/librpa_f03.f90`. |
-| New public enum | `include/librpa_enums.h`, its actual wrappers, and the nearest existing enum's conversion/printing paths. |
+| New public enum | `include/librpa_enums.h`, conversions, wrappers and `parse_c_field_kind` in `utilities/check_librpa_options.py` for a new options field type. |
 | Runtime documentation | Doxygen on the owning field in `driver/driver.h` or `include/librpa_options.h`; grouping in `docs/user_guide/runtime_parameters.yml`. |
 
 A field addition requires matching C/Fortran layout and synchronization. A
@@ -226,6 +242,31 @@ If `librpa_f03.f90` changes, follow the documented stub generation from
 
 Review the generated diff and compile the affected binding when it changes.
 The options checker does not prove ABI compatibility or numerical correctness.
+
+## Numerical paths and controls
+
+Choose the rows that can change the answer. Confirm effective switches in the
+executed program. Use [OML case checks](oml-workflow.md) when an external
+producer or template participates.
+
+| Change | Follow and discriminate |
+| --- | --- |
+| Response | Follow `src/api/compute_rpa.cpp` and `src/core/{chi0,conventional_chi0}.cpp`. Resolve `chi0_method` independently of parallel routing. Frequency-only grids select conventional RPA under auto. Check full mesh, replicated states, spin, symmetry and shrink restrictions. Do not extend that route to GW or cRPA by analogy. Compare GL and an explicit conventional-on-minimax control using the available H2O cases or `test_conventional_chi0`. |
+| Bare response output | Trace `src/api/export_chi0*.cpp` and `TFGrids::generate_static_export`. `output_chi0_rf` selects the smallest absolute frequency, while `output_chi0_static` rebuilds at zero with scaled minimax time nodes and weights. Check full auxiliary dimensions even with shrink, representative q rotations and unchanged main response. Inspect the ordinary RPA or uncoupled G0W0 build. QSGW, coupled builds and a Sigma restart do not establish export coverage. Use `rpa_aims_mole_H2O_chi0_export` and the applicable `verification/verify_chi0_symmetry_export.py` under `regression_tests`. |
+| Symmetry and optics | Track the producer's Bloch convention, inverse phase, derivative, reciprocal shifts, antiunitary conjugation and occupation weights through `symmetry_context.cpp` and `dielecmodel.cpp`. Compare individual complex quantities against explicit full-BZ data with unequal star sizes. On the collinear reduced route, split an already star-weighted representative by the star size. Plain occupations take the active/full grid factor. Check SOC normalization and prior full-zone expansion separately. See [phase repair](https://github.com/AESM-Group/LibRPA/pull/117) and [weight derivation](https://github.com/AESM-Group/LibRPA/blob/d6c1f5dc1a3824e14878739c5c0dc49a8be1f01f/docs/theory/gw/analytical_head_wing.md). |
+| Velocity | Check `driver/inputfile.cpp` by task. For G0W0 and standalone cRPA, `option_velocity = pyatb` or `native` replaces the old selector. Migrate preset 6 to 3 with native velocity. Native needs `replace_w_head`, 3, 4 or 53 and consistent H/S/r matrices and units. QSGW uses its own `qsgw_headwing_velocity` and permits 3 or 4 when replacing the head. For option 3 check `rotate_reference` or `current_hr`. Change inputs on a reused handler and compare to a fresh instance to catch a stale native frame in `Dataset::invalidate_compute_objects`. |
+| Screening | Follow `compute_Wc_freq_q` in `src/core/epsilon.cpp`. Eligible scalar Gamma-only screening can be real. A Gamma point on a multi-k mesh, a spinor, full head/wing or symmetry restoration needs the complex route here. Trace SCF k groups, temporary q ownership and redistribution back to the caller's BLACS descriptor. Test uneven q counts, empty tiles, local element counts before narrowing, rectangular grids and coordinated failures as relevant. Start with `test_wc_qparallel` and `test_headwing_rewrite`. |
+| QSGW and coupled cRPA | Follow `src/core/qsgw/task.cpp`, `checkpoint.cpp`, `crpa_qsgw_extension.cpp` and `crpa_workflow.cpp`. Distinguish the entering and updated state, density difference from the reference for Hartree, static potential and dynamic QP diagnostics. Check requested versus effective mixing (periodic inputs can force a direct update). Compare continuous and resumed trajectories. For cRPA fix parent and output orbitals, spin, transition selection, window, tracking and tensor averaging before comparing U or J. |
+| Continuation | Trace `make_analycont` through GW resampling, QP roots and derivatives, QSGW matrices and `crpa_continuation.cpp`. Padé is the default here. AAA and ridge have distinct parameters and failure behavior. Check fitted nodes, held-out values, derivative, branch selection and failed states. Preserve the standalone cRPA source-node policy. |
+| Matrix output and restart | Check the indexed binary EXX and correlation output in the [format change](https://github.com/AESM-Group/LibRPA/pull/65). Follow `G0W0::read_sigc` for binary versus legacy input. For binary, use rank zero's writer count and run ID. Check frequency, scalar kind, missing or mixed shards and obsolete higher-rank files. Compare reconstructed KS matrices, including a change of rank count where supported. See `test_sigc_matrix_output`. Distinguish this from a QSGW iteration checkpoint. |
+
+For reproducibility, repeat the same binary and layout first. Then vary MPI
+layout, OpenMP or BLAS threading separately. Compare matched intermediates
+along the actual path (response, screened interaction, imaginary-axis
+self-energy, projected matrix and roots). Distinguish summation-order effects
+from an ill-conditioned continuation. Report timing and peak memory with
+thread binding, device and workload. A kernel timing cannot predict total
+GW cost.
 
 ## Input or numerical kernel
 
@@ -254,6 +295,22 @@ The developer guide recommends `output_level = critical` for profiling to reduce
 output overhead. Retain numerical agreement alongside the timing comparison.
 
 ## Build and select validation
+
+Check `thirdparty/manifest.cmake`, `docs/develop/thirdparty.md` and the
+configure summary for managed archives, prepared sources, local patches,
+external targets and unpinned overrides. Old `cmake.inc` settings and a
+submodule update alone cannot configure this revision. Use the documented
+CMake cache or `-D` settings and an appropriate offline cache when needed.
+Record the LibRI/LibComm actually used by each executable.
+
+Trace `resolve_linear_algebra_options` in `src/api/options.cpp` before claiming
+backend coverage. Dense operations (`linear_algorithm`) and diagonalization
+(`eigensolver_method`) resolve independently, with compile-time fallbacks and
+GPU promotion. DDLA can run on CPU. Keep C++ connectors in `src/math`, raw
+backend declarations in `src/interface` and option policy outside both.
+Inspect the current workflows. CUDA/HIP build, install and consumer linking
+in this revision do not exercise device numerics. For a CI claim match the
+PR head and tested merge commit and report skipped jobs separately.
 
 Inspect `CMakeCache.txt` for its source directory, compiler, MPI and dependency
 paths. A copied build tree may still refer to the old checkout. Current options

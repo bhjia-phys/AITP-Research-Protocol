@@ -8,23 +8,22 @@ tree adds the research backbone (a root note, topic trees, reachability, seeds a
 visible close), a single entry with a research cycle, verification, computational and
 benchmark procedures, synthesis across sources, reviewed plans, hand-offs and parallel
 work, main and supporting note standards, source-based learning and domain methods,
-beyond the published 1.1.0 release below. Real research examples are pending review.
+beyond the historical 1.1.0 release. Real research examples are pending review.
 
 Two optional cross-model collaboration Skills mirror each other by host:
-[aitp-gemini-collaboration](skills/aitp-gemini-collaboration/SKILL.md) uses a GPT
-or Claude host's Computer Use to consult Gemini about a research step or re-explain
-a difficult passage;
-[aitp-codex-collaboration](skills/aitp-codex-collaboration/SKILL.md) lets a Gemini
-host (such as Google Antigravity) delegate independent formula checks, adversarial
+[aitp-gemini-collaboration](skills/aitp-gemini-collaboration/SKILL.md) uses Computer Use
+in Codex to consult Gemini about a research step or re-explain
+a difficult passage.
+[aitp-codex-collaboration](skills/aitp-codex-collaboration/SKILL.md) lets Google
+Antigravity delegate independent formula checks, adversarial
 reviews and bounded coding or numerical work to the local OpenAI Codex CLI
 (`codex exec`) in the background while keeping AITP note ownership in the lead
 session.
 
-Install the versioned release in **Hakimi** with:
+## Installation
 
-```text
-/plugins install https://github.com/bhjia-phys/AITP-Research-Protocol/releases/download/v1.1.0/aitp-1.1.0.zip
-```
+Codex and Google Antigravity are the two maintained platforms. Other host
+adapters are frozen. Their version numbers can differ from this release.
 
 For **Codex**, install AITP from the repository marketplace on `main`. The source checkout records the Codex version in `plugins/aitp/.codex-plugin/plugin.json`.
 
@@ -32,51 +31,6 @@ For **Codex**, install AITP from the repository marketplace on `main`. The sourc
 codex plugin marketplace add bhjia-phys/AITP-Research-Protocol --ref main
 codex plugin add aitp@aitp-protocol
 ```
-
-For **Claude Code**, run from the development repository root:
-
-```sh
-claude plugin marketplace add .
-claude plugin install aitp@aitp-protocol --scope user
-```
-
-Claude support is newer than the published `v1.1.0` release. Its native manifest
-is `.claude-plugin/plugin.json`; the seven core Skills load from `skills/`, and
-the manifest additionally exposes the nested LibRPA development, Ren GW/RPA
-notation and Ren GW/RPA writing methods. The Skill files and
-their relative reference links are shared with Codex and Hakimi. Check the
-loaded inventory with `claude plugin details aitp`. In a new session, ordinary
-research requests can activate relevant Skills; `/aitp:aitp-memory` is also
-available as an explicit entry point. Installation does not rewrite research notes.
-
-For **DeepSeek Harness (DSH)**:
-
-The development checkout also supplies a native DSH Skills bundle with no runtime of
-its own:
-
-```sh
-dsh plugin --profile <profile> add ./plugins/aitp
-```
-
-Run this from the repository root, or pass the absolute `plugins/aitp` path. The bundle
-uses DSH's filesystem Skill provider for the seven core Skills and the nested LibRPA
-methods. Isolated installation and catalog loading were checked against the local
-`0.2.1-rc.2` development baseline; the declared version range is not a compatibility
-test of every release. An explicit `DSH_BUNDLED_SKILL_DIR` in a nearer agent scope can
-override these Skills; remove the obsolete override when adopting the bundle.
-
-A local DSH adapter bundle can serve the same `skills/` tree without republishing this
-package (for example `dsh-aitp/packages/aitp-skills-local`). Both the adapter and the
-research workbench load the machine-readable placement rule
-[`assets/placement-rules.json`](assets/placement-rules.json); the workbench's
-write-location guard, `research_path`, `research_write` and `research_check` all read
-that file. Keep it aligned with the human-readable
-[asset placement](skills/aitp-memory/references/asset-placement.md) table; when the
-Skills or the rule change, refresh the adapter's copies and reinstall its bundle.
-
-Claude-specific hooks do not execute merely because the Skills are installed in DSH.
-Research workbench and context plugins are separate capabilities, installed only when
-their own DSH bundle is wanted.
 
 For **Google Antigravity**, install from the repository root:
 
@@ -309,9 +263,10 @@ using it: handoff, session end or delegation; a context compaction; something ou
 conversation about to rely on a recent change; the researcher's request, including a review
 across sessions. A solo-only handoff names any uncovered evidence or interval. The signals are
 host-neutral: the session reminder raises the compaction signal today, and an orchestrating
-agent could raise any of them without changing the reviewer. Claude Code loads the reviewer as
-a plugin subagent, whose shell its instructions limit to read-only parsing; in Codex or Hakimi,
-give its instructions to a subagent started without the conversation, or to a separate session.
+agent could raise any of them without changing the reviewer. Antigravity desktop loads
+the reviewer as a subagent. In Codex, give its instructions to a subagent
+started without the conversation, or to a separate session. On Antigravity
+remote, use the exported review prompt with an independent reader.
 
 [`agents/aitp-reader.md`](agents/aitp-reader.md) is the independent reader: it sees only
 what its mode allows and writes nothing into the research tree. In **claim** mode it checks
@@ -328,25 +283,25 @@ plugin-agent discovery use its instructions in a fresh subagent or separate sess
 
 <a id="session-reminders"></a>
 
-Codex and Claude Code use one optional SessionStart hook (`plugins/aitp/hooks/hooks.json` in the repository) at
+Codex uses one optional SessionStart hook (`plugins/aitp/hooks/hooks.json` in the repository) at
 startup, resume, clear and compaction. It reads only the bundled
 [short reminder](hooks/session-start.txt), and after a compaction also the
 [compaction notice](hooks/post-compact.txt); it neither reads research files nor
-writes state. Hakimi loads the reminder through `systemPromptPath`. The Skills
+writes state. The Skills
 remain usable without these host reminders.
 
 The reminder points to `aitp-memory`, reuses current context and applies its
 existing write decision at a natural handoff. The compaction notice asks for an
 independent process review at the next natural pause, since the session log still
 holds what the compacted context lost; compaction recurs as the context fills, so
-long sessions are reviewed in step with their growth. Both hosts start the hook with
-source `compact` after an automatic compaction and pass its output to the model
+long sessions are reviewed in step with their growth. Codex starts the hook with
+source `compact` after an automatic compaction and passes its output to the model
 (verified on Codex 0.163).
 
 One optional end-of-reply check, [tidy.py](hooks/tidy.py), uses two hooks.
 `UserPromptSubmit` records when a reply begins. `Stop` lists the files that reply changed:
 files in the session's topic modified since then (including subagents' work), plus
-cross-topic paths from Claude file-edit calls, Codex completed patch records, or Antigravity
+cross-topic paths from Codex completed patch records or Antigravity
 `write_file`/`edit_file` transcript entries. In Antigravity, root [`hooks.json`](hooks.json)
 bridges `SessionStart`, once-per-turn `PreInvocation`, and `Stop` through
 [antigravity_hook.py](hooks/antigravity_hook.py) (`post-compact.txt` is not auto-triggered
@@ -373,16 +328,14 @@ per 24 hours per topic, a prompt asks to offer the [consolidation pass](skills/a
 The pass is proposed, staged and independently preservation-reviewed; application needs the
 researcher's agreement and comparison against the latest live files. Central reasoning,
 qualifications and the question-owned plan/archive lifecycle take precedence over the budget.
-The reply hooks use `python3` (standard library only), and keep only turn timing, the cue
-flag and offer timing under `~/.cache/aitp/`. There is no `SessionEnd` hook, research ledger
-or mandatory note write. The [read/write rules](skills/aitp-memory/SKILL.md#timing-and-recovery)
-stay in their owning Skill. The SessionStart reminders alone need no Python or service.
+The reply hooks use standard-library Python and keep turn timing, the cue flag
+and offer timing under `~/.cache/aitp/`. The [read/write rules](skills/aitp-memory/SKILL.md#timing-and-recovery)
+stay in their owning Skill. The Codex session reminder reads bundled text.
+The Antigravity bridge uses Python for all three events.
 
-Codex requires review and trust of a new or changed hook through its native
-hook controls before it runs; installation alone does not enable execution.
-Either host can disable the hook through its hook settings. Start a fresh
-session after updating. See [Codex hooks](https://learn.chatgpt.com/docs/hooks)
-and [Claude hooks](https://code.claude.com/docs/en/hooks) for host controls.
+Review new or changed Codex hooks through the host's native controls before
+use. See [Codex hooks](https://learn.chatgpt.com/docs/hooks). Antigravity
+desktop can omit its hooks with `--no-hooks`. Start a fresh session after updating.
 Reminders do not guarantee Skill activation, crash recovery or scientific correctness.
 
 ## Gates for submissions, pushes and installs
@@ -393,9 +346,7 @@ request or an applicable standing agreement covers them
 hook: host-native, researcher-owned permission rules supply the gate. Configure them
 explicitly; installing these Skills grants no permissions.
 
-- **Claude Code:** in the user's or project's settings, an example `permissions.ask` list is
-  `Bash(sbatch:*)`, `Bash(scancel:*)`, `Bash(ssh * sbatch *)`, `Bash(ssh * scancel *)`,
-  `Bash(git push:*)`, `Bash(pip install:*)`, `Bash(conda install:*)`.
+- **Antigravity** uses the host's own terminal sandbox and command approvals.
 - **Codex:** [`assets/aitp-gates.rules`](assets/aitp-gates.rules) is an optional starting point.
   The researcher copies or merges it into their rules directory and replaces `cluster`
   with their host aliases; `codex execpolicy check` checks a command without executing it.
@@ -431,10 +382,9 @@ runs. General procedures live in the research Skill's
 [domain library](skills/aitp-research/references/method-library.md), starting with
 [developing LibRPA](skills/aitp-research/methods/librpa/developing-librpa/SKILL.md)
 for source analysis and numerical development.
-They are linked for reading on demand, without another registry. Codex can also
-list nested method Skills directly; Claude Code explicitly exposes the LibRPA
-method in its manifest, and Hakimi exposes the seven containing bundles.
-The seven core roles therefore need not equal the host's total selectable count.
+Codex can list nested methods directly. In Antigravity, follow the links
+from the research Skill. The [LibRPA index](skills/aitp-research/methods/librpa/README.md)
+also points to QSGW, cRPA, Oh My LibRPA and materials database guidance.
 Research examples and unpublished evidence follow the author's publication
 permissions; adding a general method does not publish its originating project.
 After consequential work reveals a transferable choice, diagnostic sequence,

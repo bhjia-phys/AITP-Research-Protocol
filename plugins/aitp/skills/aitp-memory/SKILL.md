@@ -26,10 +26,9 @@ synthesis and computation, [aitp-verify](../aitp-verify/SKILL.md) for checking c
 [aitp-cloud-storage](../aitp-cloud-storage/SKILL.md) for cross-machine work, backups and selective recovery.
 
 For cross-model collaboration when a second model can test a consequential step or
-offload bounded work: on GPT or Claude hosts with Computer Use, use
+offload bounded work, choose the available host. In Codex with Computer Use, use
 [aitp-gemini-collaboration](../aitp-gemini-collaboration/SKILL.md) to check a step
-or recast an explanation in Gemini; on Gemini hosts with the local Codex CLI (such
-as Google Antigravity), use
+or recast an explanation in Gemini. In Google Antigravity with a local Codex CLI, use
 [aitp-codex-collaboration](../aitp-codex-collaboration/SKILL.md) to delegate
 independent derivation checks, adversarial formula reviews and bounded coding or
 numerical work to Codex in the background while keeping note ownership in the lead
@@ -253,5 +252,5 @@ files alone, without your summary. Run it when the record must stand on its own:
 
 Substantial main-note restructuring waits for its independent preservation review.
 Follow [the process review procedure](references/process-review.md) for host-specific
-log paths (Antigravity, Codex, Claude Code), cross-session reviews, and assessing and
+log paths (Antigravity and Codex), cross-session reviews, and assessing and
 applying findings.

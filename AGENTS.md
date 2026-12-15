@@ -4,6 +4,20 @@ AITP is memory + research skills + learning through direct Skill distillation.
 Taste and further modules are future design work. The active implementation is
 `plugins/aitp`: Markdown instructions and examples, with host manifests.
 
+## Maintained platforms
+
+Maintain **Codex and Google Antigravity only**. Use one shared Skill tree.
+Update the Codex manifest in `plugins/aitp/.codex-plugin/plugin.json` and
+the Antigravity manifest in `plugins/aitp/plugin.json` together for a release.
+Check Codex marketplace discovery, the Antigravity desktop installer and hooks,
+and the Antigravity remote export when changing shared resources. Stage new
+resources before testing the export because it reads Git's tracked file list.
+Preserve old adapters and historical evidence. Leave Claude Code, DeepSeek
+Harness and Hakimi manifests, packaging and compatibility work on hold unless
+the maintainer explicitly reopens them. Old adapter versions can differ.
+
+## Repository scope
+
 The user authorized replacing the legacy ledger implementation with this design
 and keeping its Git history. Old stage gates, schemas, CLI contracts, method
 cards and recording rituals are historical, not requirements for this tree.

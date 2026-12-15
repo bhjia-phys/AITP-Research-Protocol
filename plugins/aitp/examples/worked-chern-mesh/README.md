@@ -10,7 +10,7 @@ multiple sessions** on a concrete condensed-matter question:
 Every number and sign in these notes comes directly from running the zero-dependency
 Python script
 [`fhs_chern.py`](workspace/chern-mesh-convergence/code/fhs_chern.py).
-See [the AITP research-loop flowcharts](../../../../docs/research-loop.md) to trace how
+See [the AITP research-loop flowcharts](https://github.com/bhjia-phys/AITP-Research-Protocol/blob/main/docs/research-loop.md) to trace how
 each AITP Skill and subagent acted on these exact files.
 
 ## What this example demonstrates

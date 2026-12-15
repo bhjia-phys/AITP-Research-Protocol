@@ -11,12 +11,12 @@ reorganizations. It writes no new science.
 
 ## When
 
-- **After a reply that changed topic files.** In Claude Code and Codex the optional,
-  host-trusted AITP hook asks for the check; installation alone does not enable it.
-  `UserPromptSubmit` records when the reply began. `Stop` lists the files changed since then:
-  every file in the session's topic with a later modification time, which includes the work of
-  subagents and shell commands, plus paths in other topics reported by Claude file-edit
-  calls or completed Codex patches. Check cross-topic shell or delegated edits yourself
+- **After a reply that changed topic files.** The optional hook records
+  the turn boundary with `UserPromptSubmit` in Codex or the first
+  `PreInvocation` of the turn in Antigravity desktop. At `Stop` it checks
+  topic files modified since then, including changes from subagents and
+  shell commands. Other topics can appear in completed Codex patches or
+  Antigravity `write_file` and `edit_file` records. Check cross-topic shell or delegated edits yourself
   when the main transcript omits the changed paths. The hook asks once for the edits it finds.
 - **On request.** When the researcher says "tidy", apply the same questions to a longer window.
   `python3 <plugin>/hooks/tidy.py --status [DIR] --hours H` lists the files changed in the last
@@ -93,7 +93,7 @@ an answer: the agent does, and never records a decision the researcher did not m
 
 The reply check keeps each reply's files in their homes, but a main note still grows: adding
 is always the easy edit, and nothing else removes material. The consolidation pass is the
-periodic counterpart, modelled on how Claude Code consolidates its own memory: a pass with a
+periodic counterpart. It uses a
 [size budget](../../aitp-writing/references/research-note.md#decide-what-stays-in-the-main-note)
 whose job is to make the note shorter and truer without losing anything.
 

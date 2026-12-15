@@ -21,7 +21,7 @@ COPY_DIRS = ("skills", "assets", "examples", "hooks")
 COPY_FILES = ("plugin.json", "hooks.json", "README.md")
 DEFAULT_EXCLUDED_SKILLS = ("aitp-gemini-collaboration",)
 
-# Mapping from Claude/Codex agent tool names used in plugins/aitp/agents/*.md
+# Mapping from shared agent tool names used in plugins/aitp/agents/*.md
 # to Antigravity native tool names (read-only + shell, never write/edit).
 TOOL_MAP = {
     "Read": ["read_file"],
@@ -34,7 +34,7 @@ TOOL_MAP = {
 
 
 def adapt_agent_frontmatter(text):
-    """Rewrite Claude-style agent frontmatter for Antigravity subagents."""
+    """Rewrite shared agent frontmatter for Antigravity subagents."""
     match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
     if not match:
         return text
@@ -106,7 +106,7 @@ def install(dest, python_cmd, no_hooks=False, include_gemini_collaboration=False
             if os.path.isdir(excluded_dir):
                 shutil.rmtree(excluded_dir)
 
-    # Remove Claude/Codex hooks/hooks.json from the installed Antigravity copy.
+    # Remove Codex hooks/hooks.json from the installed Antigravity copy.
     legacy_hooks = os.path.join(dest, "hooks", "hooks.json")
     if os.path.exists(legacy_hooks):
         os.remove(legacy_hooks)
@@ -186,7 +186,7 @@ def main(argv=None):
     parser.add_argument(
         "--include-gemini-collaboration",
         action="store_true",
-        help="Also install the Codex/Claude-host aitp-gemini-collaboration Skill",
+        help="Also install the Codex aitp-gemini-collaboration Skill",
     )
     args = parser.parse_args(argv)
     install(

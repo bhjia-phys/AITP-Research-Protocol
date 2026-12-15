@@ -5,7 +5,7 @@
   AITP loop—root and topic `research.md`, retained failed route, supporting analytic
   derivation, verified numerical report, child branch separation, shared knowledge
   (confirmed atom + provisional pointer), and a distilled local diagnostic method.
-- **[Research-loop flowcharts](../../../docs/research-loop.md):** visual sequence and
+- **[Research-loop flowcharts](https://github.com/bhjia-phys/AITP-Research-Protocol/blob/main/docs/research-loop.md):** visual sequence and
   decision diagrams tracing how `aitp-memory` and its companion Skills loop across
   sessions, mapped directly onto the Chern-mesh example.
 

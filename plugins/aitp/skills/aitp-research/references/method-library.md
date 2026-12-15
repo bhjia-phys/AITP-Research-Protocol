@@ -22,10 +22,9 @@ domain's methods. Existing local Skills remain useful; no migration is required.
 Use [aitp-distill](../../aitp-distill/SKILL.md) to extract or revise a procedure
 from the main note and its evidence. Add an ordinary relevant link for discovery;
 there is no registry or knowledge-card layer. The domain indexes linked from
-`aitp-research` provide portable discovery. Host catalogs can differ: Codex can also
-expose a nested `SKILL.md` directly, while Hakimi loads the containing research Skill as
-one bundle. AITP has seven core Skills, but a host may list more selectable Skills, such
-as a directly exposed nested method. A directly selected method still runs inside
+`aitp-research` provide portable discovery. Codex can also expose a nested
+`SKILL.md` directly. In Antigravity follow the method links from this Skill,
+including in a remote workspace export. A directly selected method still runs inside
 [memory's research cycle](../../aitp-memory/SKILL.md#the-research-cycle) for
 research-topic work. Do not edit an installed plugin cache as its durable home.
 

@@ -182,7 +182,7 @@ during research. It is required before applying any substantial restructuring or
 of a main note, with the baseline copies as the prior record. Where the host does not
 provide it as a subagent, as in Codex, start a subagent without the conversation, or a
 separate session, with read access only, its instructions and the session log, and without
-your own summary of the work; the tools line in its header configures only Claude Code. If no
+your own summary of the work. Antigravity desktop adapts the reviewer tools on install. If no
 independent review is available for a restructuring, report that gate as pending.
 
 Give the reader only the document and its sources, and keep your own expectations out of

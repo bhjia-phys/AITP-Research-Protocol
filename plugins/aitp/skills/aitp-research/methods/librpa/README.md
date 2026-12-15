@@ -8,7 +8,15 @@ them or learning them. Read only the part the task needs.
 
 - [Developing LibRPA](developing-librpa/SKILL.md): review, simplify or extend LibRPA by
   tracing its active GW and RPA paths, API and driver boundaries, matrix ownership and
-  relevant regressions.
+  relevant regressions. For PR work, follow the target repository's risk
+  tiers and review instructions.
+- [Oh My LibRPA workflows](developing-librpa/references/oml-workflow.md)
+  for case selection, templates, ABACUS or FHI-aims handoff, preflight and
+  diagnosis. Keep the agreed calculation and use the target reader to settle
+  differences between branches.
+- [LibRPA materials database](developing-librpa/references/materials-database.md)
+  for finding calculations, comparing gaps, retrieving verified inputs,
+  matching basis sets and preparing a contribution when requested.
 - [Ren GW/RPA notation](ren-gw-notation/SKILL.md): write detailed Hartree, LRI,
   GW and RPA derivations with explicit tensor spaces, endpoint coefficients,
   Fourier conventions and normalization. Includes portable source comparisons,

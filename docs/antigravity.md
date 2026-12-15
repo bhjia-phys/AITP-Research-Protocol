@@ -25,11 +25,11 @@ Use a clean, committed revision for a release. Regenerate when updating the work
 not automatically update an attached repository.
 
 Google Antigravity uses the same `plugins/aitp/skills/` files, `assets/`, and
-standard-library Python helpers as Codex, Claude Code, DSH and Hakimi. Its native
+standard-library Python helpers as Codex. Its native
 [plugin manifest](../plugins/aitp/plugin.json) and root
 [lifecycle hooks](../plugins/aitp/hooks.json) live directly in `plugins/aitp/`,
 while the shared [agent prompts](../plugins/aitp/agents/) keep their
-Claude-compatible frontmatter in the repository and are adapted on install.
+source frontmatter in the repository and are adapted on install.
 
 ## Install from this checkout
 
@@ -46,7 +46,7 @@ python scripts/install-antigravity.py
 By default this installs into `~/.gemini/config/plugins/aitp/` (`%USERPROFILE%\.gemini\config\plugins\aitp\`
 on Windows):
 
-- Copies `plugin.json`, `skills/` (excluding the Codex/Claude-host-only
+- Copies `plugin.json`, `skills/` (excluding the Codex
   `aitp-gemini-collaboration` Skill unless `--include-gemini-collaboration` is
   passed), `assets/`, `examples/`, `hooks/` and `README.md`.
 - Adapts the installed copies of `agents/aitp-reader.md` and `agents/aitp-reviewer.md`
@@ -66,8 +66,8 @@ page. Installation does not rewrite research notes or grant command permissions.
   (`aitp-memory`, `aitp-research`, `aitp-verify`, `aitp-writing`, `aitp-distill`,
   `aitp-human-brainstorming`, `aitp-human-learning`, `aitp-codex-collaboration`, and
   `aitp-cloud-storage`).
-  The Codex/Claude-host-only `aitp-gemini-collaboration` Skill remains in the shared
-  repository for other hosts and is omitted by default on Antigravity install.
+  The Codex `aitp-gemini-collaboration` Skill remains in the shared
+  repository and is omitted by default on Antigravity install.
   Nested domain methods under `skills/aitp-research/methods/` stay at their canonical
   paths and are reached through relative links from `aitp-research` and `aitp-writing`.
 - **Subagents:** `aitp-reader` and `aitp-reviewer` are exposed as read-only subagents
@@ -105,7 +105,7 @@ page. Installation does not rewrite research notes or grant command permissions.
 
 ## Verify
 
-Run the standard-library test suites from the repository root or installed plugin directory:
+Run the standard-library test suites from the repository root.
 
 ```sh
 python plugins/aitp/hooks/test_tidy.py
