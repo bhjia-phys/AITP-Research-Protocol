@@ -7,19 +7,15 @@ files with the host's existing tools.
 
 ## Start with your files
 
-Open an existing topic or begin with a question. AITP works with one set of
-notes in three [workspace modes](plugins/aitp/skills/aitp-memory/references/workspace-modes.md).
+Open an existing topic or begin with a question. **AITP defaults to Local**
+in both Codex and Antigravity. Work in the same folder, keep evidence
+beside the work and resume from the topic note. No Git repository, cloud
+account, storage configuration or sync decision is needed.
 
-| Mode | Where work is kept | What you need |
-| --- | --- | --- |
-| **Local** (default) | Your research folder | Files and an agent. Git and cloud storage are optional. |
-| **Hybrid** | A working folder with selected shared copies | An agreed destination and scope for handoffs |
-| **Cloud** | A remote repository and storage for retained evidence | A hosted workspace with access to the specific files. No permanent desktop copy is required. |
-
-Use the same topic paths on either supported platform. Read the
-[example directory map](plugins/aitp/skills/aitp-memory/references/workspace-modes.md#find-a-file) and
-[test one handoff](plugins/aitp/skills/aitp-memory/references/workspace-modes.md#test-a-handoff) before relying on remote recovery.
-A storage choice does not grant transfer or deletion rights.
+See the [directory example](plugins/aitp/skills/aitp-memory/references/workspace-modes.md#find-a-file)
+if you need a place for a new file. [Hybrid and Cloud](plugins/aitp/skills/aitp-memory/references/workspace-modes.md)
+are optional. Enable them only on request. Pausing shared storage restores
+Local until explicitly resumed.
 
 ## How AITP works
 

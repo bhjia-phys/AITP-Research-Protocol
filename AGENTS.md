@@ -16,11 +16,19 @@ Preserve old adapters and historical evidence. Leave Claude Code, DeepSeek
 Harness and Hakimi manifests, packaging and compatibility work on hold unless
 the maintainer explicitly reopens them. Old adapter versions can differ.
 
-Treat [Local, Hybrid and Cloud](plugins/aitp/skills/aitp-memory/references/workspace-modes.md)
-as storage choices independent of the host. Preserve the no-setup Local
-path and stable topic links. Test the portable export from a checkout
-without desktop tools. Keep the export's source revision aligned with any
-pinned submodule used by that research workspace.
+## Local development
+
+Work locally by default on both hosts, including when maintaining AITP
+itself. Keep edits, tests and backups on this machine. Skip cloud setup,
+remote storage checks, automatic publishing and sync prompts. A one-off
+request to publish or transfer files covers only the requested scope.
+
+Keep the [workspace modes](plugins/aitp/skills/aitp-memory/references/workspace-modes.md)
+independent of the host. Preserve the no-setup Local path and stable topic
+links. Hybrid and Cloud are optional and require explicit opt-in. A paused
+agreement stays paused across sessions until the researcher resumes it.
+For portable exports, test from a checkout without desktop tools and keep
+the export revision aligned with the pinned submodule when applicable.
 
 ## Repository scope
 
