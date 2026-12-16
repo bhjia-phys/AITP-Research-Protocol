@@ -6,7 +6,7 @@ read-only [AITP reviewer](../../../agents/aitp-reviewer.md).
 
 ## Coverage rules
 
-- At compaction and handoff, cover gaps in earlier reviews and revisit prior findings
+- At handoff or when compaction leaves a material gap, cover gaps in earlier reviews and revisit prior findings
   and claims affected by later evidence. Check the researcher's questions across the
   session.
 - Use the full available interval when prior coverage cannot be established or the

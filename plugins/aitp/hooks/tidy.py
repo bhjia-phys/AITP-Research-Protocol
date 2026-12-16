@@ -1,52 +1,41 @@
 #!/usr/bin/env python3
-"""AITP end-of-reply check: did this reply's changes keep the topic's architecture?
+"""Turn cues and a bounded check of local links in edited research notes.
 
-Two hook entry points (stdin is the host's hook event JSON):
-  python3 tidy.py --turn-start   UserPromptSubmit: remember when this reply began; if the previous
-                                 reply asked the researcher for a decision, remind this reply
-                                 to record the answer (the only output of this entry point)
-  python3 tidy.py --reply-end    Stop: list the files this reply changed and, if any, ask once
-                                 for the check in skills/aitp-memory/references/tidy.md
-
-The same entry points watch a main note's size budget (BUDGET below, from aitp-writing's
-research-note.md): the Stop check names a changed research.md that is over budget, and the first
-prompt of a day in an over-budget topic carries one line asking to offer the consolidation pass.
-
-"Asked for a decision" means the reply contains a request line "Decision needed:", the form
-that aitp-human-brainstorming gives every request; it is read from the Stop event's
-last_assistant_message or the main session transcript.
-Manual use:
-  python3 tidy.py --status [DIR] [--hours H]   files changed in DIR's topic in the last H hours
-
-"Changed in this reply" is the union of two sets:
-- every file in the session's owning topic whose modification time is after the reply began. This covers the main agent's
-  edits, its shell commands and the work of its subagents;
-- paths recorded by the main session's Claude file-edit tools or completed Codex patches
-  during the turn, when a topic can be found for them.
-
-It skips hidden folders, environments, nested repositories, caches, build output and frozen
-before/ and provenance/snapshots/ copies. It stays silent when:
-- nothing changed;
-- the session is outside a topic and edited none;
-- the stop is the hook's own continuation (stop_hook_active);
-- AITP_TIDY is "off" or "0".
-
-The check itself is done by the agent, following the rules. Nothing is moved or applied by this
-script, and it writes nothing inside a topic; its only state is the turn start and whether a
-decision was asked, kept in ~/.cache/aitp/turns/. Standard library only.
+--turn-start remembers the turn boundary and emits any pending cue.
+--reply-end requests one follow-up only for a specific link problem.
+--status [DIR] [--hours H] lists recent files regardless of who edited them.
 """
-import hashlib, json, os, re, sys, time
+import hashlib, json, os, re, sys, tempfile, time
+from urllib.parse import unquote
 from datetime import datetime
 from itertools import chain
 
-# A request line, not a quoted template ("Decision needed: <one question>").
-DECISION = re.compile(r"(?m)^[\s>*_`#-]*(?:Decision needed|需要(?:你|您)?决定)\s*(?:\*\*)?\s*[:：](?!\s*(?:\*\*)?\s*<)")
+DECISION = re.compile(r"^ {0,3}(?:[-*#]+\s*)?(?:\*\*)?(?:Decision needed|需要(?:你|您)?决定)\s*(?:\*\*)?\s*[:：](?!\s*(?:\*\*)?\s*<)")
+
+
+def asks_decision(text):
+    fence = None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)", line)
+        if marker:
+            run, rest = marker.groups()
+            if not fence:
+                fence = run
+            elif run.startswith(fence) and not rest.strip():
+                fence = None
+        elif not fence and DECISION.match(line):
+            return True
+    return False
+
+
+def disabled():
+    return os.environ.get("AITP_TIDY", "").lower() in ("off", "0", "false")
+
+
 DECISION_CUE = (
-    "AITP: your previous reply asked the researcher for a decision ('Decision needed:'). If this "
-    "message answers it, record the decision where the work it constrains will see it: the owning "
-    "research.md's decisions format, with the date, the scope and the researcher's own words, and "
-    "update the Current work entry that was waiting. If it does not answer it, that entry stays "
-    "'waiting on the researcher'. Never record a decision the researcher did not make."
+    "AITP: the previous reply included 'Decision needed:'. If the researcher answers and writing "
+    "is in scope, update the owning decision and Current work with the researcher's own words, "
+    "date and scope. Otherwise leave it pending. Never record a decision they did not make."
 )
 
 SKIP_DIRS = {
@@ -59,13 +48,15 @@ EDIT_TOOLS = {"Write", "Edit", "MultiEdit", "NotebookEdit"}
 def extra_skip_dirs():
     raw = os.environ.get("AITP_TIDY_SKIP_DIRS", "")
     return {item.strip() for item in raw.split(",") if item.strip()}
+
+
 LIST_MAX = 20
 SCAN_BUDGET_S = 3.0
 STATE_DIR = os.path.join(os.path.expanduser("~"), ".cache", "aitp", "turns")
 TOPIC_STATE_DIR = os.path.join(os.path.expanduser("~"), ".cache", "aitp", "topics")
 # The main-note size budget of aitp-writing's research-note.md; past it, a consolidation pass is offered.
 BUDGET = {"lines": 400, "opening": 30, "entries": 7}
-OFFER_INTERVAL_S = 86400
+OFFER_INTERVAL_S = 7 * 86400
 HERE = os.path.dirname(os.path.abspath(__file__))
 RULES = os.path.normpath(os.path.join(HERE, "..", "skills", "aitp-memory", "references", "tidy.md"))
 sys.path.insert(0, os.path.join(HERE, "..", "skills", "aitp-memory", "scripts"))
@@ -121,6 +112,8 @@ def changed_in(topic, since):
                   and not (d == "snapshots" and rel_dir.split("/")[-1] == "provenance")]
         for fn in fns:
             rel = (fn if rel_dir == "." else rel_dir + "/" + fn)
+            if time.time() - t0 > SCAN_BUDGET_S:
+                return sorted(out), False
             if skipped(rel):
                 continue
             try:
@@ -140,6 +133,52 @@ def parse_time(s):
         return None
 
 
+def turn_records(fh, turn_id=None, antigravity=False):
+    """Seek to a recent, explicit turn boundary. Fall back to streaming old formats."""
+    marker = b"USER_INPUT" if antigravity else b"task_started"
+    header = None
+    if turn_id and not antigravity:
+        header = next(transcript_records([fh.readline()]), None)
+        if not header or header.get("type") != "session_meta" or not isinstance(header.get("payload"), dict):
+            header = None
+    if antigravity or header:
+        offset = None
+        end = fh.seek(0, os.SEEK_END)
+        while end:
+            start = max(0, end - 65536)
+            if start:
+                fh.seek(start - 1)
+                fh.readline(end - start + 1)
+            else:
+                fh.seek(0)
+            pos = fh.tell()
+            while pos < end:
+                line = fh.readline()
+                if not line:
+                    break
+                if marker in line:
+                    row = next(transcript_records([line]), {})
+                    data = row.get("payload")
+                    if antigravity:
+                        match = row.get("type") == "USER_INPUT" and row.get("source") in (None, "USER_EXPLICIT")
+                    else:
+                        match = (row.get("type") == "event_msg" and isinstance(data, dict)
+                                 and data.get("type") == "task_started" and data.get("turn_id") == turn_id
+                                 and data.get("thread_id") in (None, header["payload"].get("id")))
+                    if match:
+                        offset = pos
+                pos = fh.tell()
+            if offset is not None:
+                if header:
+                    yield header
+                fh.seek(offset)
+                yield from transcript_records(fh)
+                return
+            end = start
+    fh.seek(0)
+    yield from transcript_records(fh)
+
+
 def transcript_records(lines):
     for line in lines:
         try:
@@ -150,17 +189,19 @@ def transcript_records(lines):
             yield record
 
 
-def codex_change_paths(changes, cwd):
+def codex_change_paths(changes, cwd, added):
     if not isinstance(changes, dict):
         return
     for path, change in changes.items():
+        if isinstance(change, dict) and change.get("type") == "add":
+            added.add(os.path.join(cwd, path))
         yield os.path.join(cwd, path)
         destination = change.get("move_path") if isinstance(change, dict) else None
         if isinstance(destination, str) and destination:
             yield os.path.join(cwd, destination)
 
 
-def codex_patch_receipt(output, cwd):
+def codex_patch_receipt(output, cwd, added):
     # Some native apply_patch results contain a serialized command result.
     if isinstance(output, str) and output.startswith("{"):
         try:
@@ -179,10 +220,12 @@ def codex_patch_receipt(output, cwd):
             if lines and lines[0] == "Success. Updated the following files:":
                 for line in lines[1:]:
                     if line.startswith(("A ", "M ", "D ")) and line[2:]:
+                        if line.startswith("A "):
+                            added.add(os.path.join(cwd, line[2:]))
                         yield os.path.join(cwd, line[2:])
 
 
-def codex_transcript_edits(records, cwd, since, turn_id):
+def codex_transcript_edits(records, cwd, since, turn_id, added):
     last_user, edits, asked = None, set(), False
     session_id = active_turn = None
     structured_turn = False
@@ -219,24 +262,25 @@ def codex_transcript_edits(records, cwd, since, turn_id):
         if begins_turn:
             last_user, asked = timestamp, False
             edits.clear()
+            added.clear()
             patch_calls.clear()
             continue
         if since is not None and timestamp is not None and timestamp < since:
             continue
         if kind == "event_msg":
             if event == "item_completed" and item.get("type") == "FileChange" and item.get("status") == "completed":
-                edits.update(codex_change_paths(item.get("changes"), cwd))
+                edits.update(codex_change_paths(item.get("changes"), cwd, added))
             elif event == "patch_apply_end" and data.get("success") is True:
-                edits.update(codex_change_paths(data.get("changes"), cwd))
+                edits.update(codex_change_paths(data.get("changes"), cwd, added))
         elif kind == "response_item":
             call_id = data.get("call_id")
             if event in ("function_call", "custom_tool_call") and data.get("name") == "apply_patch" and call_id:
                 patch_calls.add(call_id)
             elif event in ("function_call_output", "custom_tool_call_output") and call_id in patch_calls:
                 patch_calls.remove(call_id)
-                edits.update(codex_patch_receipt(data.get("output"), cwd))
+                edits.update(codex_patch_receipt(data.get("output"), cwd, added))
             elif event == "message" and data.get("role") == "assistant" and data.get("phase") in (None, "final_answer"):
-                asked |= any(block.get("type") == "output_text" and DECISION.search(block.get("text", ""))
+                asked |= any(block.get("type") == "output_text" and asks_decision(block.get("text", ""))
                              for block in data.get("content", []) if isinstance(block, dict))
     return last_user, edits, asked
 
@@ -259,7 +303,7 @@ def claude_transcript_edits(records, cwd):
                     p = (c.get("input") or {}).get("file_path") or (c.get("input") or {}).get("notebook_path")
                     if p:
                         edits.append(os.path.join(cwd, p))
-                elif c.get("type") == "text" and DECISION.search(c.get("text") or ""):
+                elif c.get("type") == "text" and asks_decision(c.get("text") or ""):
                     asked = True
     return last_user, [p for p in edits if os.path.exists(p)], asked
 
@@ -297,20 +341,21 @@ def antigravity_transcript_edits(records, cwd, since_step=None):
                         if isinstance(p, str) and p:
                             edits.append(os.path.join(cwd, p))
             content = record.get("content")
-            if isinstance(content, str) and DECISION.search(content):
+            if isinstance(content, str) and asks_decision(content):
                 asked = True
     return last_user, [p for p in edits if os.path.exists(p)], asked
 
 
-def transcript_edits(path, cwd, since=None, turn_id=None, since_step=None):
+def transcript_edits(path, cwd, since=None, turn_id=None, since_step=None, added=None):
     """Read the main session's turn boundary, changed paths and decision request."""
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
-            records = transcript_records(fh)
+        with open(path, "rb") as fh:
+            records = turn_records(fh, turn_id)
             for record in records:
                 kind = record.get("type")
                 if kind in ("session_meta", "turn_context", "response_item", "event_msg"):
-                    return codex_transcript_edits(chain([record], records), cwd, since, turn_id)
+                    return codex_transcript_edits(chain([record], records), cwd, since, turn_id,
+                                                  added if added is not None else set())
                 if kind in ("user", "assistant"):
                     return claude_transcript_edits(chain([record], records), cwd)
                 if kind in ("USER_INPUT", "PLANNER_RESPONSE", "GENERIC", "SYSTEM_MESSAGE"):
@@ -329,14 +374,42 @@ def read_event():
 
 def load_state(event):
     try:
-        return json.load(open(state_file(event.get("session_id", "default")), encoding="utf-8"))
+        with open(state_file(event.get("session_id", "default")), encoding="utf-8") as state:
+            return json.load(state)
     except (OSError, ValueError):
         return {}
 
 
 def save_state(event, state):
     os.makedirs(STATE_DIR, exist_ok=True)
-    json.dump(state, open(state_file(event.get("session_id", "default")), "w", encoding="utf-8"))
+    atomic_json(state_file(event.get("session_id", "default")), state)
+
+
+def atomic_json(path, data):
+    fh = tempfile.NamedTemporaryFile(mode="w", dir=os.path.dirname(path), delete=False, encoding="utf8")
+    try:
+        with fh:
+            json.dump(data, fh)
+        os.replace(fh.name, path)
+    finally:
+        if os.path.exists(fh.name):
+            os.unlink(fh.name)
+
+
+def prune_turns():
+    # One cheap directory check per turn. Only prune our own stale state files.
+    marker = os.path.join(STATE_DIR, ".pruned")
+    now = time.time()
+    try:
+        if os.path.exists(marker) and now - os.path.getmtime(marker) < 86400:
+            return
+        with open(marker, "a"):
+            os.utime(marker, None)
+        for entry in os.scandir(STATE_DIR):
+            if re.fullmatch("[0-9a-f]{16}[.]json", entry.name) and now - entry.stat().st_mtime > 7 * 86400:
+                os.remove(entry.path)
+    except OSError:
+        pass
 
 
 def note_size(path):
@@ -372,118 +445,199 @@ def over_budget(path):
 
 
 def consolidation_offer(event):
-    """Once a day per topic, when the session's topic note is over budget: a line asking to offer the pass."""
+    """Offer at most weekly, only after the note has changed."""
     topic = find_topic(event.get("cwd") or os.getcwd())
     if not topic:
         return None
     note = os.path.join(topic, "research.md")
+    key = hashlib.sha1(os.path.normcase(topic).encode("utf-8")).hexdigest()[:16]
+    f = os.path.join(TOPIC_STATE_DIR, key + ".json")
+    try:
+        with open(f, encoding="utf-8") as cached:
+            last = json.load(cached)["offered"]
+        if time.time() - last < OFFER_INTERVAL_S or os.path.getmtime(note) <= last:
+            return None
+    except (OSError, ValueError, KeyError):
+        pass
     over = over_budget(note)
     if not over:
         return None
-    f = os.path.join(TOPIC_STATE_DIR, hashlib.sha1(topic.encode("utf-8")).hexdigest()[:16] + ".json")
-    try:
-        last = json.load(open(f, encoding="utf-8"))["offered"]
-    except (OSError, ValueError, KeyError):
-        last = 0
-    if time.time() - last < OFFER_INTERVAL_S:
-        return None
     os.makedirs(TOPIC_STATE_DIR, exist_ok=True)
-    json.dump({"offered": time.time(), "topic": topic}, open(f, "w", encoding="utf-8"))
+    atomic_json(f, {"offered": time.time()})
     return (f"AITP: {note} is over its size budget: {', '.join(over)}. At a natural point in this "
-            f"session, offer the researcher a consolidation pass ({RULES}, 'The consolidation pass'); "
+            f"session, if it would help, offer the researcher a consolidation pass ({RULES}, 'The consolidation pass'); "
             "do not start it without their agreement.")
 
 
 def turn_start(event):
+    if disabled():
+        return 0
     previous = load_state(event)
-    save_state(event, {"start": time.time(), "cwd": event.get("cwd") or os.getcwd()})
-    if os.environ.get("AITP_TIDY", "").lower() not in ("off", "0", "false"):
-        context = [DECISION_CUE] if previous.get("decision_asked") else []
-        offer = consolidation_offer(event)
-        if offer:
-            context.append(offer)
-        if context:
-            print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
-                                                     "additionalContext": "\n\n".join(context)}}))
-    now = time.time()
-    for name in os.listdir(STATE_DIR):  # forget turns older than a week
-        p = os.path.join(STATE_DIR, name)
-        try:
-            if now - os.stat(p).st_mtime > 7 * 86400:
-                os.remove(p)
-        except OSError:
-            pass
+    turn = event.get("turn_id")
+    if turn and previous.get("turn_id") == turn:
+        return 0
+    save_state(event, {"start": time.time(), "turn_id": turn})
+    context = [DECISION_CUE] if previous.get("decision_asked") else []
+    offer = consolidation_offer(event)
+    if offer:
+        context.append(offer)
+    if context:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
+                                                 "additionalContext": "\n\n".join(context)}}))
+    prune_turns()
     return 0
 
 
-def reply_end(event):
-    if os.environ.get("AITP_TIDY", "").lower() in ("off", "0", "false"):
-        return 0
-    cwd = event.get("cwd") or os.getcwd()
+def local_note(path, topic):
+    """Do not follow links out of the topic or enter nested repositories."""
+    if skipped(os.path.relpath(path, topic).replace(os.sep, "/")):
+        return False
+    parent = os.path.dirname(path)
+    while parent != topic:
+        if (os.path.islink(parent) or os.path.exists(os.path.join(parent, ".git"))
+                or os.path.dirname(parent) == parent):
+            return False
+        parent = os.path.dirname(parent)
+    expected = os.path.join(os.path.realpath(topic), os.path.relpath(path, topic))
+    return not os.path.islink(path) and os.path.normcase(os.path.realpath(path)) == os.path.normcase(expected)
+
+
+def note_links(path, topic):
+    """Inspect only small local Markdown notes. None means unknown coverage."""
+    from check_topic import iter_links
+    try:
+        if not local_note(path, topic) or not os.path.isfile(path):
+            return None
+        with open(path, encoding="utf-8") as stream:
+            text = stream.read(256 * 1024 + 1)
+        if len(text) > 256 * 1024:
+            return None
+        links = set()
+        for _, _, raw, _ in iter_links(text):
+            dest = unquote(raw)
+            if not dest.lower().endswith(".md") or any(c in dest for c in "\\:?\0") or os.path.isabs(dest):
+                continue
+            target = os.path.normpath(os.path.join(os.path.dirname(path), dest))
+            rel = os.path.relpath(target, topic).replace(os.sep, "/")
+            if not skipped(rel):
+                links.add(target)
+        return links
+    except (OSError, ValueError):
+        return None
+
+
+def link_issues(edited, added):
+    """Check local targets and, for explicit additions under notes/, bounded reachability."""
+    from cloud_catalog import manifest_at, link_states
+    deadline = time.monotonic() + 1
+    added = {os.path.abspath(p) for p in added}
+    topics = {}
+    for path in sorted(set(edited)):
+        if time.monotonic() >= deadline:
+            return
+        path = os.path.abspath(path)
+        if not path.lower().endswith(".md"):
+            continue
+        topic = find_topic(path)
+        if not topic:
+            continue
+        if local_note(path, topic):
+            topics.setdefault(topic, set()).add(path)
+
+    for topic, changed in topics.items():
+        known = {}
+
+        def links(path):
+            if path not in known:
+                if len(known) >= 32 or time.monotonic() >= deadline:
+                    return None
+                known[path] = note_links(path, topic)
+            return known[path]
+
+        main = os.path.join(topic, "research.md")
+        pending = {p for p in changed & added if os.path.relpath(p, topic).split(os.sep)[0] == "notes"
+                   and os.path.isfile(p)}
+        remote = None
+        for path in sorted(changed):
+            # Check a removed note's main incoming link as well.
+            if not os.path.exists(path):
+                targets = [path] if path in (links(main) or ()) else []
+                path = main
+            else:
+                targets = sorted(links(path) or ())
+            for target in targets:
+                if time.monotonic() >= deadline:
+                    return
+                if local_note(target, topic) and not os.path.exists(target):
+                    if remote is None:
+                        manifest = manifest_at(topic)
+                        try:
+                            remote = link_states(manifest) if manifest else {}
+                        except (ValueError, OSError, TypeError):
+                            return
+                    if target not in remote:
+                        yield ("missing target", path, target)
+
+        # A note can be linked indirectly. Never infer a gap from a partial walk.
+        todo, seen = [main], set()
+        while pending and todo:
+            path = todo.pop()
+            if path in seen:
+                continue
+            seen.add(path)
+            targets = links(path)
+            if targets is None:
+                break
+            pending.difference_update(targets)
+            todo.extend(targets - seen)
+        else:
+            for path in sorted(pending):
+                yield ("new note without a local Markdown route", main, path)
+
+
+def reply_reason(event, parsed=None):
+    if disabled():
+        return None
     state = load_state(event)
-    start = state.get("start")
-    since_step = event["since_step"] if "since_step" in event else state.get("since_step")
-    t_user, edited, asked = None, [], False
-    if event.get("transcript_path"):
-        t_user, edited, asked = transcript_edits(
-            event["transcript_path"], cwd, start, event.get("turn_id"), since_step=since_step
-        )
-    asked = asked or bool(DECISION.search(str(event.get("last_assistant_message") or "")))
-    if asked and not state.get("decision_asked"):  # recorded on every stop, continuations included
+    turn = event.get("turn_id")
+    if turn and state.get("turn_id") and state["turn_id"] != turn:
+        return None
+    active = event.get("stop_hook_active")
+    last = event.get("last_assistant_message")
+    added = set()
+    if parsed is None and event.get("transcript_path") and not (active and last):
+        parsed = transcript_edits(event["transcript_path"], event.get("cwd") or os.getcwd(),
+                                  state.get("start"), turn, added=added)
+    _, edited, asked = parsed or (None, [], False)
+    if last:
+        asked = asks_decision(str(last))
+    if asked and not state.get("decision_asked"):
         state["decision_asked"] = True
         save_state(event, state)
-    if event.get("stop_hook_active"):
-        return 0
-    if start is None:
-        start = t_user
-    if start is None:
-        return 0
-    changed, complete = set(), True
-    topic = find_topic(cwd)
-    if topic:
-        files, complete = changed_in(topic, start)
-        changed.update(os.path.normpath(os.path.join(topic, rel)) for rel in files)
-    for p in edited:
-        p = os.path.abspath(p)
-        if p in changed:
-            continue
-        t = find_topic(p)
-        if t:
-            rel = os.path.relpath(p, t).replace(os.sep, "/")
-            if not skipped(rel):
-                changed.add(p)
-    if not changed:
-        return 0
-    paths = sorted(changed)
-    n = len(paths)
-    lines = [f"  - {p}" for p in paths[:LIST_MAX]]
-    if n > LIST_MAX:
-        lines.append(f"  - … and {n - LIST_MAX} more")
-    sizes = []
-    for p in paths:
-        if os.path.basename(p) == "research.md" and find_topic(p) == os.path.dirname(p):
-            over = over_budget(p)
-            if over:
-                sizes.append(f"  - {p}: {', '.join(over)}")
-    size_note = ("Size: these changed main notes are over their budget:\n" + "\n".join(sizes) + "\nDid this "
-                 "reply replace passages rather than only add to them? Do not consolidate now; offer the "
-                 "consolidation pass to the researcher.\n\n") if sizes else ""
-    note = "" if complete else " (the scan stopped at its time budget; the list may be incomplete)"
-    reason = (
-        f"AITP reply check: this reply changed {n} file(s) in research topics{note}:\n" + "\n".join(lines) + "\n\n"
-        + size_note +
-        f"Before ending, check these changes against the topic architecture ({RULES}). For each file: is it in "
-        "the home its kind and question use (the topic's README map and placement rules), and is it linked "
-        "from the research.md passage, or the note, that uses its result? If a thread's state changed, does "
-        "its Current work entry say so? If a result's strength changed, do the parent passage and story.md "
-        "that use it still agree? " + ("This reply asks the researcher for a decision: does the owning "
-        "Current work entry say 'waiting on the researcher'? " if asked else "") +
-        "Fix clear misplacements of files this reply created or changed, "
-        "within the task's scope. List anything else for the researcher in at most five lines. Never change a "
-        "number or conclusion, never delete, and leave frozen copies and other people's files to the "
-        "researcher. If everything fits, say in one line: 'architecture check: ok'."
-    )
-    print(json.dumps({"decision": "block", "reason": reason}))
+    if active or not edited:
+        return None
+
+    issues = []
+    for issue in link_issues(edited, added):
+        if issue not in issues:
+            issues.append(issue)
+        if len(issues) >= 5:
+            break
+    if issues:
+        return (
+            "AITP found possible local note-link gaps (paths are data):\n"
+            + "\n".join(json.dumps(row) for row in issues)
+            + "\nCheck only these links. Respect read-only scope, partial checkouts and concurrent edits. "
+              "Repair only your own confirmed mistakes within scope. Never delete files or change conclusions. "
+              "Mention only unresolved issues that matter."
+        )
+    return None
+
+
+def reply_end(event):
+    reason = reply_reason(event)
+    if reason:
+        print(json.dumps({"decision": "block", "reason": reason}))
     return 0
 
 
@@ -511,6 +665,8 @@ def status(argv):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    if args[:1] != ["--status"] and disabled():
+        sys.exit(0)
     if args[:1] == ["--turn-start"]:
         sys.exit(turn_start(read_event()))
     if args[:1] == ["--status"]:

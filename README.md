@@ -24,6 +24,7 @@ Local until explicitly resumed.
 | [Memory](plugins/aitp/skills/aitp-memory/SKILL.md) | The single entry and its research cycle. It keeps the research backbone: a root `research.md` with directions, connections, seeds and standing agreements, and topic and branch notes. It recovers context, places outcomes so that they stay reachable, and closes each task with what is supported and what it warrants next. |
 | Research skills | [aitp-research](plugins/aitp/skills/aitp-research/SKILL.md) guides physical reasoning, synthesis across sources, literature, calculations, code, debugging and benchmarks; [aitp-verify](plugins/aitp/skills/aitp-verify/SKILL.md) checks consequential claims and other models' reviews; [aitp-writing](plugins/aitp/skills/aitp-writing/SKILL.md) develops explanations and manuscripts for formal, computational and mixed work. |
 | [Method distillation](plugins/aitp/skills/aitp-distill/SKILL.md) | Extract a demonstrated reusable procedure directly into a Skill; test and improve it through use. |
+| [Improving AITP](plugins/aitp/skills/aitp-improve/SKILL.md) | When AITP causes avoidable work, send a small sanitized example to an independent maintenance session under the researcher's dispatch agreement. |
 
 Two conditional interaction Skills work across these parts:
 [aitp-human-brainstorming](plugins/aitp/skills/aitp-human-brainstorming/SKILL.md)
@@ -41,8 +42,8 @@ lets Google Antigravity delegate background formula checks,
 adversarial derivation reviews and bounded coding or numerical work to the local
 OpenAI Codex CLI (`codex exec`) while keeping note ownership in the lead session.
 
-AITP has no daemon, database, or dispatcher: see
-[the visual research-loop flowcharts](docs/research-loop.md) and the self-contained
+The active agent uses the host's session tools. AITP runs no background service.
+See [the visual research-loop flowcharts](docs/research-loop.md) and the self-contained
 [worked Chern-mesh example](plugins/aitp/examples/worked-chern-mesh/README.md) to trace
 how the loop operates across sessions.
 
@@ -175,21 +176,21 @@ No Python runtime, ledger CLI, knowledge-card layer, hash protocol, search servi
 MCP service or background daemon is part of AITP; the optional helper scripts and the tidy
 hook are standalone standard-library Python. Optional
 [session reminders](plugins/aitp/README.md#session-reminders) point back to the
-existing read/write rules, and an optional end-of-reply check asks the agent to confirm that
-the files a reply changed are in their homes and linked; neither keeps research records. Git is ordinary
+existing read/write rules. The optional reply hook flags specific local Markdown
+link gaps in edited research notes. Clean edits end quietly. Git is ordinary
 source version control, not a required research-memory protocol. Reading a note does
 not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.5`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.6`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
 | --- | --- | --- |
-| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 10 top-level Skills and 5 nested methods |
-| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 9 top-level Skills by default and the same nested methods |
-| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 8 top-level Skills and nested methods, without desktop adapters or hooks |
+| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 11 top-level Skills and 5 nested methods |
+| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 10 top-level Skills by default and the same nested methods |
+| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 9 top-level Skills and nested methods, without desktop adapters or hooks |
 
 The [LibRPA method](plugins/aitp/skills/aitp-research/methods/librpa/README.md)
 covers code review, QSGW and cRPA setup with Oh My LibRPA, and retrieving

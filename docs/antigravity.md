@@ -20,9 +20,11 @@ Review the result and integrate its contents under the research repository's
 `AGENTS.md` to `.agents/skills/aitp-memory/SKILL.md` and its
 [remote guide](../plugins/aitp/skills/aitp-memory/references/antigravity-remote.md).
 Validate in a plain checkout without submodules before publication. Start a
-fresh remote conversation on the resulting revision. This profile has eight
+fresh remote conversation on the resulting revision. This profile has nine
 top-level Skills with linked methods and standard-library helpers. It excludes
 desktop hooks, global configuration and the two desktop collaboration adapters.
+The portable `aitp-improve` guidance can prepare an example even when the
+remote host cannot open an independent maintenance session.
 Review prompts are references, with no assumption of registered agents.
 The export records its base revision and actual file digests, including working
 edits to tracked files. Stage new resources before a development export.
@@ -67,9 +69,9 @@ page. Installation does not rewrite research notes or grant command permissions.
 
 ## Skills, subagents and hooks
 
-- **Skills:** Antigravity discovers the nine top-level Skills installed under `skills/`
+- **Skills:** Antigravity discovers the ten top-level Skills installed under `skills/`
   (`aitp-memory`, `aitp-research`, `aitp-verify`, `aitp-writing`, `aitp-distill`,
-  `aitp-human-brainstorming`, `aitp-human-learning`, `aitp-codex-collaboration`, and
+  `aitp-improve`, `aitp-human-brainstorming`, `aitp-human-learning`, `aitp-codex-collaboration`, and
   `aitp-cloud-storage`).
   The Codex `aitp-gemini-collaboration` Skill remains in the shared
   repository and is omitted by default on Antigravity install.
@@ -82,20 +84,17 @@ page. Installation does not rewrite research notes or grant command permissions.
 - **Hooks ([antigravity_hook.py](../plugins/aitp/hooks/antigravity_hook.py)):**
   - `SessionStart` injects [session-start.txt](../plugins/aitp/hooks/session-start.txt)
     as a system message.
-  - `PreInvocation` tracks the user-turn boundary via the latest `USER_INPUT` step in
-    `transcriptPath` (falling back to `initialNumSteps`), and detects post-turn
-    background-task wakeups (`SYSTEM_MESSAGE` arriving after a completed turn) so
-    files edited by background Codex workers are captured without resetting state on
-    mid-turn system messages. `tidy.py` turn-start bookkeeping, `Decision needed:`
-    follow-up cues and daily over-budget consolidation offers run once per turn.
-  - `Stop` runs [tidy.py](../plugins/aitp/hooks/tidy.py) on normal turn completion
-    (`terminationReason == "NO_TOOL_CALL"`), parses Antigravity `write_file`/`edit_file`
-    tool calls and `Decision needed:` lines from `transcript.jsonl`, maps Antigravity's
-    `continuationActive` to `stop_hook_active`, and translates `{"decision": "block"}`
-    to Antigravity's `{"decision": "continue", "reason": ...}`.
-  - Set `AITP_TIDY=off` (or reinstall with `--no-hooks`) to disable the tidy hooks,
-    and optionally set comma-separated `AITP_TIDY_SKIP_DIRS` to skip heavy local
-    output directories during `Stop` scans.
+  - `PreInvocation` runs before each model call. It finds the latest explicit
+    user turn and keeps the same boundary through tool calls and background
+    wakeups. When a completed task wakes an idle session, recent paths are
+    hints for that invocation only. They carry no attribution or edit authority.
+  - `Stop` runs only at normal completion while idle. A recorded file call
+    needs a matching file timestamp before [tidy.py](../plugins/aitp/hooks/tidy.py)
+    checks local Markdown links. Only a specific gap can request one continuation.
+    Review shell and worker outputs as part of the task.
+  - Set `AITP_TIDY=off` to bypass both turn hooks, including cache writes and
+    transcript reads. `--no-hooks` also omits the session reminder. Set
+    `AITP_TIDY_SKIP_DIRS` to comma-separated directory names to skip heavy outputs.
 
 ## Platform differences
 

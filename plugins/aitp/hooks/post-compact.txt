@@ -1,1 +1,1 @@
-AITP: the conversation was compacted. At the next natural pause, use aitp-memory's "Independent process review" to check gaps in earlier coverage and conclusions affected by later evidence. Apply valid findings. If an independent read is unavailable or outside the agreed scope, state what remains uncovered.
+AITP: After compaction, recover the active question, constraints and unfinished work. Use aitp-memory's independent process review if a consequential research change may be missing or later evidence undermines an earlier check. Skip routine recovery reviews.

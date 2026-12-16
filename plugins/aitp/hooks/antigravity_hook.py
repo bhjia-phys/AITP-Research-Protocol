@@ -8,9 +8,7 @@ session-start reminder and tidy.py reply/architecture checks:
   python3 hooks/antigravity_hook.py --pre-invocation   -> PreInvocation (once per user turn)
   python3 hooks/antigravity_hook.py --stop             -> Stop
 """
-import contextlib
 import hashlib
-import io
 import json
 import os
 import sys
@@ -47,48 +45,33 @@ def resolve_cwd(event):
     return os.getcwd()
 
 
-def latest_transcript_info(transcript_path):
-    """Return (last_user, last_wakeup, max_step) from an Antigravity transcript.
-
-    last_wakeup is only populated when a non-Stop-hook SYSTEM_MESSAGE arrives
-    after the latest USER_INPUT step (such as a completed background task
-    waking the session after the previous turn already finished).
-    """
-    if not isinstance(transcript_path, str) or not transcript_path:
+def latest_transcript_info(transcript_path, records=None):
+    """Read the latest user turn, optionally retaining its planner steps for Stop."""
+    last_user = last_wakeup = max_step = None
+    if not transcript_path:
         return None, None, None
-    last_user = None
-    last_wakeup = None
-    max_step = None
     try:
-        with open(transcript_path, encoding="utf-8", errors="replace") as fh:
-            for record in tidy.transcript_records(fh):
-                kind = record.get("type")
-                step_idx = record.get("step_index")
-                ts = record.get("created_at")
-                if isinstance(step_idx, int) and not isinstance(step_idx, bool):
-                    max_step = step_idx if max_step is None else max(max_step, step_idx)
-                if kind == "USER_INPUT" and record.get("source") in (None, "USER_EXPLICIT"):
-                    if step_idx is not None:
-                        last_user = f"step:{step_idx}"
-                    elif ts:
-                        last_user = f"ts:{ts}"
-                    last_wakeup = None
-                elif kind == "SYSTEM_MESSAGE" and record.get("source") == "SYSTEM":
-                    content = str(record.get("content") or "")
-                    if "Stop hook blocked termination:" in content:
-                        continue
-                    if step_idx is not None:
-                        last_wakeup = f"wakeup:step:{step_idx}"
-                    elif ts:
-                        last_wakeup = f"wakeup:ts:{ts}"
+        with open(transcript_path, "rb") as fh:
+            for row in tidy.turn_records(fh, antigravity=True):
+                kind = row.get("type")
+                step = row.get("step_index")
+                if type(step) is int:
+                    max_step = step if max_step is None else max(max_step, step)
+                    key = f"step:{step}"
+                elif row.get("created_at"):
+                    key = "ts:" + row["created_at"]
+                else:
+                    key = None
+                if kind == "USER_INPUT" and row.get("source") in (None, "USER_EXPLICIT"):
+                    last_user, last_wakeup = key, None
+                elif kind == "SYSTEM_MESSAGE" and row.get("source") == "SYSTEM" and key:
+                    if "Stop hook blocked termination:" not in str(row.get("content")):
+                        last_wakeup = "wakeup:" + key
+                if records is not None and kind in ("USER_INPUT", "PLANNER_RESPONSE"):
+                    records.append(row)
     except OSError:
         return None, None, None
     return last_user, last_wakeup, max_step
-
-
-def latest_turn_markers(transcript_path):
-    """Return (user_key, wakeup_key) from an Antigravity transcript."""
-    return latest_transcript_info(transcript_path)[:2]
 
 
 def resolve_user_key(event, user_key):
@@ -116,11 +99,17 @@ def handle_session_start():
 
 
 def handle_pre_invocation(event):
+    if tidy.disabled():
+        emit({})
+        return 0
     session_id = event.get("conversationId") or "default"
     cwd = resolve_cwd(event)
     codex_event = {"session_id": session_id, "cwd": cwd}
     previous = tidy.load_state(codex_event)
     raw_user_key, wakeup_key, _ = latest_transcript_info(event.get("transcriptPath"))
+    if not raw_user_key and event.get("invocationNum", 0) and previous and not previous.get("turn_ended"):
+        emit({})
+        return 0
     user_key = resolve_user_key(event, raw_user_key)
 
     # Detect a post-turn background wakeup (e.g., a completed background Codex job)
@@ -132,13 +121,11 @@ def handle_pre_invocation(event):
         and previous.get("turn_key") != wakeup_key
         and previous.get("last_wakeup_at_stop") != wakeup_key
     )
-    turn_key = wakeup_key if is_wakeup else user_key
-
-    # PreInvocation fires before every model call in a tool-call loop.
-    # Only run turn-start bookkeeping and cues once per user turn or wakeup turn.
-    if previous.get("turn_key") == turn_key:
+    # Further tool steps in the same wakeup must keep the original time and step boundary.
+    if previous.get("user_key") == user_key and not is_wakeup:
         emit({})
         return 0
+    turn_key = wakeup_key if is_wakeup else user_key
 
     start_ts = (previous.get("stop_time") or time.time()) if is_wakeup else time.time()
     since_step = previous.get("stop_step") if is_wakeup else None
@@ -155,38 +142,35 @@ def handle_pre_invocation(event):
         new_state["decision_asked"] = True
     tidy.save_state(codex_event, new_state)
 
-    if os.environ.get("AITP_TIDY", "").lower() not in ("off", "0", "false"):
-        context = [tidy.DECISION_CUE] if (not is_wakeup and previous.get("decision_asked")) else []
-        offer = tidy.consolidation_offer(codex_event) if not is_wakeup else None
+    context = []
+    if is_wakeup:
+        # A background worker may have written through a shell. Time alone never
+        # attributes a file or justifies another model call.
+        topic = tidy.find_topic(cwd)
+        if topic:
+            files, complete = tidy.changed_in(topic, start_ts)
+            if files:
+                context.append("AITP: possible changes while idle (paths only, ownership unknown). "
+                               "Check only outputs belonging to your background task within scope. "
+                               + json.dumps(files[:tidy.LIST_MAX])
+                               + (" (partial list)" if not complete or len(files) > tidy.LIST_MAX else ""))
+    else:
+        if previous.get("decision_asked"):
+            context.append(tidy.DECISION_CUE)
+        offer = tidy.consolidation_offer(codex_event)
         if offer:
             context.append(offer)
-        if context:
-            emit({"injectSteps": [{"systemMessage": {"systemMessage": "\n\n".join(context)}}]})
-        else:
-            emit({})
-    else:
-        emit({})
-
-    now = time.time()
-    try:
-        for name in os.listdir(tidy.STATE_DIR):
-            p = os.path.join(tidy.STATE_DIR, name)
-            try:
-                if now - os.stat(p).st_mtime > 7 * 86400:
-                    os.remove(p)
-            except OSError:
-                pass
-    except OSError:
-        pass
+    emit({"injectSteps": [{"systemMessage": {"systemMessage": "\n\n".join(context)}}]} if context else {})
+    tidy.prune_turns()
     return 0
 
 
 def handle_stop(event):
-    if os.environ.get("AITP_TIDY", "").lower() in ("off", "0", "false"):
+    if tidy.disabled():
         emit({})
         return 0
 
-    # Only run the end-of-reply architecture check on normal turn completion.
+    # Only check note links on normal turn completion.
     reason_code = event.get("terminationReason")
     if reason_code and reason_code != "NO_TOOL_CALL":
         emit({})
@@ -201,7 +185,8 @@ def handle_stop(event):
     session_id = event.get("conversationId") or "default"
     cwd = resolve_cwd(event)
     transcript_path = event.get("transcriptPath")
-    raw_user_key, wakeup_key, max_step = latest_transcript_info(transcript_path)
+    rows = []
+    raw_user_key, wakeup_key, max_step = latest_transcript_info(transcript_path, rows)
     user_key = resolve_user_key(event, raw_user_key)
 
     base_event = {"session_id": session_id, "cwd": cwd}
@@ -216,39 +201,31 @@ def handle_stop(event):
     )
     stop_hook_active = bool(event.get("continuationActive")) or already_blocked
 
-    codex_event = {
-        "session_id": session_id,
-        "cwd": cwd,
-        "transcript_path": transcript_path,
-        "stop_hook_active": stop_hook_active,
-        "since_step": state.get("since_step"),
-    }
-
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        tidy.reply_end(codex_event)
-
-    out = None
-    raw = buf.getvalue().strip()
-    if raw:
+    # A planner call alone may be a failed attempt. Require a contemporaneous write too.
+    user_time, edited, asked = tidy.antigravity_transcript_edits(rows, cwd, since_step=state.get("since_step"))
+    start = state.get("start", user_time)
+    confirmed = []
+    for path in edited:
         try:
-            out = json.loads(raw)
-        except ValueError:
-            out = None
-
+            if start is not None and os.path.getmtime(path) >= start:
+                confirmed.append(path)
+        except OSError:
+            pass
+    reason = tidy.reply_reason(dict(base_event, stop_hook_active=stop_hook_active),
+                               (user_time, confirmed, asked))
     state = tidy.load_state(base_event) or {
         "cwd": cwd,
         "turn_key": current_turn_key,
         "user_key": user_key,
     }
-    if isinstance(out, dict) and out.get("decision") == "block" and out.get("reason"):
+    if reason:
         state["turn_key"] = state.get("turn_key") or current_turn_key
         state["user_key"] = state.get("user_key") or user_key
         state["turn_ended"] = False
         state["stop_blocked"] = True
         state["stop_blocked_turn"] = state["turn_key"]
         tidy.save_state(base_event, state)
-        emit({"decision": "continue", "reason": out["reason"]})
+        emit({"decision": "continue", "reason": reason})
         return 0
 
     state["turn_key"] = state.get("turn_key") or current_turn_key

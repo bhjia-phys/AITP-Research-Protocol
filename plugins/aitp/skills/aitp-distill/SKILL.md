@@ -9,6 +9,10 @@ Extract a procedure that helps another session perform a task. Work directly
 from the actual derivation, code, result, failure analysis or research note.
 There is no intermediate knowledge-card format, trial ledger or hash protocol.
 
+If the difficulty comes from AITP's own guidance or how it is triggered,
+use [aitp-improve](../aitp-improve/SKILL.md) for that issue. Keep the
+research procedure and its checks here.
+
 When distilling from a research topic, work inside
 [memory's research cycle](../aitp-memory/SKILL.md#the-research-cycle): recover its
 question and the requested scope, reusing current context. Use `research.md` to find the relevant method,

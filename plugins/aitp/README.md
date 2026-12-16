@@ -32,6 +32,7 @@ works in all three modes. Keep the files and their links in place.
 | --- | --- |
 | Core research | [Memory](skills/aitp-memory/SKILL.md), [research](skills/aitp-research/SKILL.md), [verification](skills/aitp-verify/SKILL.md), [writing](skills/aitp-writing/SKILL.md) and [distillation](skills/aitp-distill/SKILL.md) |
 | Human interaction | [Brainstorming](skills/aitp-human-brainstorming/SKILL.md) and [learning](skills/aitp-human-learning/SKILL.md) |
+| AITP maintenance | [Improving AITP during use](skills/aitp-improve/SKILL.md) with a separate session where authorized |
 | Collaboration | The optional host adapters above. Keep one owner for each edit. |
 | Storage | [Backups, selective recovery and shared checkpoints](skills/aitp-cloud-storage/SKILL.md) when needed |
 | Domain methods | [Method library](skills/aitp-research/references/method-library.md) under `skills/aitp-research/methods/` |
@@ -85,7 +86,7 @@ as a mandatory tree. The [placement table](skills/aitp-memory/references/asset-p
 and [machine-readable rule](assets/placement-rules.json) admit and scan `plan/` and
 `archive/`; closed stages retain qualified outcomes, not automatic proof status.
 
-The seven Skills are processes on that backbone. Each says what it reads, what it writes
+The Skills work around that backbone. Each says what it reads, what it writes
 back and where, and what it can trigger next. They reuse one recovered context rather
 than restarting the cycle at each cross-reference. The root and branch details are
 loaded only when needed through memory's references.
@@ -123,6 +124,8 @@ covers model capability, live review and how the lead changes course.
   researcher's consequential choices and turns ideas into seeds or agreed branches.
 - [aitp-distill](skills/aitp-distill/SKILL.md) turns a demonstrated procedure into a
   focused local Skill.
+- [aitp-improve](skills/aitp-improve/SKILL.md) hands off a concrete problem
+  with AITP itself while the researcher continues working.
 - [aitp-cloud-storage](skills/aitp-cloud-storage/SKILL.md) checks storage
   declarations, backs up exact runs and restores verified files across machines.
   [When to use Google Drive](skills/aitp-cloud-storage/SKILL.md#when-to-use-google-drive)
@@ -144,6 +147,7 @@ flowchart TB
   B <--> K["Shared knowledge: index, explanations, source readings"]
   B --> W["aitp-writing: notes, figures, JHEP PDFs"]
   B --> D["aitp-distill: reusable methods"]
+  M -.->|Observed problem and dispatch agreement| I["aitp-improve → independent maintenance session"]
 ```
 
 Routine work and ordinary organization proceed without repeated permission: placing
@@ -151,8 +155,8 @@ files, creating supporting notes and run folders, recording seeds, building the 
 agreed branch. A new line of investigation, a material change of objective, an expensive
 campaign, an installation, a cluster submission or a publication is proposed first, unless
 the current request or an existing applicable agreement already covers it; a standing
-agreement recorded in the root is one such agreement. There is no dispatcher: a task may
-pass through several Skills, and a directly opened Skill applies the same cycle.
+agreement recorded in the root is one such agreement. A task may pass through
+several Skills, and a directly opened Skill applies the same cycle.
 Consequential algorithm choices, including numerical-method changes at fixed physical
 equations, are surfaced before dependent edits or runs. Give concrete alternatives,
 a recommendation and the relevant accuracy/cost tradeoffs; wait for the researcher's
@@ -165,9 +169,16 @@ personal preferences and genuine overrides; root standing agreements hold concre
 workspace-wide delegations or exceptions. Refer to the protocol instead of copying
 its general rules into those files.
 
-These seven Skills are available in this development tree. The published 1.1.0 release
-has the four original Skills. Interaction is conditional throughout, not two extra
-required workflow stages.
+To request automatic maintenance for a workspace, the researcher can say
+
+> When AITP causes avoidable work that could recur here, automatically open
+> an independent session in my AITP source project. Send a sanitized example.
+> Allow small local fixes and tests. Keep installations and releases separate.
+
+The agent uses the host's session tools when that request applies. A host
+may require a direct request in the current conversation. If it cannot
+start the session, the example stays in the reply. No background service
+monitors research conversations.
 
 The first note and substantive revisions use [main-note
 writing](skills/aitp-writing/references/research-note.md): a concise, connected argument
@@ -275,11 +286,11 @@ later session contradicted; it runs at a natural pause, never in the background.
 agent assesses each finding and remains the only
 writer; the researcher decides scope and contested interpretations.
 [aitp-memory](skills/aitp-memory/SKILL.md#independent-process-review) lists the signals for
-using it: handoff, session end or delegation; a context compaction; something outside the
-conversation about to rely on a recent change; the researcher's request, including a review
-across sessions. A solo-only handoff names any uncovered evidence or interval. The signals are
-host-neutral: the session reminder raises the compaction signal today, and an orchestrating
-agent could raise any of them without changing the reviewer. Antigravity desktop loads
+using it. Review at a handoff, session end or delegation, before outside reliance
+on a recent change, or on request. After compaction first recover the task. Review
+when a consequential change may be missing or later evidence affects earlier
+findings. A solo-only handoff names any uncovered evidence or interval.
+Antigravity desktop loads
 the reviewer as a subagent. In Codex, give its instructions to a subagent
 started without the conversation, or to a separate session. On Antigravity
 remote, use the exported review prompt with an independent reader.
@@ -299,55 +310,26 @@ plugin-agent discovery use its instructions in a fresh subagent or separate sess
 
 <a id="session-reminders"></a>
 
-Codex uses one optional SessionStart hook (`plugins/aitp/hooks/hooks.json` in the repository) at
-startup, resume, clear and compaction. It reads only the bundled
-[short reminder](hooks/session-start.txt), and after a compaction also the
-[compaction notice](hooks/post-compact.txt); it neither reads research files nor
-writes state. The Skills
-remain usable without these host reminders.
+The optional [startup reminder](hooks/session-start.txt) points to
+[aitp-memory](skills/aitp-memory/SKILL.md). Codex also reads it on resume, clear
+and compaction. Its [compaction notice](hooks/post-compact.txt) prompts recovery
+and a review only where the research record warrants it. Antigravity desktop
+uses the startup reminder without the compaction notice.
 
-The reminder points to `aitp-memory`, reuses current context and applies its
-existing write decision at a natural handoff. The compaction notice asks for an
-independent process review at the next natural pause, since the session log still
-holds what the compacted context lost; compaction recurs as the context fills, so
-long sessions are reviewed in step with their growth. Codex starts the hook with
-source `compact` after an automatic compaction and passes its output to the model
-(verified on Codex 0.163).
+The optional [reply check](skills/aitp-memory/references/tidy.md) runs through
+[Codex hooks](hooks/hooks.json) or [Antigravity hooks](hooks.json). Codex
+`UserPromptSubmit` and Antigravity's first `PreInvocation` of a turn remember its
+boundary. A pending [decision](skills/aitp-human-brainstorming/SKILL.md#make-the-question-answerable)
+gets one reminder. A changed main note over its soft size budget can prompt a
+[consolidation offer](skills/aitp-memory/references/tidy.md#the-consolidation-pass)
+at most once a week per topic. The researcher decides whether to proceed.
 
-One optional end-of-reply check, [tidy.py](hooks/tidy.py), uses two hooks.
-`UserPromptSubmit` records when a reply begins. `Stop` lists the files that reply changed:
-files in the session's topic modified since then (including subagents' work), plus
-cross-topic paths from Codex completed patch records or Antigravity
-`write_file`/`edit_file` transcript entries. In Antigravity, root [`hooks.json`](hooks.json)
-bridges `SessionStart`, once-per-turn `PreInvocation`, and `Stop` through
-[antigravity_hook.py](hooks/antigravity_hook.py) (`post-compact.txt` is not auto-triggered
-because Antigravity has no `compact` matcher).
-Shell writes outside the session's topic need a separate check when the host supplies
-no changed paths. When changes are found, it asks once for a
-[check](skills/aitp-memory/references/tidy.md) that each is in its home and linked from the
-passage that uses it. The agent fixes clear misplacements of its own files within the task's
-scope and lists the rest for the researcher. The hook moves nothing and writes nothing in a
-topic. It is silent without changes, during its own continuation (`stop_hook_active`) and
-when `AITP_TIDY=off`.
-
-The same hooks retain a decision cue, not the decision itself. When a reply asks with
-[brainstorming's](skills/aitp-human-brainstorming/SKILL.md#make-the-question-answerable)
-`Decision needed:` line, the next prompt reminds the agent to record the researcher's answer
-in the owning note, with their words, or leave the entry waiting. It reads the Stop event's
-`last_assistant_message` or the main session transcript; it does not guess intent from a short
-answer or record a decision automatically.
-
-They also watch the main note's soft [size budget](skills/aitp-writing/references/research-note.md#decide-what-stays-in-the-main-note):
-about 400 lines overall, a 30-line opening and 7 Current work entries. Crossing these thresholds
-is an offer to inspect repetition, not an error or permission to cut reasoning. At most once
-per 24 hours per topic, a prompt asks to offer the [consolidation pass](skills/aitp-memory/references/tidy.md#the-consolidation-pass).
-The pass is proposed, staged and independently preservation-reviewed; application needs the
-researcher's agreement and comparison against the latest live files. Central reasoning,
-qualifications and the question-owned plan/archive lifecycle take precedence over the budget.
-The reply hooks use standard-library Python and keep turn timing, the cue flag
-and offer timing under `~/.cache/aitp/`. The [read/write rules](skills/aitp-memory/SKILL.md#timing-and-recovery)
-stay in their owning Skill. The Codex session reminder reads bundled text.
-The Antigravity bridge uses Python for all three events.
+`Stop` asks for one follow-up only for a specific local Markdown link problem
+in recorded edits. It does not scan the topic for recent timestamps. The agent
+still checks its own shell and delegated work. Set `AITP_TIDY=off` to skip turn
+tracking, transcript reads and reply checks while keeping the session reminder.
+The Python hooks keep timing and pending cues under `~/.cache/aitp/` and write
+nothing inside research topics.
 
 Review new or changed Codex hooks through the host's native controls before
 use. See [Codex hooks](https://learn.chatgpt.com/docs/hooks). Antigravity

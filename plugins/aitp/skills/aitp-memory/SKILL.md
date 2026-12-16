@@ -67,6 +67,11 @@ Drive connection is absent.
 4. Read, reason, synthesize or experiment; use [verification](../aitp-verify/SKILL.md)
    before relying on new, changed or disputed consequential claims, reusing checks
    that still apply.
+   When an AITP omission or unnecessary step causes avoidable work that could
+   recur, use [aitp-improve](../aitp-improve/SKILL.md) while the example is fresh.
+   When the user and host allow dispatch, the research lead starts a separate
+   maintenance session automatically and continues research. Keep read-only
+   tasks read-only. Maintenance sessions never redispatch.
 5. At a natural pause or handoff, apply the [write decision](#timing-and-recovery) to
    the result and any demonstrated reusable method. Retain durable outcomes in their
    primary homes and repair affected uses within scope; read-only work makes no edits.
@@ -121,7 +126,7 @@ staged work, follow [plans](references/plans.md).
 | Whole-note recovery, Atlas context, side investigations, integration, evidence checks or handoff details | [Editing, recovery and handoff details](references/editing-and-recovery.md) |
 | Where a script, figure, input or output belongs | [Asset placement and links](references/local-assets.md) |
 | A whole-topic check, or moving several files inside a topic | [Checks and moves](references/checks-and-moves.md) |
-| The end-of-reply architecture check, or the researcher says "tidy" | [Reply check](references/tidy.md) |
+| A flagged note link, or the researcher says "tidy" | [Reply check](references/tidy.md) |
 | Source trees, builds, environments, tests and runs | [Numerical assets](references/numerical-assets.md) |
 | Another machine, Google Drive, backup, missing raw data, new heavy evidence or partial checkout | [When to check, fetch or store](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) and [evidence states](references/cloud-storage.md) |
 | Shared concepts, source readings or a pointer row for a result | [Shared knowledge](references/shared-knowledge.md) |
@@ -130,7 +135,7 @@ staged work, follow [plans](references/plans.md).
 | A note with a parent or branches | [Keeping the topic tree clear](#keep-the-topic-tree-clear) and [topic-tree guide](references/topic-tree.md) |
 | Planning a stage of work | [Plans](references/plans.md) |
 | Handing work to another session or model, or parallel work | [Hand-offs and parallel work](references/handoffs.md) |
-| Handoff, compaction, outside reliance on recent edits, or cross-session audit | [Independent process review](#independent-process-review) and [process review procedure](references/process-review.md) |
+| Handoff, material gaps after compaction, outside reliance on recent edits, or cross-session audit | [Independent process review](#independent-process-review) and [process review procedure](references/process-review.md) |
 | Asking the researcher and writing decisions | [Brainstorming's moments](../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed) and [request format](../aitp-human-brainstorming/SKILL.md#make-the-question-answerable) |
 | An independent reader check (claim, story, or Skill trial) | The [independent reader](../../agents/aitp-reader.md) |
 | Where things stand, history, connections, or a bare "continue" | [Status, history and continuation](references/status-and-continuation.md) |
@@ -253,11 +258,13 @@ files alone, without your summary. Run it when the record must stand on its own:
 | Signal | Why the record must be faithful now |
 | --- | --- |
 | Handoff, session end or delegation | The next reader will not have this conversation |
-| Context compaction | Your context lost detail the session log still holds |
+| A consequential gap after compaction | A research change may be missing or later evidence calls an earlier check into question |
 | Outside reliance on a recent change (submission, manuscript, decision) | An error would leave the session |
 | Researcher requests a session or cross-session review | Audits uncovered gaps or cross-session contradictions |
 
-Substantial main-note restructuring waits for its independent preservation review.
+After compaction recover the active question, scope and unfinished work first.
+Routine recovery alone needs no independent review. Substantial main-note
+restructuring still waits for its independent preservation review.
 Follow [the process review procedure](references/process-review.md) for host-specific
 log paths (Antigravity and Codex), cross-session reviews, and assessing and
 applying findings.

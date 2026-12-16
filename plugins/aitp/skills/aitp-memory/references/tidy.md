@@ -11,21 +11,11 @@ reorganizations. It writes no new science.
 
 ## When
 
-- **After a reply that changed topic files.** The optional hook records
-  the turn boundary with `UserPromptSubmit` in Codex or the first
-  `PreInvocation` of the turn in Antigravity desktop. At `Stop` it checks
-  topic files modified since then, including changes from subagents and
-  shell commands. Other topics can appear in completed Codex patches or
-  Antigravity `write_file` and `edit_file` records. Check cross-topic shell or delegated edits yourself
-  when the main transcript omits the changed paths. The hook asks once for the edits it finds.
-- **On request.** When the researcher says "tidy", apply the same questions to a longer window.
-  `python3 <plugin>/hooks/tidy.py --status [DIR] --hours H` lists the files changed in the last
-  `H` hours.
-
-The hook resolves the owning topic using the material directories in the placement rules.
-A stage or run may have a `research.md` of its own. Its edits are listed, while the main-note
-size budget applies to the owning topic or independent branch. The entry count recognizes
-lists and Markdown tables. Read prose entries when judging the budget.
+- **Before closing substantive work**, check your own edits, including shell
+  commands and delegated outputs. A clean check needs no extra message.
+- **On request**, use `python3 <plugin>/hooks/tidy.py --status [DIR] --hours H`
+  to list recent changes and the owning note's size. Other sessions may have
+  changed these files. Establish ownership before acting.
 
 ## Three questions for each changed file
 
@@ -44,7 +34,6 @@ lists and Markdown tables. Read prose entries when judging the budget.
   [move procedure](checks-and-moves.md#move-notes-without-losing-links).
 - **List the rest.** In at most five lines, give what needs the researcher: files they or another
   session made, unclear purpose, or a choice of home.
-- **Report a clean check** in one line: "architecture check: ok".
 
 ## Limits
 
@@ -59,31 +48,29 @@ and its own agreement.
 
 ## Hook behaviour
 
-The hook stays silent in these cases:
+At `Stop`, the optional hook checks Markdown paths from completed Codex patches
+or Antigravity file calls with evidence of a write in the same interval.
+It looks for missing local Markdown targets, including a removed note still
+linked by its main note. For an explicit Codex addition under `notes/`, it also
+checks for a route from `research.md` through local notes. The search is bounded
+to small notes and 32 files per topic. Incomplete coverage cannot establish
+that a new note is unreachable. A clean check, a continuation and changes
+known only by timestamp never trigger another turn.
 
-- nothing changed;
-- the session is outside a topic and edited none;
-- the stop is the hook's own continuation (`stop_hook_active`);
-- `AITP_TIDY` is `off`, which is useful for automated runs.
-
-It skips:
-
-- hidden folders and caches;
-- environments;
-- nested repositories;
-- build output;
-- frozen `before/` and `provenance/snapshots/` copies.
-
-It writes nothing inside a topic; its only state (the turn start, whether the reply asked for a
-decision, and when each topic was last offered a consolidation pass) is kept in `~/.cache/aitp/`.
+Treat a reported path as a lead. Check the actual change and any partial
+checkout before repairing your own work. This limited check does not cover
+all link formats, shell writes, delegated edits or scientific correctness.
+The hook writes only local cache state under `~/.cache/aitp/`. Set
+`AITP_TIDY=off` to bypass the turn hooks, including their cache and transcript
+access. The startup reminder and manual status command remain available.
 
 ## The decision reminder
 
 When a reply asks the researcher for a decision with a `Decision needed:` line, as
 [brainstorming](../../aitp-human-brainstorming/SKILL.md#make-the-question-answerable) writes
-every request, the check also asks whether the owning Current work entry says
-`waiting on the researcher`. At the next prompt the hook adds one line of context: if the
-message answers the question, record the decision in the owning note's
+every request, leave the owning Current work entry waiting if appropriate.
+At the next prompt the hook adds a reminder. If the
+message answers the question and writing is in scope, record the decision in the owning note's
 [decisions](../../aitp-writing/references/research-note.md#decisions-and-retained-alternatives)
 with the date, the scope and the researcher's own words, and update the waiting entry;
 otherwise the entry stays waiting. The reminder fires once and never decides what counts as
@@ -91,15 +78,13 @@ an answer: the agent does, and never records a decision the researcher did not m
 
 ## The consolidation pass
 
-The reply check keeps each reply's files in their homes, but a main note still grows: adding
-is always the easy edit, and nothing else removes material. The consolidation pass is the
-periodic counterpart. It uses a
+A main note can grow even when its links are sound. The pass uses a
 [size budget](../../aitp-writing/references/research-note.md#decide-what-stays-in-the-main-note)
 whose job is to make the note shorter and truer without losing anything.
 
-**When.** When the researcher asks ("tidy", "consolidate", 整理), or when the hook says that a
-topic's main note is over its budget. Offer the pass at a natural point in the session; do not
-start it without the researcher's agreement, and at most one offer a day per topic. A pass covers
+When the researcher asks for consolidation, follow the agreed scope. At turn
+start a changed note above budget may prompt an offer at most once a week
+per topic. Offer it only when it would help and wait for agreement. A pass covers
 one main note and the notes it links to; a parent and its branches are separate passes.
 
 1. **Orient.** Read the opening, Current work, the headings and the README map. Know what

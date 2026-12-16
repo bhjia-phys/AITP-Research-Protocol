@@ -1,7 +1,7 @@
 # How AITP Works: The Research Loop & Worked Walkthrough
 
-AITP has **no daemon, database, or dispatcher**. Instead, it runs a single recurring
-research loop around ordinary Markdown files (`research.md`), guided by
+AITP runs a recurring research loop around ordinary Markdown files
+(`research.md`), guided by
 [aitp-memory](../plugins/aitp/skills/aitp-memory/SKILL.md) and its companion Skills.
 
 To see every step of this loop instantiated in concrete physics files, open the
@@ -28,6 +28,7 @@ flowchart TD
     HB -->|"Researcher decides"| AR
     HL --> V["aitp-verify: check new, changed, or disputed consequential claims"]
     AR --> V
+    AR -.->|"AITP caused avoidable work"| AM["aitp-improve: hand off a sanitized example if authorized"]
     V -->|"Optional second read"| RD["aitp-reader subagent: independent claim or story check"]
     RD --> W{"Timing and recovery: durable change?"}
     V --> W
@@ -37,13 +38,20 @@ flowchart TD
     W -->|"Changed conclusion, assumption, or next step"| MN["aitp-writing: revise main research.md, Current work, and parent/root uses"]
     MN --> SK["At natural pause: provisional knowledge/index.md row + aitp-distill if reusable method"]
 
-    SK --> PR{"Handoff, compaction, or restructuring?"}
+    SK --> PR{"Handoff, material coverage gap, or restructuring?"}
     SN --> PR
     PR -->|"Yes"| RV["aitp-reviewer subagent: audit session log vs files"]
     PR -->|"No"| CL["Close visibly: evidence changed, remaining gap, warranted next move"]
     RV -->|"Lead fixes valid findings"| CL
     CL -->|"Next session"| U
 ```
+
+The dotted path can start during any research step. With the researcher's
+explicit delegation and a compatible host, [aitp-improve](../plugins/aitp/skills/aitp-improve/SKILL.md)
+opens one independent maintenance session per distinct issue. The lead keeps
+working without waiting for a fix. The maintenance session checks the source
+and a nearby case, and cannot dispatch another session. AITP has no daemon
+watching earlier conversations.
 
 ---
 

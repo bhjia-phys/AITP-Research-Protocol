@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Synthetic controls for tidy.py, the end-of-reply architecture check. Run: python3 test_tidy.py"""
 import json, os, subprocess, sys, tempfile, time
+import tidy
 from datetime import datetime, timezone
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tidy.py")
@@ -18,6 +19,8 @@ def run(home, args, event, env_extra=None):
     env.pop("AITP_TIDY", None)
     env.update(env_extra or {})
     r = subprocess.run([sys.executable, "-I", "-B", HOOK, *args], input=json.dumps(event), capture_output=True, text=True, env=env)
+    if r.returncode:
+        raise AssertionError(r.stderr)
     return r.returncode, r.stdout.strip().replace("\\\\", "/")
 
 
@@ -58,14 +61,12 @@ with tempfile.TemporaryDirectory() as tmp:
     write(os.path.join(topic, "code", "vendor", ".git", "HEAD"), mtime=after)
     write(os.path.join(topic, "code", "vendor", "README.md"), mtime=after)     # inside a nested repository
     code, out = run(home, ["--reply-end"], ev)
-    d = json.loads(out) if out else {}
-    reason = d.get("reason", "")
-    expect(d.get("decision") == "block", "a reply that changed topic files asks once for the check")
-    expect("stray_script.py" in reason and "subagent-derivation.md" in reason,
-           "files changed during the reply are listed, including shell and subagent changes")
-    expect(not any(s in reason for s in ("__pycache__", ".venv", "/before/", "snapshots", "vendor", ".scratch")),
-           "caches, environments, frozen copies and nested repositories are not listed")
-    expect("architecture check: ok" in reason and "never delete" in reason, "the request states the check and its limits")
+    expect(not out, "mtime alone never continues a read-only or parallel turn")
+    _, report = run(home, ["--status", topic, "--hours", "1"], {})
+    expect("stray_script.py" in report and "subagent-derivation.md" in report,
+           "manual status still lists shell and delegated changes without attributing them")
+    expect(not any(s in report for s in ("__pycache__", ".venv", "/before/", "snapshots", "vendor", ".scratch")),
+           "manual status omits caches, environments, frozen copies and nested repositories")
 
     code, out = run(home, ["--reply-end"], dict(ev, stop_hook_active=True))
     expect(out == "", "the hook is silent during its own continuation (stop_hook_active)")
@@ -80,7 +81,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # Edits in another topic, known only from the transcript, while the session sits outside any topic.
     t0 = time.time() + 5
     other_note = os.path.join(other, "notes", "new.md")
-    write(other_note, mtime=t0 + 1)
+    write(other_note, "[missing](missing.md)\n", mtime=t0 + 1)
     tr = os.path.join(tmp, "transcript.jsonl")
     rows = [
         {"type": "user", "timestamp": iso(t0), "message": {"role": "user", "content": "please write the note"}},
@@ -92,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp:
     open(tr, "w").write("\n".join(json.dumps(r) for r in rows) + "\n")
     ev2 = {"session_id": "s2", "cwd": outside, "transcript_path": tr}
     code, out = run(home, ["--reply-end"], ev2)
-    expect("other/notes/new.md" in out,
+    expect("new.md" in out and "missing.md" in out,
            "an edit in another topic, seen in the transcript, is listed; without a recorded turn start the last user message is used")
     expect(not os.path.exists(os.path.join(topic, ".aitp")) and not any(f.endswith(".json") for f in os.listdir(topic)),
            "the hook writes nothing inside a topic")
@@ -135,32 +136,67 @@ with tempfile.TemporaryDirectory() as tmp:
         file_change("before-rename.md", change={"type": "update", "move_path": "after-rename.md"}),
         file_change("removed.md", change={"type": "delete"}),
     ])
-    expect(code == 0 and "other/notes/new.md" in out and "changed 4 file(s)" in out and
-           all(x in out for x in ("before-rename.md", "after-rename.md", "removed.md")),
+    _, changes, _ = tidy.transcript_edits(codex_log, outside)
+    expect(code == 0 and "missing.md" in out and len(changes) == 4 and
+           all(x in {os.path.basename(p) for p in changes} for x in ("before-rename.md", "after-rename.md", "removed.md")),
            "Codex completed changes resolve against turn cwd and retain moves and deletions")
-    expect(all(x not in out for x in ("old-turn.md", "failed.md", "other-thread.md")),
+    expect(all(x not in {os.path.basename(p) for p in changes} for x in ("old-turn.md", "failed.md", "other-thread.md")),
            "Codex excludes older turns, failed patches and events attributed to another thread")
     code, out = check_codex(before + [file_change(rel_note),
                                      record("event_msg", {"type": "task_started", "turn_id": "next"}),
                                      file_change("later.md")], turn_id="current")
-    expect(code == 0 and "other/notes/new.md" in out and "later.md" not in out,
+    expect(code == 0 and "new.md" in out and "later.md" not in out,
            "a turn-specific Stop reads only that Codex turn")
     code, out = check_codex(before + [file_change(rel_note), record("event_msg", {
         "type": "item_completed", "thread_id": "main", "turn_id": "current", "item": {"type": "UserMessage"}})])
-    expect(code == 0 and "other/notes/new.md" in out, "steering an active Codex turn preserves its earlier edits")
+    expect(code == 0 and "new.md" in out, "steering an active Codex turn preserves its earlier edits")
 
     user = record("response_item", {"type": "message", "role": "user", "content": []})
     native = record("response_item", {"type": "custom_tool_call", "name": "apply_patch", "call_id": "patch"})
     receipt = "Success. Updated the following files:\nM " + other_note
     code, out = check_codex([user, native, record("response_item", {"type": "custom_tool_call_output",
                              "call_id": "patch", "output": json.dumps({"output": receipt, "metadata": {"exit_code": 0}})})])
-    expect(code == 0 and "other/notes/new.md" in out, "a native Codex apply_patch success receipt supplies the path")
+    expect(code == 0 and "new.md" in out, "a native Codex apply_patch success receipt supplies the path")
     code, out = check_codex([user, native, record("response_item", {"type": "function_call_output",
                              "call_id": "shell", "output": receipt})])
     expect(code == 0 and out == "", "an attempted patch or an unrelated tool quoting a receipt supplies no edit")
     code, out = check_codex([user, record("event_msg", {"type": "patch_apply_end", "success": True,
                                                         "changes": {other_note: {"type": "add"}}})])
-    expect(code == 0 and "other/notes/new.md" in out, "the earlier Codex patch completion event is supported")
+    expect(code == 0 and "new.md" in out, "the earlier Codex patch completion event is supported")
+    expect("Never delete" in out and "architecture check: ok" not in out, "no clean-check boilerplate")
+    write(other_note, "# Detail\n")
+    add_note = file_change(rel_note, change={"type": "add"})
+    _, out = check_codex(before + [add_note], turn_id="current")
+    expect("new note without" in out and "new.md" in out, "a confirmed new note with no route warrants a check")
+    main = os.path.join(other, "research.md")
+    write(main, "[Index](notes/index.md)\n")
+    write(os.path.join(other, "notes", "index.md"), "[Detail](new.md#detail)\n")
+    _, out = check_codex(before + [add_note, file_change("research.md")], turn_id="current")
+    expect(not out, "a route via a supporting note is enough")
+    write(main, "[Index](notes/index.md)\n")
+    write(os.path.join(other, "notes", "index.md"), "x" * 270000)
+    _, out = check_codex(before + [add_note])
+    expect(not out, "a partial graph cannot establish a missing route")
+    hidden = os.path.join(other, "vendor", "README.md")
+    write(os.path.join(other, "vendor", ".git", "HEAD"))
+    write(hidden, "[test](missing.md)\n")
+    _, out = check_codex(before + [file_change(hidden)])
+    expect(not out, "edits inside a nested repository do not belong to the outer topic")
+    write(main, "[Not local](https://example.org/a.md)\n`[example](ignored.md)`\n")
+    _, out = check_codex(before + [file_change(rel_note), file_change("research.md")])
+    expect(not out, "plain edits and links inside code or outside the topic are quiet")
+    write(main, "[Earlier](removed.md)\n")
+    _, out = check_codex(before + [file_change("removed.md", change={"type": "delete"})])
+    expect("removed.md" in out and "missing target" in out, "a deleted target still linked from the main note is caught")
+    write(main, "[Remote](notes/remote.md)\n")
+    write(os.path.join(other, "drive-manifest.json"), json.dumps({"drive_backed_paths": ["notes/remote.md"]}))
+    _, out = check_codex(before + [file_change("research.md")])
+    expect(not out, "no warning about a declared remote link")
+    write(main, "# Demo\n")
+    padding = record("response_item", {"type": "message", "padding": "a" * 90000})
+    write(other_note, "[missing](missing.md)\n")
+    _, out = check_codex(before[:3] + [padding] + before[3:] + [file_change(rel_note), padding], turn_id="current")
+    expect("missing.md" in out, "the active turn survives a record larger than the transcript read buffer")
     decision = record("response_item", {"type": "message", "role": "assistant", "phase": "final_answer",
                       "content": [{"type": "output_text", "text": "Decision needed: use method A?"}]})
     check_codex([user, decision])
@@ -193,6 +229,10 @@ with tempfile.TemporaryDirectory() as tmp:
     out = cue_after("d3", {"last_assistant_message": "Give each request this form:\n\n```text\nDecision needed: <one question>\n```"})
     expect(out == "", "a quoted template line with a placeholder is not a request")
 
+    for i, quoted in enumerate(("~~~text\nDecision needed: A or B?\n~~~", "> Decision needed: A?",
+                                "```\nDecision needed: A?\n```", "`Decision needed: choose A`")):
+        expect(not cue_after("quoted" + str(i), {"last_assistant_message": quoted}), "quoted decision text stays inert")
+
     out = cue_after("d4", {"last_assistant_message": "We decided to use ratios; the decision needed no input."})
     expect(out == "", "ordinary prose about decisions is not a request")
 
@@ -220,14 +260,27 @@ with tempfile.TemporaryDirectory() as tmp:
     out = cue_after("d8", {"transcript_path": tr3})
     expect(out == "", "a subagent's text is not the main reply's request")
 
-    # The reply check mentions the pending question when the asking reply also changed files.
+    # A decision reminder does not itself justify a forced continuation.
     run(home, ["--turn-start"], ev)
-    time.sleep(0.05)  # file times use a coarse clock: write clearly after the recorded start
     write(os.path.join(topic, "notes", "choice.md"))
     code, out = run(home, ["--reply-end"], dict(ev, last_assistant_message=ask))
-    expect("waiting on the researcher" in out, "a reply that asks and changes files is checked for its waiting entry")
-    code, out = run(home, ["--reply-end"], dict(ev, last_assistant_message="Done."))
-    expect("block" in out and "waiting on the researcher" not in out, "a reply that does not ask is not asked about it")
+    expect(not out, "a decision plus a timestamp change does not force an extra model call")
+    _, out = run(home, ["--turn-start"], ev)
+    expect("additionalContext" in out, "the decision cue still reaches the next prompt")
+    disabled_home = os.path.join(tmp, "disabled")
+    run(disabled_home, ["--turn-start"], ev, {"AITP_TIDY": "off"})
+    run(disabled_home, ["--reply-end"], dict(ev, last_assistant_message=ask), {"AITP_TIDY": "off"})
+    expect(not os.path.exists(disabled_home), "disabled hooks create no cache")
+    replay = dict(ev, turn_id="same-id")
+    run(home, ["--turn-start"], replay)
+    cache_dir = os.path.join(home, ".cache", "aitp", "turns")
+    state = os.path.join(cache_dir, os.path.basename(tidy.state_file(ev["session_id"])))
+    with open(state) as f:
+        initial = json.load(f)
+    time.sleep(0.02)
+    run(home, ["--turn-start"], replay)
+    with open(state) as f:
+        expect(json.load(f) == initial, "a repeated turn id keeps its original boundary")
 
     # The size budget: a big main note.
     big = os.path.join(tmp, "topics", "big")
@@ -241,7 +294,21 @@ with tempfile.TemporaryDirectory() as tmp:
            and "Current work 9 entries" in ctx and "do not start it without their agreement" in ctx,
            "the first prompt in an over-budget topic asks to offer the consolidation pass, naming what is over")
     code, out = run(home, ["--turn-start"], {"session_id": "b2", "cwd": big})
-    expect(out == "", "the offer is made at most once a day per topic, across sessions")
+    expect(out == "", "the offer is suppressed across sessions")
+    offer_dir = os.path.join(home, ".cache", "aitp", "topics")
+    offer_path = os.path.join(offer_dir, os.listdir(offer_dir)[0])
+    with open(offer_path, "w") as stream:
+        json.dump({"offered": time.time() - 2 * 86400}, stream)
+    _, out = run(home, ["--turn-start"], evb)
+    expect(not out, "even a changed note cannot trigger another offer after two days")
+    with open(offer_path, "w") as stream:
+        json.dump({"offered": time.time() - 8 * 86400}, stream)
+    os.utime(os.path.join(big, "research.md"), (old - 9 * 86400,) * 2)
+    _, out = run(home, ["--turn-start"], evb)
+    expect(not out, "a stale unchanged note is quiet even after a week")
+    os.utime(os.path.join(big, "research.md"), None)
+    _, out = run(home, ["--turn-start"], evb)
+    expect("consolidation pass" in out, "an edited note can prompt a fresh offer after a week")
     code, out = run(home, ["--turn-start"], {"session_id": "b3", "cwd": topic})
     expect(out == "", "a topic within its budget gets no offer")
 
@@ -250,13 +317,12 @@ with tempfile.TemporaryDirectory() as tmp:
     with open(os.path.join(big, "research.md"), "a") as fh:
         fh.write("Another account line.\n")
     code, out = run(home, ["--reply-end"], evb)
-    expect("over their budget" in out and "big/research.md" in out and "Do not consolidate now" in out,
-           "a reply that changed an over-budget main note names its size and asks whether it replaced or only added")
+    expect(not out, "modifying an oversized note does not repeat the consolidation offer at Stop")
     run(home, ["--turn-start"], ev)
     time.sleep(0.05)
     write(os.path.join(topic, "research.md"), "# Demo\n\nSmall.\n")
     code, out = run(home, ["--reply-end"], ev)
-    expect("block" in out and "over their budget" not in out, "a changed main note within budget gets no size line")
+    expect(not out, "a changed main note within budget needs no continuation")
 
     r = subprocess.run([sys.executable, "-I", "-B", HOOK, "--status", big, "--hours", "1"], capture_output=True, text=True,
                        env=dict(os.environ, HOME=home))
@@ -272,8 +338,7 @@ with tempfile.TemporaryDirectory() as tmp:
     expect(code == 0 and out == "", "opening an archived study uses its parent's budget")
     write(study, long_note, time.time() + 1)
     code, out = run(home, ["--reply-end"], eve)
-    expect("archive/stage/research.md" in out and "over their budget" not in out,
-           "an edited stage note is listed without a main-note size warning")
+    expect(not out, "an archived study edit is silent at Stop")
     code, out = run(home, ["--status", stage], {})
     expect(out.startswith(topic + ":") and "within budget" in out, "status from the archive reports the live parent")
     table = "| Thread | State |\n| --- | --- |\n" + "".join(f"| {i} | active |\n" for i in range(9))

@@ -84,7 +84,7 @@ class AntigravityHookTests(unittest.TestCase):
 
         time.sleep(0.05)
         with open(note_path, "w", encoding="utf-8") as fh:
-            fh.write("result = 42\n")
+            fh.write("[calculation](missing.md)\n")
 
         # Invocation 2 of the SAME turn must NOT reset start timestamp.
         time.sleep(0.05)
@@ -129,7 +129,7 @@ class AntigravityHookTests(unittest.TestCase):
         })
         self.assertEqual(stop1.get("decision"), "continue")
         self.assertIn("calc.md", stop1.get("reason", ""))
-        self.assertIn("waiting on the researcher", stop1.get("reason", ""))
+        self.assertIn("missing.md", stop1.get("reason", ""))
 
         # Stop on continuationActive=True must NOT loop.
         stop2 = run_hook("--stop", {
@@ -243,25 +243,47 @@ class AntigravityHookTests(unittest.TestCase):
                 "content": "[Message] Task finished with result: ok",
             },
         ])
-        self.assertEqual(run_hook("--pre-invocation", {
-            "conversationId": self.conv_id,
-            "cwd": self.topic,
-            "transcriptPath": self.transcript,
-            "invocationNum": 1,
-            "initialNumSteps": 5,
-            "lastUserInput": "Delegate script to Codex",
-        }), {})
+        event = dict(conversationId=self.conv_id, cwd=self.topic, transcriptPath=self.transcript,
+                     initialNumSteps=5, lastUserInput="Delegate script to Codex")
+        first = run_hook("--pre-invocation", dict(event, invocationNum=0))
+        self.assertIn("worker_calc.py", json.dumps(first))
+        self.assertIn("ownership unknown", json.dumps(first))
+        # A tool loop must retain the wakeup step, time and decision boundary.
+        import tidy
+        state_path = os.path.join(self.tmp.name, ".cache", "aitp", "turns",
+                                  os.path.basename(tidy.state_file(self.conv_id)))
+        with open(state_path) as stream:
+            saved = json.load(stream)
+        self.assertEqual(saved["since_step"], 0)
+        self.assertEqual(run_hook("--pre-invocation", dict(event, invocationNum=1)), {})
+        with open(state_path) as stream:
+            self.assertEqual(json.load(stream), saved)
+        self.assertEqual(run_hook("--stop", dict(event, terminationReason="NO_TOOL_CALL")), {})
 
-        # Stop on wakeup turn must detect worker_calc.py written while idle.
-        stop = run_hook("--stop", {
-            "conversationId": self.conv_id,
-            "cwd": self.topic,
-            "transcriptPath": self.transcript,
-            "terminationReason": "NO_TOOL_CALL",
-            "continuationActive": False,
-        })
-        self.assertEqual(stop.get("decision"), "continue")
-        self.assertIn("worker_calc.py", stop.get("reason", ""))
+    def test_disabled_does_no_work(self):
+        import antigravity_hook as hook
+        with patch.dict(os.environ, {"AITP_TIDY": "off"}), patch.object(hook, "emit"), \
+                patch.object(hook, "latest_transcript_info") as scan, patch.object(hook.tidy, "save_state") as save:
+            hook.handle_pre_invocation({})
+            hook.handle_stop({})
+            scan.assert_not_called()
+            save.assert_not_called()
+
+    def test_attempt_only_and_clean_edit(self):
+        note = os.path.join(self.topic, "research.md")
+        with open(note, "w") as stream:
+            stream.write("[old](missing.md)")
+        os.utime(note, (1000000, 1000000))
+        event = dict(conversationId=self.conv_id, cwd=self.topic, transcriptPath=self.transcript)
+        user = dict(type="USER_INPUT", step_index=0)
+        self.write_transcript([user])
+        run_hook("--pre-invocation", event)
+        self.write_transcript([user, dict(type="PLANNER_RESPONSE", step_index=1, tool_calls=[
+            dict(name="edit_file", args={"Path": note})])])
+        self.assertEqual(run_hook("--stop", event), {})
+        with open(note, "w") as stream:
+            stream.write("Corrected.")
+        self.assertEqual(run_hook("--stop", event), {})
 
     def test_extra_skip_dirs_env_skips_heavy_output_folder(self):
         self.write_transcript([
@@ -318,7 +340,10 @@ class AntigravityHookTests(unittest.TestCase):
 
         time.sleep(0.05)
         with open(note_path, "w", encoding="utf-8") as fh:
-            fh.write("x = 1\n")
+            fh.write("[missing](broken.md)\n")
+        with open(self.transcript, "a") as stream:
+            stream.write(json.dumps(dict(type="PLANNER_RESPONSE", step_index=1, tool_calls=[
+                dict(name="write_file", args={"Path": note_path})])) + "\n")
 
         stop1 = run_hook("--stop", {
             "conversationId": self.conv_id,
@@ -394,7 +419,7 @@ class AntigravityHookTests(unittest.TestCase):
 
         time.sleep(0.05)
         with open(note_path, "w", encoding="utf-8") as fh:
-            fh.write("note1\n")
+            fh.write("[missing](broken.md)\n")
 
         # Turn stops while background task is still running -> must stay silent.
         stop1 = run_hook("--stop", {
@@ -419,6 +444,8 @@ class AntigravityHookTests(unittest.TestCase):
                 "created_at": "2026-12-07T10:00:00Z",
                 "content": "Start background job",
             },
+            {"step_index": 1, "type": "PLANNER_RESPONSE",
+             "tool_calls": [{"name": "write_file", "args": {"Path": note_path}}]},
             {
                 "step_index": 4,
                 "source": "SYSTEM",
@@ -446,7 +473,7 @@ class AntigravityHookTests(unittest.TestCase):
         })
         self.assertEqual(stop2.get("decision"), "continue")
         self.assertIn("note1.md", stop2.get("reason", ""))
-        self.assertIn("worker_out.py", stop2.get("reason", ""))
+        self.assertNotIn("worker_out.py", stop2.get("reason", ""))
 
         stop3 = run_hook("--stop", {
             "conversationId": self.conv_id,
@@ -464,7 +491,7 @@ class AntigravityHookTests(unittest.TestCase):
         second_note = os.path.join(self.topic, "notes", "second.md")
         os.makedirs(os.path.dirname(first_note), exist_ok=True)
         with open(first_note, "w", encoding="utf-8") as fh:
-            fh.write("first\n")
+            fh.write("[first](missing.md)\n")
 
         self.write_transcript([
             {
@@ -494,6 +521,8 @@ class AntigravityHookTests(unittest.TestCase):
             "lastUserInput": "Write first note",
         }), {})
 
+        time.sleep(0.03)
+        os.utime(first_note, None)
         stop1 = run_hook("--stop", {
             "conversationId": self.conv_id,
             "cwd": outside,
@@ -560,7 +589,7 @@ class AntigravityHookTests(unittest.TestCase):
 
         # Subsequent wakeup that edits second.md must report ONLY second.md.
         with open(second_note, "w", encoding="utf-8") as fh:
-            fh.write("second\n")
+            fh.write("[second](missing.md)\n")
         self.write_transcript([
             {
                 "step_index": 0,
@@ -612,6 +641,8 @@ class AntigravityHookTests(unittest.TestCase):
             "initialNumSteps": 7,
             "lastUserInput": "Write first note",
         }), {})
+        time.sleep(0.03)
+        os.utime(second_note, None)
         stop4 = run_hook("--stop", {
             "conversationId": self.conv_id,
             "cwd": outside,

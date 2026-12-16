@@ -76,7 +76,11 @@ class InstallAntigravityTests(unittest.TestCase):
                     self.assertTrue(os.path.isfile(os.path.join(method, "references", guide)))
                 memory = os.path.join(root, "skills", "aitp-memory")
                 with open(os.path.join(memory, "SKILL.md"), encoding="utf-8") as fh:
-                    self.assertIn("references/workspace-modes.md", fh.read())
+                    entry = fh.read()
+                self.assertIn("references/workspace-modes.md", entry)
+                improve = "../aitp-improve/SKILL.md"
+                self.assertIn(improve, entry)
+                self.assertTrue(os.path.isfile(os.path.join(memory, improve)))
                 guide = os.path.join(memory, "references", "workspace-modes.md")
                 with open(guide, encoding="utf-8") as fh:
                     modes = fh.read()
