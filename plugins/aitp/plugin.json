@@ -1,7 +1,7 @@
 {
   "name": "aitp",
   "displayName": "AITP",
-  "version": "1.4.4-dev.11+antigravity.20261217",
+  "version": "1.4.4-dev.12+antigravity.20261217",
   "description": "Physics research with linked notes and verification. Work locally, share selected evidence or resume from a cloud workspace.",
   "author": {
     "name": "Bohan Jia"

@@ -190,7 +190,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.11`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.12`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
@@ -317,10 +317,13 @@ may live outside individual topics. It holds:
 
 The [Zotero and Obsidian example](plugins/aitp/skills/aitp-memory/references/zotero-obsidian.md)
 follows one equation from a paper to two research questions. It works with
-plain Markdown, either app, or both. The same links can drive a workspace graph.
+plain Markdown, either app, or both. It includes a
+[vault move checklist](plugins/aitp/skills/aitp-memory/references/zotero-obsidian.md#move-an-existing-knowledge-vault)
+for keeping links working across topics.
 The optional [Obsidian setup guide](plugins/aitp/skills/aitp-initial/references/obsidian-codex.md)
 shows how to open a Zotero PDF with ZotLit, ask Codex a question through
-Claudian and check that AITP is available in the sidebar.
+Claudian and check that AITP is available in the sidebar. It also distinguishes
+reading an existing attachment from filing a new paper in the background.
 
 One index lists these by area. At the start of a theoretical derivation, a conceptual
 question, or a reading or study task, read that index once and open the entries the task

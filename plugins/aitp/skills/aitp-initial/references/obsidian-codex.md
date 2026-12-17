@@ -24,6 +24,17 @@ Keep an existing split between a project and a knowledge vault. A link that
 opens a second vault does not give the agent access to it. Keep ordinary
 relative links alongside app shortcuts where useful.
 
+In a large research workspace, a top-level `knowledge/` beside the topic
+folders can keep generated files outside the vault. Use the native File
+explorer and Search first. On supported desktops, [open a file outside the
+vault](https://obsidian.md/help/manage-notes) in place. Showing all file
+types makes scripts visible but does not supply a code editor. For ordinary
+web links, **Core plugins → Web viewer** can open pages in tabs. Prefer
+the regular browser for sign-ins and the Zotero Connector. See
+[Web viewer](https://obsidian.md/help/plugins/web-viewer). For a requested
+[move](../../aitp-memory/references/zotero-obsidian.md#move-an-existing-knowledge-vault),
+check the existing paths and links first.
+
 In **Settings → Community plugins**, review the publisher and install and
 enable the chosen plugins in this vault. In Chinese the section is **第三方插件**.
 Claudian can launch local tools and read or change files. Model requests
@@ -129,14 +140,14 @@ recover an existing question. The list varies with the AITP version.
    reading_depth: located
    ---
 
-   [Item](zotero://select/library/items/PARENT_KEY)
-   [PDF p. 4](zotero://open-pdf/library/items/PDF_KEY?page=4)
+   [Item in ZotLit](obsidian://zotlit/show-in-library?item-key=PARENT_KEY)
+   PDF p. 4, Eq. (1)
 
    ## My questions
    ```
 
-   The ZotLit property uses the **parent** key. The page link uses the
-   **attachment** key. Find the parent in ZotLit's Library View or use
+   The property and the [ZotLit library link](https://zotlit.com/docs/reference/protocol-links)
+   use the **parent** key. Find the parent in ZotLit's Library View or use
    verified Zotero item metadata. Omit the arXiv field when inapplicable.
    Group libraries need group-specific links. A BibTeX key serves a separate
    purpose. See the [worked reading example](../../aitp-memory/references/zotero-obsidian.md).
@@ -144,7 +155,23 @@ recover an existing question. The list varies with the AITP version.
 4. Open the note, press **Ctrl+P** on Windows and run **ZotLit: Open PDF**
    (**ZotLit: 打开 PDF**). Enter a known PDF page in the toolbar and check
    the equation or figure. Return to the note with the back arrow.
-   A `zotero://` shortcut may instead prompt to open Zotero Desktop.
+   For a direct page link, enable **ZotLit → Reader → Open PDF file links
+   in Obsidian**. Use the verified attachment's encoded file URL with
+   `#page=4`. Keep the page number and edition readable on other machines.
+   A `zotero://open-pdf` link with just a page number can launch Zotero.
+   For highlights use the [annotation link](https://zotlit.com/docs/how-to/open-pdf-in-obsidian)
+   ZotLit generated. Keep the annotation identifier intact.
+
+### Add a new paper
+
+[ZotLit](https://zotlit.com/docs/setup/what-zotlit-reads-and-writes)
+reads an existing library. Its note import brings material into Obsidian.
+To add a paper to Zotero, use the [Zotero Connector](https://www.zotero.org/support/connector)
+on the publisher or preprint page in the regular browser, or follow the
+[authorized filing workflow](../../aitp-research/references/literature.md#use-zotero-as-the-persistent-literature-library)
+for a local PDF. Verify the saved attachment before refreshing ZotLit.
+When setting a literature note folder, use the established paper directory
+and match existing notes by parent key before generating one.
 
 ### Optional key lookup in a personal library
 
@@ -172,8 +199,10 @@ $children | ForEach-Object { $_.data } |
     Select-Object key, filename, parentItem
 ```
 
-Use the matching PDF's `key` for `PDF_KEY`. If there are multiple versions
-or supplements, open the link and check the first page before relying on it.
+Use the selected PDF's attachment key to retrieve its local file URL
+from `GET /api/users/0/items/PDF_KEY/file/view/url` on Zotero 10.
+If there are several versions or supplements, check the first page of
+the stored file and the intended passage before linking it.
 
 ## Read and ask
 

@@ -92,14 +92,18 @@ only in a local reading that benefits from them.
 
 | What to open | Example pattern |
 | --- | --- |
-| Parent item | `zotero://select/library/items/PARENT_KEY` |
-| PDF at a physical page | `zotero://open-pdf/library/items/PDF_KEY?page=25` |
+| Parent in ZotLit | `obsidian://zotlit/show-in-library?item-key=PARENT_KEY` |
+| Parent in Zotero Desktop | `zotero://select/library/items/PARENT_KEY` |
+| PDF in Zotero Desktop at a physical page | `zotero://open-pdf/library/items/PDF_KEY?page=25` |
 | Manuscript citation | `\cite{EXPORTED_CITEKEY}` from the manuscript bibliography |
 
 For group libraries use the actual group-specific links. If the researcher
 uses [ZotLit](https://zotlit.com/docs/how-to/migrate-from-zotero-integration),
 its `zotero-key` property can associate an existing map with the parent.
-Keep personal identifiers and workstation paths out of public examples.
+For an internal page link, see the [ZotLit reader settings](../../aitp-initial/references/obsidian-codex.md#connect-a-zotero-pdf).
+A local file URL can break if the attachment is renamed or its storage moves.
+Resolve it again from the attachment key. Keep personal identifiers and
+workstation paths out of public examples.
 Keep a readable version, section and equation beside any app shortcut.
 If only a different edition is available, flag the mismatch and verify the
 locator before reusing it.
@@ -133,3 +137,25 @@ specified source passage, then find both applications. Try the Markdown
 route without the apps. If an app is available, check the destination and
 page there too. Report separately what was resolved on disk and what was
 opened. After a move, recheck app shortcuts as well as relative links.
+
+## Move an existing knowledge vault
+
+Move files only when requested. Check whether the source is a directory,
+a link or a mounted folder. Locate the live vault by its registration and
+index. A historical parent name alone says little about where the files live.
+
+1. Close the vault before moving it. Preserve the original registration,
+   layout and hidden settings. Record file hashes and resolved links in
+   both directions, including headings. Check for pending edits and a
+   conflicting destination. Keep a local recovery copy of files to edit.
+2. Move the vault once. Keep its identity and settings, update its registered
+   path and rebase each link from its new source to its intended destination.
+   For example, moving `shared/knowledge/` to `knowledge/` changes a topic's
+   `../shared/knowledge/index.md` to `../knowledge/index.md`. A link from
+   that index to `../../bands/research.md` becomes `../bands/research.md`.
+   Links within the vault usually stay unchanged. Preserve historical snapshots.
+3. Check setup instructions, app shortcuts and helpers that compute the
+   workspace root from directory depth. Keep command-line link checks usable
+   without an optional UI plugin. Compare the resolved targets and headings
+   before and after the move, then verify unchanged files by hash. Distinguish
+   an on-disk check from opening a note and its PDF in the running app.

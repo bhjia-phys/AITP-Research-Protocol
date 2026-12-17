@@ -287,7 +287,13 @@ When the request or standing agreement covers Zotero filing:
    recording the exact preprint edition inspected (for example `arXiv:2508.03915v2`
    in `extra` or preprint metadata) so equation numbers and revision differences
    remain traceable.
-3. **Choose the appropriate Zotero Desktop write surface:**
+3. **Choose the appropriate Zotero Desktop write surface.** For background
+   filing, use an existing authorized connection to the intended local server.
+   Keep the window in the background. Avoid app launches, UI automation and
+   `zotero://` navigation. If the server is unavailable or consent requires
+   a prompt, report what remains pending and continue reading from verified
+   sources. ZotLit opens existing attachments in Obsidian. Its note import
+   does not add a PDF to Zotero.
    - *Zotero 10+ Local Write API (`/api/`):* Read requests (`GET /api/users/0/...`)
      need no key. When creating nested subcollections
      (`POST /api/users/0/collections` with `[{"name": "...", "parentCollection": "<parentKey>"}]`),
@@ -302,10 +308,12 @@ When the request or standing agreement covers Zotero filing:
      `Zotero-API-Key` on write requests. If the researcher selects "Always
      Allow" (`remember: true`), cache `{server_id, key}` locally under
      `~/.cache/aitp/zotero-local-api.json` (never inside a repository or note)
-     and re-authorize cleanly on HTTP `401`.
+     and stop writes on HTTP `401`. Renew consent only in an interactive setup.
    - *Zotero Connector (`/connector/import`, `zotero` skill `import-bibtex` /
      `import-ris`):* Useful when importing BibTeX/RIS records directly into the
      collection currently selected in the Zotero UI (`selected-target --json`).
+     Verify that destination first. Importing metadata alone does not confirm
+     that the intended PDF was stored.
 4. **Verify every write by readback.** Verify that downloaded PDF bytes begin
    with `%PDF-` and represent the intended readable edition before attaching.
    After writing, read back the collection hierarchy, parent items, exported
