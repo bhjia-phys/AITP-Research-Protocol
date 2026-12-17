@@ -130,7 +130,7 @@ done.
 
 ## Commission a second read
 
-For a consequential claim about to carry a decision, opening, story or manuscript, reuse
+For a consequential claim about to carry a decision, opening, report or manuscript, reuse
 a qualifying independent check or commission one within the researcher's authorization.
 While it is outstanding, the opening may report the candidate result, the checks actually
 performed and what still needs independent review. Dependent conclusions stay provisional.
@@ -156,7 +156,7 @@ The [independent reader](../../agents/aitp-reader.md) runs these reads without t
 conversation. In claim mode it receives a claim's statement, conventions and conditions, not
 its derivation, and checks it by its own route: a small explicit case, a limit, or a script it
 runs outside the research tree, chosen so that a plausible wrong formula would fail. Require
-this independent check before relying on a consequential claim in the opening, story or
+this independent check before relying on a consequential claim in the opening, report or
 manuscript, and to resolve a disagreement between sources. A team's earlier review
 qualifies when the reviewer worked from the premises independently of the primary
 derivation and the recorded evidence covers the same claim, inputs, assumptions and scope.

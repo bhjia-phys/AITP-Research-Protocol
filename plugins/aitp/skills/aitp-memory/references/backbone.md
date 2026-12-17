@@ -55,7 +55,7 @@ that is already recorded needs no write.
 
 | Outcome | Primary home, and its route from the backbone |
 | --- | --- |
-| A concept or framework learned | An existing or new explanation, source reading or story in the [shared collection](../references/shared-knowledge.md), with its index row. Root → knowledge index. A checked locator can be enough; write no empty entry per term. |
+| A concept or framework learned | An existing or new explanation, source reading or learning note in the [shared collection](../references/shared-knowledge.md), with its index row. Root → knowledge index. A checked locator can be enough; write no empty entry per term. |
 | A derivation worth keeping | The source's section note or a topic's supporting note; with neither, `notes/<question>.md` beside the root note, linked from the root in context. State assumptions, checks and unresolved steps; do not manufacture a topic. |
 | A connection between topics | One explanation in a supporting note, linked from the passages that use it in both topics. The root states its wider implication, marking a conjecture as such. |
 | An open question or idea | A short seed in the relevant main note, or in the root when unattached: the question, why it matters, what prompted it, the missing evidence and a possible first check. Mark it uncommitted; link longer reasoning. |

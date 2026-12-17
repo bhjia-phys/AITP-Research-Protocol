@@ -9,7 +9,7 @@ change both together.
 
 | Location | Holds |
 | --- | --- |
-| `research.md`, `README.md`, optional `story.md`, optional `CLOUD.md` | The living scientific argument, the map of actual material locations, the [story for the researcher](../../aitp-writing/references/story.md), and the auto-generated [cloud-storage map](cloud-storage.md). Independent subquestions have their own homes. |
+| `research.md`, `README.md`, optional `CLOUD.md` | The scientific argument with its [stage outcomes and decisions](research-history.md), the map of actual material locations and the auto-generated [cloud-storage map](cloud-storage.md). Independent subquestions have their own homes. |
 | `plan/<stage>/` | An open stage's design and any stage-owned developing argument. The plan links to the question, foundations, literature method, benchmarks and dependencies. |
 | `archive/<stage>/` | A closed stage's design and qualified outcome, including useful negative results or stopped routes. Archiving does not establish a proof. |
 | `notes/` | Derivations, reading explanations and discussions, including cross-stage arguments and established supporting notes (Markdown). |
@@ -22,7 +22,11 @@ change both together.
 | `reports/` | Group-meeting/talk material, dated. |
 | `results/`, `workspace/`, `sources/`, `scripts/`, `theory/`, `manuscript/`, `development/`, `software/`, `analysis/`, `runs/`, `skills/` | Existing or question-specific working homes. Reuse established locations; consult the owning method or asset guidance before creating a new one. |
 
-These are material roles, not a directory tree to generate. The
+Existing standalone summaries can stay at the topic root. The filename
+allowlist preserves compatibility with them. Use the current main note and
+linked evidence for new stage results.
+
+Create locations only as needed. The
 [plan/archive lifecycle](plans.md) owns stage design, closure, pauses and link repair.
 Shared [knowledge](shared-knowledge.md) and reusable Skills can serve several questions;
 link their established homes rather than copying them into each stage. A question's

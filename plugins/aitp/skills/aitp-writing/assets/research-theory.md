@@ -7,8 +7,8 @@ prompts with a connected argument and use informative section titles. Merge or
 remove unused sections; a beginning need not resemble completed research.
 For learning, use the learning guide in aitp-writing: retain the primary reading thread,
 choose a concrete learning target and the depth needed to reach it. This main
-note integrates the developing understanding, and can be told as a chain of questions
-(a story). Source readings, meaning maps and section notes, grow separately. A new
+note integrates the developing understanding, and can be told as a chain of questions.
+Source readings, meaning maps and section notes grow separately. A new
 reading that other questions can use goes into the shared collection when one exists;
 established readings keep their place. A TeX/PDF format does not require expert-level
 compression.

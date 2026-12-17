@@ -94,6 +94,12 @@ explains how to assign reviewers and workers, choose a topology and model capabi
 and revise dependent work when a check fails. A status query, teaching exchange
 or discussion to frame a question can stay with the lead.
 
+For each direction, [keep stage results and turning points](plugins/aitp/skills/aitp-memory/references/research-history.md)
+with the question they affect. Link the selected output, its evidence and the
+knowledge and code used. A [route review](plugins/aitp/skills/aitp-memory/references/research-history.md#review-the-route)
+asks whether even perfect success would settle the intended question and what
+evidence could change the recommendation.
+
 At a milestone the researcher should be able to answer three questions. What has the
 evidence changed? Which part of the original question is still open? What would the next
 test settle? The lead can try a counterexample or an analogy within the agreed resources.
@@ -184,7 +190,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.10`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.11`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
@@ -254,7 +260,7 @@ works in two passes:
    Hard steps are filled in, with optional practice prompts; notable details and compressions
    are recorded, and the reader's own sticking points come first.
 
-A learning topic's single main note can be told as a story of questions. When the
+A learning topic's main note can follow a chain of questions. When the
 researcher chooses authors to learn from, [exemplar authors](plugins/aitp/skills/aitp-research/references/exemplar-authors.md)
 keeps an index of their moves and a record of how they organize a paper, in the
 researcher's own collection. AITP has no global default author; a workspace's explicit
@@ -304,10 +310,10 @@ depend on the reader.
 
 A [shared theoretical collection](plugins/aitp/skills/aitp-memory/references/shared-knowledge.md)
 may live outside individual topics. It holds:
-- atoms: one concept, theorem, technique, example or result each;
-- source readings: a paper map plus section notes;
-- stories for learning topics;
-- optional author collections.
+- atoms covering individual concepts, techniques, theorems, examples or results
+- source readings with a paper map and section notes
+- learning notes organized by question
+- optional author collections
 
 The [Zotero and Obsidian example](plugins/aitp/skills/aitp-memory/references/zotero-obsidian.md)
 follows one equation from a paper to two research questions. It works with

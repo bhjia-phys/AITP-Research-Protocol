@@ -31,7 +31,9 @@ comparisons. Distinguish `AESM-Group/LibRPA:master`, a contributor's fork and
 PR cannot establish what upstream includes. For calculations identify the
 executed binary, build and dependency sources. Preserve unrelated work.
 
-Before isolating a change, [check existing worktrees](../../../../aitp-memory/references/source-checkouts.md).
+Before a source change, [check the base and existing worktrees](../../../../aitp-memory/references/source-checkouts.md).
+Follow the project's [integration agreement](../../../../aitp-memory/references/source-checkouts.md#integrate-a-tested-change)
+after validation.
 For a change spanning LibRPA, LibRI and LibComm, check each repository
 separately. Distinguish external checkouts from the pinned sources and patches
 used by the build. Keep a frozen reproducer separate from the checkout used

@@ -33,6 +33,8 @@ dormant threads. Omit the section only when there is none.
 A thread this note owns:
 - **Thread name** — disposition · YYYY-MM-DD
   - **Now:** what is known and what is unresolved, with its scope.
+  - **Code** (when relevant) — repository · working branch at observed commit
+    or pinned revision · [local changes or build record](...)
   - **Next:** the discriminating action or the pending choice.
     [evidence](...) · [plan phase](...) · [decision](#decisions-and-retained-alternatives)
 
@@ -63,6 +65,11 @@ use; a central derivation stays here regardless of length.
 Open scientific questions sit where their motivation is explained. The outlines
 research-theory.md, research-computational.md and research-letter.md in this folder
 suggest an order for theory, computation and compact arguments. -->
+
+<!-- For a consequential stage, weave a short dated finding into the section above.
+What changed, under what conditions, and what remains open? Link the evidence and
+any selected output at their owner. For a turn, connect the old aim and the reason
+for changing it to the decision below. Reuse an existing report for the details. -->
 
 ## Decisions and retained alternatives
 

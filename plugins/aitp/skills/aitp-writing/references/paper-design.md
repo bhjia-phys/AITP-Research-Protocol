@@ -149,7 +149,7 @@ their exact claims, as [literature guidance](../../aitp-research/references/lite
 describes. Then say what differs: a new result, a new regime, a new method, a new proof
 of a known result, a correction, a negative result or a clarification, and why that
 difference matters for the question. For a construction, reuse the
-[step-level provenance check](../../aitp-research/methods/literature/aitp-literature/SKILL.md#trace-prior-work-for-a-single-step)
+[step-level provenance check](../../aitp-research/methods/literature/aitp-literature/SKILL.md#2-trace-prior-work-for-a-single-step)
 to distinguish a borrowed operation from a new application. A sentence that names the content of the
 difference is worth more than an adjective.
 

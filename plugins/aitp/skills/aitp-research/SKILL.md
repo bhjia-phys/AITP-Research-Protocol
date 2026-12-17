@@ -29,6 +29,7 @@ as the evidence requires. A member continues its assignment in the existing team
 | Preparing, observing or diagnosing a batch job | [Slurm work](references/slurm.md) |
 | A needed input is missing locally, a run produces stable evidence, or the next analysis moves to another machine | [Selective reads and backup decisions](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) |
 | A field's methods, conventions and standard sources | [Domain methods](#domain-methods) |
+| Assessing whether a route still answers the question or merits expansion | [Review the route](../aitp-memory/references/research-history.md#review-the-route) |
 | Checking a consequential claim, number or reference | [aitp-verify](../aitp-verify/SKILL.md) |
 | Learning from chosen authors | [Exemplar authors](references/exemplar-authors.md) |
 | Finding or retaining a focused procedure | [Method placement and discovery](references/method-library.md) |
@@ -78,11 +79,12 @@ current account. Bring back the distinguishing evidence or the reason the test
 could not decide. If further work would open a separate branch, change the main
 question or exceed the agreed resources, present that choice to the researcher.
 When an unfamiliar construction of uncertain origin becomes a candidate central
-contribution, [trace the operation across fields](methods/literature/aitp-literature/SKILL.md#trace-prior-work-for-a-single-step)
+contribution, [trace the operation across fields](methods/literature/aitp-literature/SKILL.md#2-trace-prior-work-for-a-single-step)
 before relying on its originality. Its physical consequences can be tested meanwhile.
 
-During a sustained branch, especially when prerequisites multiply, ask what
-perfect success of the next step would establish about the original question.
+When prerequisites multiply or repeated refinements leave the central gap
+open, [review the route](../aitp-memory/references/research-history.md#review-the-route)
+against the original question.
 Separate an error that refinement can control from a missing physical or model
 relation that greater precision cannot supply. If that relation remains untouched,
 retain the useful result and limitation, then reconsider the next inference or

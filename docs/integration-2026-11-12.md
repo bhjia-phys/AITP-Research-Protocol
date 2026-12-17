@@ -34,7 +34,7 @@ No commit, stash, reset, rebase, installation or push was performed.
   discarding later edits.
 - **Retain local research interaction.** Keep researcher-owned decisions and short
   verbatim answers, pending questions, the optional
-  [story](../plugins/aitp/skills/aitp-writing/references/story.md) and
+  `story.md` and
   [independent reader](../plugins/aitp/agents/aitp-reader.md), with separate claim,
   story and skill-trial scopes. A reader's verdict is not researcher acceptance.
 - **Keep tidy controlled.** Retain the optional

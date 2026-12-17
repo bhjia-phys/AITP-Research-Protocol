@@ -104,8 +104,8 @@ reader cannot supply:
 those steps come first. For a load-bearing derivation, the reader's own rederivation is
 the best note; the written filled step is its answer key.
 
-A learning topic's main line can then be told as a chain of questions that links into
-these readings; see [stories](../../aitp-memory/references/shared-knowledge.md#tell-a-learning-topic-as-a-story-of-questions).
+The main note can [connect the learner's questions](../../aitp-memory/references/shared-knowledge.md#connect-learning-questions)
+and link each answer to its source reading.
 
 ## Develop one result far enough to use it
 

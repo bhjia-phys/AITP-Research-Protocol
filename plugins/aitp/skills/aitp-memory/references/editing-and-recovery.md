@@ -124,7 +124,7 @@ and its [worked edits](../../aitp-writing/references/worked-note-edits.md).
 - For a learning topic, use
   [aitp-human-learning](../../aitp-human-learning/SKILL.md) for the interaction; its
   main note can be a
-  [story of questions](shared-knowledge.md#tell-a-learning-topic-as-a-story-of-questions)
+  [chain of questions](shared-knowledge.md#connect-learning-questions)
   linking source readings and atoms, distinguishing an agent explanation from
   confirmed learner understanding, with no mastery checklist or learning ledger.
 - Keep the core implication intelligible in the main text, and move a long

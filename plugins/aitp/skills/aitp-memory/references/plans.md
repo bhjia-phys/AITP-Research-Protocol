@@ -40,6 +40,10 @@ retain their established homes, with links from the stage. Reusable explanations
 readings follow [shared knowledge](shared-knowledge.md), rather than being copied into
 each stage. Directory placement does not establish scientific validity.
 
+For a result worth retaining before or at closure, [connect the finding to
+its deliverable and evidence](research-history.md#keep-the-useful-result-of-a-stage).
+If it casts doubt on the next phase, [review the route](research-history.md#review-the-route).
+
 ## Design the stage around an informative result
 
 A substantial plan explains, in ordinary prose:

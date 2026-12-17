@@ -130,7 +130,7 @@
   "storageTiers": {
     "git": {
       "description": "Lightweight versioned reasoning, TeX sources, reusable code, run reports, small summary tables, and CLOUD.md maps.",
-      "examples": ["research.md", "README.md", "CLOUD.md", "story.md", "notes/", "plan/", "archive/", "code/", "manuscripts/*.tex", "calculations/<run>/report.md"]
+      "examples": ["research.md", "README.md", "CLOUD.md", "notes/", "plan/", "archive/", "code/", "manuscripts/*.tex", "calculations/<run>/report.md"]
     },
     "remote-mirror": {
       "description": "1:1 AITP-path-mirrored heavy binaries, PDFs, media, and raw calculation outputs synced with Google Drive or cloud object storage.",

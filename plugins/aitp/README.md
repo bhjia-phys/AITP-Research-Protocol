@@ -88,6 +88,10 @@ as a mandatory tree. The [placement table](skills/aitp-memory/references/asset-p
 and [machine-readable rule](assets/placement-rules.json) admit and scan `plan/` and
 `archive/`; closed stages retain qualified outcomes, not automatic proof status.
 
+[Stage outcomes](skills/aitp-memory/references/research-history.md) connect a finding
+to its selected deliverable, supporting knowledge and implementation. When a route
+changes, keep the evidence, decision and surviving results at the affected question.
+
 The Skills work around that backbone. Each says what it reads, what it writes
 back and where, and what it can trigger next. They reuse one recovered context rather
 than restarting the cycle at each cross-reference. The root and branch details are
@@ -239,10 +243,10 @@ for detailed explanations and [citation conventions](skills/aitp-writing/referen
 for equations and evidence links. Reusable understanding can live in an optional
 [shared collection outside topics](skills/aitp-memory/references/shared-knowledge.md).
 It holds:
-- atoms, each one concept, theorem, technique, example or result;
-- source readings, as a paper map plus section notes;
-- stories for learning topics;
-- optional author collections.
+- atoms covering individual concepts, techniques, theorems, examples or results
+- source readings with a paper map and section notes
+- learning notes organized by question
+- optional author collections
 
 One index lists these by area. Read the index once at the start of a theoretical
 derivation, a conceptual question, or a reading or study task, including theory within
@@ -303,8 +307,8 @@ remote, use the exported review prompt with an independent reader.
 what its mode allows and writes nothing into the research tree. In **claim** mode it checks
 a stated claim by its own route without the derivation, choosing a check that a plausible
 wrong formula would fail ([aitp-verify](skills/aitp-verify/SKILL.md#commission-a-second-read)).
-In **story** mode it answers learning questions from `story.md` alone
-([the story](skills/aitp-writing/references/story.md#check-that-the-story-works)). In
+In **route** mode it [tests a proposed direction](agents/aitp-reader.md#route-mode)
+against the goal, adverse evidence and a competing explanation. In
 **skill-trial** mode it applies a distilled Skill to a new case
 ([aitp-distill](skills/aitp-distill/SKILL.md#check-with-a-concrete-use)). It returns located
 verdicts and any script it ran; the main agent remains the only writer. Hosts without
@@ -363,7 +367,9 @@ are installed automatically, and a historical permission is not a new authorizat
 
 Choose the Skill for the current question. Its links lead to optional details.
 For example, changing a mesh uses [run guidance](skills/aitp-memory/references/numerical-assets.md).
-Choosing a source tree uses [checkout guidance](skills/aitp-memory/references/source-checkouts.md).
+A numerical question can [identify its branch or tested commit](skills/aitp-memory/references/source-checkouts.md#connect-a-numerical-question-to-its-code)
+in Current work. The [development workflow](skills/aitp-memory/references/source-checkouts.md#choose-the-base-before-development)
+uses the project's agreement for base selection, integration and any fork push.
 A request to explain a reversal uses [research history](skills/aitp-memory/references/research-history.md).
 When the starting evidence is an [AI conversation](skills/aitp-human-learning/references/external-ai.md),
 check its claims before adopting them. Ordinary paper study needs none of these steps.

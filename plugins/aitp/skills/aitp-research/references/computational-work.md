@@ -37,7 +37,10 @@ builds, not that the method is correct.
 
 ## Develop a feature
 
-Before creating a branch or copying source, [check existing work](../../aitp-memory/references/source-checkouts.md).
+Before editing source, [check existing work](../../aitp-memory/references/source-checkouts.md)
+and [settle the base](../../aitp-memory/references/source-checkouts.md#choose-the-base-before-development).
+[Link the active code](../../aitp-memory/references/source-checkouts.md#connect-a-numerical-question-to-its-code)
+from the question that depends on it.
 A new run directory can use the same checkout and binary when only the inputs change.
 
 Specify the scientific behaviour the feature should have, choose a test that could expose
@@ -52,8 +55,8 @@ does not by itself reopen the choice.
 
 When changing code that others maintain, validate the intended change and that required
 existing behaviour is preserved. Prepare a minimal reproduction when useful, excluding
-private research material. Publish upstream or merge only within authorization already
-given; otherwise report the prepared change locally.
+private research material. [Integrate the tested change](../../aitp-memory/references/source-checkouts.md#integrate-a-tested-change)
+within the repository's agreed scope. Upstream publication requires its own authority.
 
 ## Debug a discrepancy
 

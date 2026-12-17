@@ -1,4 +1,4 @@
-# Shared knowledge: atoms, source readings, stories and authors
+# Shared knowledge for research and learning
 
 A shared collection holds understanding that more than one question can use. Its
 purpose is practical: a theoretical derivation, a reading or a study session should
@@ -14,7 +14,7 @@ One collection can hold several kinds of entry, connected by ordinary links:
 - **Atoms.** Each atom covers one concept, theorem, technique, worked example or
   reusable result. It gives the question the idea answers, the statement at its true
   strength, the smallest example that keeps the point, why it holds, where it stops, and
-  where to read it. Several stories and research topics can use one atom. Most of the
+  where to read it. Several learning and research topics can use one atom. Most of the
   guidance below concerns these.
 - **Source readings.** These cover a paper or lecture that the researcher uses or
   studies: a map of the source from a skeleton reading, and section notes for the parts
@@ -22,10 +22,9 @@ One collection can hold several kinds of entry, connected by ordinary links:
   equation, and a short verbatim phrase that finds the passage. It also says what each
   passage establishes, and who read it. A reading is a map to the source, not a
   replacement for it; see [keeping source readings usable](#keep-source-readings-usable).
-- **Stories.** A story is the main note of a learning topic, playing the role that
-  `research.md` plays for research. It is a chain of questions, each arising from the
-  previous answer, with short answers at their true strength and links into atoms and
-  readings. See [telling a learning topic as a story](#tell-a-learning-topic-as-a-story-of-questions).
+- **Learning notes.** When a learning topic already lives here, its main note
+  can [connect the questions](#connect-learning-questions) to the relevant
+  atoms and source readings.
 - **Author collections.** These are optional, for authors the researcher has chosen. They
   hold an index of the author's moves and a record of how the author organizes a paper,
   both pointing to source passages; see
@@ -43,9 +42,9 @@ Group its entries by area, and give each row:
 - the question it helps answer and the setting treated;
 - the atom or local explanation, if one exists;
 - where to read it in sources, with locators;
-- related moves, and the stories or topics that use it.
+- related moves, and the topics that use it.
 
-List each area's stories and source readings beside its rows. Link a source
+List each area's learning notes and source readings beside its rows. Link a source
 collection's own README for its full list of papers.
 
 A row is useful before any full explanation exists. A concept with a verified
@@ -201,7 +200,7 @@ its own main note.
 For a connected reading, find the existing paper, related concepts and actual
 uses before creating pages. Add a source-based atom only for a reusable
 explanation with its scope and provenance. Link a difficult derivation in a
-section note, and update a story only when the sequence of questions changes.
+section note. Update the learning note when its questions or answers change.
 Preserve human annotations and review status. A source reading alone cannot
 promote a research result. For graph maintenance, see
 [link choices and checks](zotero-obsidian.md#maintain-the-reading-graph).
@@ -252,7 +251,7 @@ external; a selected calculation does not make the surrounding section completel
 When full source coverage is requested, account for omitted prose, footnotes and figure
 arguments as well as equations. A compact source-to-note checklist can help a large
 build, but is not required for ordinary notes. Keep unfinished coverage visible in the
-map and story; do not infer the reader's progress from authored material.
+map and main note. Record the reader's progress only from direct evidence.
 
 How to read closely is in [learning from a source](../../aitp-writing/references/learning.md#read-a-source-closely).
 
@@ -263,28 +262,16 @@ series keeps readings findable. Its README lists the sources, the depth to which
 each was read, and the concepts each serves, so that the main index needs only
 one row per collection and the index rows that point into it.
 
-## Tell a learning topic as a story of questions
+## Connect learning questions
 
-A learning topic needs a main line as much as a research topic does. Its story is a
-developing explanation, not a course that retells the sources. It is a chain of questions,
-each arising from the difficulty the previous answer left. For each question, give a short
-answer at its true strength, what to read, and the key step. Link into atoms and section
-notes rather than copying them.
+Keep one main note for the learning topic, in its topic folder or its established
+home in the collection. A useful order follows the learner's questions, each
+arising from a difficulty in the previous answer. For each, give the supported
+answer and key step, link the relevant atoms and passages, and keep the
+researcher's own questions and unresolved points visible.
 
-Where two sources reach the same structure by different routes, show both and what
-each assumes. Keep in the story:
-- the researcher's own questions;
-- their status on each question;
-- the open questions.
-
-Revise the story as the reading progresses, as one revises `research.md`.
-
-A learning topic has one main note. Its story can be the topic folder's `research.md`
-written as a chain of questions, or a story kept in the shared collection; do not keep
-both. Whichever holds the main line links to the other material.
-
-The story follows the learner's logic, while source readings follow each source's own
-order. Link the two rather than cutting a source into questions.
+When sources take different routes, compare their assumptions. Preserve each
+source's order in its reading notes. Revise the main note as understanding changes.
 
 ## Give links a reason and read selectively
 
@@ -433,11 +420,9 @@ understand its whole argument and the relevant source.
 An index locates explanations, including disputed or superseded ones, without declaring
 them correct.
 
-A research topic needs no story of questions in the shared collection: its `research.md` is
-its main line, and it links into the shared atoms and readings it uses. It may keep a
-[story for the researcher](../../aitp-writing/references/story.md) beside `research.md`,
-which retells that main line without adding claims. Knowledge and Skills also have different uses. An
-atom explains what an object or result means and why it holds; a distilled Skill teaches
+A research topic links the premises it uses to shared atoms and readings.
+Its [stage outcomes and decisions](research-history.md) stay with its question.
+An atom explains what an object or result means and why it holds. A distilled Skill teaches
 a reusable procedure, through [aitp-distill](../../aitp-distill/SKILL.md). One piece of
 work can feed both, with each linked to the other. Neither is created automatically from
 every conversation.

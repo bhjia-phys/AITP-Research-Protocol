@@ -29,7 +29,7 @@ flowchart TD
     HL --> V["aitp-verify: check new, changed, or disputed consequential claims"]
     AR --> V
     AR -.->|"AITP caused avoidable work"| AM["aitp-improve: hand off a sanitized example if authorized"]
-    V -->|"Optional second read"| RD["aitp-reader subagent: independent claim or story check"]
+    V -->|"Optional second read"| RD["aitp-reader reviews a claim or research route"]
     RD --> W{"Timing and recovery: durable change?"}
     V --> W
 

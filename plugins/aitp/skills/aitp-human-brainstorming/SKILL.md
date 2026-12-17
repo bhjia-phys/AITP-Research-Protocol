@@ -62,9 +62,9 @@ the agreement and is reported at the close.
 | A consequential method choice: model, approximation, algorithm, convention or route | The options and their consequences, [as below](#make-the-question-answerable) |
 | A costly or irreversible action outside the current authorization, such as a campaign, cluster submission, installation, push or publication | Memory's [proposal](../aitp-memory/SKILL.md#close-the-task-visibly) with purpose, first action, cost and stopping condition |
 | A surprise that may change the question: sources that disagree after converting conventions, a failed check, an unexpected number | The evidence side by side, without a forced conclusion, while the investigation continues |
-| Choosing a result as a central claim of the topic's [story](../aitp-writing/references/story.md), a report or a manuscript | The proposed claim, its evidence and conditions, any outstanding objection, and what adopting it would change |
+| Choosing a central claim for a stage report or manuscript | The proposed claim, its evidence and conditions, any outstanding objection, and what adopting it would change |
 | Learning, when the researcher asks or is confused | An explanation; any account in their own words is optional and theirs to write |
-| Milestones: closing a branch, revising the story, a paper's novelty, venue or authorship | The changed section or the paper's argument |
+| Closing a branch, changing direction or deciding a paper's novelty, venue or authorship | The reason for the proposed change, its evidence and the affected argument |
 
 Record a result at the strength supported by its evidence, including while the
 researcher is deciding how to use it. Preserve that strength wherever the result

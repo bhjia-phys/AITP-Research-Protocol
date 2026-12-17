@@ -1,8 +1,8 @@
 # Keep parent questions and branch evidence consistent
 
 A topic often grows into a tree: a parent main note whose argument uses the answers
-of branch main notes, each with its own question and evidence. Keep each level
-telling its own part of the story, so that the parent stays readable as work grows.
+of branch main notes, each with its own question and evidence. Develop each answer
+at its own level so the parent stays readable as work grows.
 The root note is the top of every tree. Relationships, reachability and the propagation
 of changed meaning apply at every level, but the root's content follows its
 [own rule](../SKILL.md#the-backbone-at-each-level): implications for the larger questions, not each

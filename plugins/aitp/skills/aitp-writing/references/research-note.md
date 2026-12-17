@@ -53,7 +53,7 @@ link detailed evidence. A paused note explains what would justify resumption;
 a concluded note removes obsolete instructions without inventing next tasks.
 The same structure serves all these states, without a later format conversion; a paused
 thread's Current work entry states what would justify resuming it.
-For learning, see the [story of questions](../../aitp-memory/references/shared-knowledge.md#tell-a-learning-topic-as-a-story-of-questions).
+For learning, see how to [connect learning questions](../../aitp-memory/references/shared-knowledge.md#connect-learning-questions).
 The [journal sources](journal-templates.md) explain the optional outlines.
 
 For ordinary Markdown, use `$...$` for inline mathematics, including table cells,
@@ -164,10 +164,14 @@ continuation on separate lines, so that each entry scans in any renderer:
 - **Reduced-method accuracy** — active · 2026-03-04
   - **Now:** the tested reduction is faster but changes the target energy by 0.04, outside
     the 0.01 tolerance; the full method remains the reference.
+  - **Code** — `example/solver` · `fix/reduction` at `81d3a20` · [tested build](fixed-input-report.md#build)
   - **Next:** a less severe reduction under the same fixed-input control.
     [comparison](fixed-input-report.md#reduced-versus-reference) · [plan](plan/reduction/plan.md)
 ```
 
+Include the [code pointer](../../aitp-memory/references/source-checkouts.md#connect-a-numerical-question-to-its-code)
+only when the implementation matters. If the tested build differs from the
+development tip, label each by role. Keep the tested revision with its evidence.
 Run labels, archive inventories and criterion counts stay in the report that the entry links.
 Equivalent prose or a table is acceptable when it carries the same information.
 

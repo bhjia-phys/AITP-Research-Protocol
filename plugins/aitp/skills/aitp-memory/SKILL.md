@@ -102,8 +102,9 @@ Keep an opening with the question, scope, answer and decisive gap, then
 **Current work**, the scientific argument and any decisions or retained
 alternatives. Keep each thread's next action only in its owning note.
 For substantive writing use the [structure](../aitp-writing/references/research-note.md)
-and [starter](../aitp-writing/assets/research-topic.md). At milestones consider
-a [story](../aitp-writing/references/story.md). If the note exceeds its
+and [starter](../aitp-writing/assets/research-topic.md). Link [stage results
+and turning points](references/research-history.md) where they matter.
+If the note exceeds its
 [size budget](../aitp-writing/references/research-note.md#decide-what-stays-in-the-main-note),
 offer [consolidation](references/tidy.md#the-consolidation-pass).
 
@@ -121,7 +122,8 @@ A linked script runs only for its stated task.
 | Where a script, figure, input or output belongs | [Asset placement and links](references/local-assets.md) |
 | Checking a whole topic or moving multiple notes | [Checks and moves](references/checks-and-moves.md) |
 | A flagged note link, or the researcher says "tidy" | [Reply check](references/tidy.md) |
-| Choosing or resuming code checkouts, Git branches, worktrees or inventory | [Reuse a source checkout](references/source-checkouts.md) |
+| Starting, resuming or integrating code, comparing branches or choosing a checkout | [Source checkouts and Git workflow](references/source-checkouts.md) |
+| Recording which branch, commit or patch belongs to a numerical question | [Connect the question to its code](references/source-checkouts.md#connect-a-numerical-question-to-its-code) |
 | Placing builds, environments, tests, inputs or run outputs | [Numerical assets](references/numerical-assets.md) |
 | Another machine, Google Drive, backup, missing raw data, new heavy evidence or partial checkout | [When to check, fetch or store](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) and [evidence states](references/cloud-storage.md) |
 | Shared concepts, source readings or a pointer row for a result | [Shared knowledge](references/shared-knowledge.md) |
@@ -133,9 +135,9 @@ A linked script runs only for its stated task.
 | Handing work to another session or model, or parallel work | [Hand-offs and parallel work](references/handoffs.md) |
 | Handoff, material gaps after compaction, outside reliance on recent edits, or cross-session audit | [Independent process review](#independent-process-review) and [process review procedure](references/process-review.md) |
 | Asking the researcher and writing decisions | [Brainstorming's moments](../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed) and [request format](../aitp-human-brainstorming/SKILL.md#make-the-question-answerable) |
-| An independent reader check (claim, story, or Skill trial) | The [independent reader](../../agents/aitp-reader.md) |
+| An independent reader check (claim, route or Skill trial) | The [independent reader](../../agents/aitp-reader.md) |
 | Current status, connections or a bare "continue" | [Status and continuation](references/status-and-continuation.md) |
-| Why a research route changed or when to reopen it | [Research history](references/research-history.md) |
+| Stage outcomes, links to knowledge and code, past turns or a review of the current direction | [Directions, stage results and route reviews](references/research-history.md) |
 
 ## The backbone at each level
 
@@ -206,6 +208,9 @@ or repairs a material gap (never an automatic end-of-turn write):
 - **No durable change and no material defect:** reply without editing memory.
 - **Useful supporting detail, main account still accurate:** update the detailed note
   or artifact only.
+- **A deliverable selected for reuse** deserves a link from its existing
+  [stage account](references/research-history.md#keep-the-useful-result-of-a-stage)
+  even when the scientific conclusion is unchanged.
 - **First consequential result, changed conclusion, assumption, failed route or next
   decision:** revise affected main-note passages and owning Current work together and
   link supporting evidence (including provisional results).

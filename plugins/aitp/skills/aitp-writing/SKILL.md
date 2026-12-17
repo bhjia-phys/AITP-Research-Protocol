@@ -28,7 +28,7 @@ directly, apply that cycle and reuse context already recovered.
 | --- | --- |
 | Creating or substantially revising a Markdown note | [Markdown readability](references/markdown-readability.md) |
 | A research note or supporting note | [Main-note writing](references/research-note.md); [supporting notes](references/supporting-notes.md) |
-| A research topic's `story.md`, the short paper that tells the researcher the whole story | [The story](references/story.md) and its [starter](assets/research-story.md) |
+| A stage summary, selected deliverable or change of direction | [Retaining findings and decisions](../aitp-memory/references/research-history.md#keep-the-useful-result-of-a-stage) |
 | A construction, theorem or delicate derivation | [Formal theory](references/formal-theory.md) |
 | Data, algorithms or finite numerical tests | [Computational and mixed work](references/computational-and-mixed.md) |
 | A requested paper, TeX or PDF | [Manuscript handling](references/manuscripts.md), [journal templates](references/journal-templates.md) and the [JHEP starter](assets/jheppub-note-template.tex) |

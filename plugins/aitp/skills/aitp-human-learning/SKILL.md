@@ -110,13 +110,9 @@ independent reconstruction. Such trials diagnose an artifact; they do not demons
 human learner's mastery, speed or retention, and are not a default assessment workflow
 for ordinary conversation.
 
-A research topic's [story](../aitp-writing/references/story.md) is where the researcher meets
-the whole topic. Its learning path ends with three questions, and its optional "What I
-understand" section is the researcher's own account. Offer it after a milestone without
-requiring it. When it contains an error, add a marked correction beneath it and repair the
-explanation where the misunderstanding started; never rewrite the researcher's words. An
-[independent reader](../../agents/aitp-reader.md) in story mode tests whether the story
-alone answers those questions, which diagnoses the story, not the researcher.
+Keep the researcher's own account of what they understand in their words.
+If a correction is needed, mark it separately and repair the explanation at the
+point where the misunderstanding arose.
 
 When a persistent topic gains a useful explanation, corrected misconception or
 unresolved question, use memory and writing to keep it in its natural note.
@@ -128,9 +124,9 @@ reconstruction and a proposed research application distinct. Retention of a new 
 uses its source map or existing supporting note; link its implication where the main
 argument needs it, without inferring that the researcher has mastered the passage.
 
-The topic's main note, its `research.md` or a story in the shared collection, retains the
-connection to the broader question and the next unresolved inference, while substantial teaching derivations have linked
-supporting homes. Ordinary clarification may need no file write.
+The main note connects the broader question to the next unresolved inference.
+Link substantial teaching derivations from there. Ordinary clarification may
+need no file write.
 
 If learning reveals a consequential choice about the research goal or route,
 return to [aitp-human-brainstorming](../aitp-human-brainstorming/SKILL.md) for that

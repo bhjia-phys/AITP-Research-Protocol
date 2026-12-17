@@ -56,10 +56,9 @@ setting, a proposed route and a Current work entry for the first agreed or propo
 can be enough at this stage. Omit unused sections. Use the requested language and level
 of explanation.
 
-A learning topic follows the same rule of one main note. That note can be told as a
-[story of questions](shared-knowledge.md#tell-a-learning-topic-as-a-story-of-questions),
-either as the topic's `research.md` or as a story in the researcher's shared collection,
-but not both.
+A learning topic also has one main note. It can [connect the learner's
+questions](shared-knowledge.md#connect-learning-questions) in `research.md`
+or in its existing home in the shared collection.
 
 Let the scientific dependencies shape the note. In formal work, make the objects,
 conventions and missing argument explicit. In computational work, connect the
@@ -78,7 +77,7 @@ When there is no main note, discover questions from manuscripts, detailed notes,
 code and result reports. For broad recovery, cover each discovered branch and
 its corrections and useful failures; for a scoped request, stay within that scope.
 
-When organizing work that changed direction, [reconstruct the turn](research-history.md)
+When organizing work that changed direction, [reconstruct the turn](research-history.md#reconstruct-a-change-of-direction)
 and keep the reason and surviving result where they affect the argument.
 Use primary evidence to resolve stale summaries where possible. Distinguish an
 outdated draft from a later correction, and a tested small case from an unproved

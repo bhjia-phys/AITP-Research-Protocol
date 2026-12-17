@@ -40,8 +40,10 @@ and mark what is unknown.
 
 For connections, use the root note, the README and the links between main notes.
 
-When asked why a route changed or whether to revisit it, follow the
-[research history](research-history.md).
+For an earlier stage, follow the finding to its selected deliverable and
+supporting evidence. File dates alone cannot identify the version used.
+For a past decision, [recover the reason](research-history.md#reconstruct-a-change-of-direction).
+For advice on what to pursue, [review the route](research-history.md#review-the-route).
 
 ## Keep history and connections recoverable
 
