@@ -9,7 +9,7 @@ import subprocess
 
 SOURCE = Path(__file__).resolve().parents[1]
 PLUGIN = SOURCE / 'plugins' / 'aitp'
-SKILLS = {'aitp-memory', 'aitp-cloud-storage', 'aitp-verify', 'aitp-writing',
+SKILLS = {'aitp-initial', 'aitp-memory', 'aitp-cloud-storage', 'aitp-verify', 'aitp-writing',
           'aitp-research', 'aitp-distill', 'aitp-improve', 'aitp-human-learning', 'aitp-human-brainstorming'}
 
 

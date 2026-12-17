@@ -1,5 +1,8 @@
 # Research examples
 
+- [From a paper to two research questions](../skills/aitp-memory/references/zotero-obsidian.md)
+  follows a geometric bound into a reading and its applications. Zotero can
+  hold the source and Obsidian can display the links. Both are optional.
 - **[Worked Chern-mesh convergence example](worked-chern-mesh/README.md):** a
   self-contained, runnable two-band Qi–Wu–Zhang mini-workspace demonstrating the full
   AITP loop—root and topic `research.md`, retained failed route, supporting analytic

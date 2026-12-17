@@ -526,6 +526,34 @@ def note_links(path, topic):
         return None
 
 
+def paper_index_gap(path):
+    # A known paper map and an existing flat index are the only evidence
+    # available to a file hook. Never infer a missing library write here.
+    papers = os.path.dirname(path)
+    home = os.path.dirname(papers)
+    if os.path.basename(papers) != "papers" or os.path.basename(home) != "knowledge":
+        return None
+    index = os.path.join(home, "index.md")
+    if not local_note(path, home) or not local_note(index, home):
+        return None
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            front = fh.read(4096).split("---\n", 2)
+        if len(front) != 3 or front[0] or not re.search(r"(?m)^kind: *paper *$", front[1]):
+            return None
+        with open(index, encoding="utf-8-sig") as fh:
+            text = fh.read(256 * 1024 + 1)
+    except (OSError, UnicodeError):
+        return None
+    if len(text) > 256 * 1024 or "[[" in text:
+        return None
+    # Only check a collection that already lists individual maps directly.
+    targets = note_links(index, home)
+    if targets and path not in targets and any(os.path.dirname(t) == papers for t in targets):
+        return ("check new paper map against collection index", index, path)
+    return None
+
+
 def link_issues(edited, added):
     """Check local targets and, for explicit additions under notes/, bounded reachability."""
     from cloud_catalog import manifest_at, link_states
@@ -538,6 +566,10 @@ def link_issues(edited, added):
         path = os.path.abspath(path)
         if not path.lower().endswith(".md"):
             continue
+        if path in added:
+            gap = paper_index_gap(path)
+            if gap:
+                yield gap
         topic = find_topic(path)
         if not topic:
             continue

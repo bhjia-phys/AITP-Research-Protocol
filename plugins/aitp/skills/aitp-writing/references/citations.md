@@ -48,7 +48,13 @@ may restate a decisive equation with its own local number and link its derivatio
 
 Distinguish local equation numbers from source-paper numbers: write "Witten,
 Section 2.6, Eq. (2.28)" when citing that source, rather than an ambiguous "Eq. (2)".
-Give an identifiable title/author and DOI, arXiv or local PDF link. Preserve the
+Give an identifiable title/author and DOI, arXiv or local PDF link. When Zotero
+Desktop serves as the persistent literature vault
+([Zotero workflow](../../aitp-research/references/literature.md#export-citations-and-audit-bibliographies)),
+topic literature tables and source readings may also record the Zotero `itemKey`
+(for local attachment lookup via `children` / `file-url`) alongside the exported
+`bibtexKey` (used in `references.bib` and `\cite{...}`), keeping those two keys
+distinct. Preserve the
 version or page convention when it affects the locator. A source reading says
 which passages were inspected and separates source claims from the researcher's
 derivation. Do not claim full-paper understanding from abstract inspection.

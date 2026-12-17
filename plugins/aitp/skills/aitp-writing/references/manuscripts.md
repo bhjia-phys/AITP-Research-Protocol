@@ -85,11 +85,18 @@ Choose sections for the actual argument. Do not automatically insert a theorem,
 an IMRAD structure, a notation inventory or a long overview. Do not invent
 author information, affiliations, email addresses or publication identifiers.
 Use inspected primary sources for technical attributions and verify new
-bibliographic metadata before treating it as complete. Cite the original sources for
+bibliographic metadata before treating it as complete. When Zotero Desktop or
+INSPIRE tools are available, populate and synchronize the manuscript's `.bib`
+file through the [multi-plugin citation workflow](../../aitp-research/references/literature.md#export-citations-and-audit-bibliographies)
+(`zotero` `cite` / `export-bibtex` / `sync-bib`, paired with `inspirehep`
+`get_bibtex` when `JHEP.bst`-compatible `eprint` and `doi` fields are needed)
+rather than hand-typing entries from memory. Cite the original sources for
 the methods a calculation uses; the field's
 [domain methods](../../aitp-research/SKILL.md#domain-methods) list standard ones. Before
 sharing, check numbers, derivations and references with
-[aitp-verify](../../aitp-verify/SKILL.md).
+[aitp-verify](../../aitp-verify/SKILL.md), and run `citation-checker` +
+`citation-check-viewer` when an automated metadata and claim-entailment audit is
+warranted.
 
 When PDF output is requested, use the project's build command and engine.
 Compile in a way that preserves prior deliverables; rerun bibliography and

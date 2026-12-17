@@ -30,9 +30,11 @@ works in all three modes. Keep the files and their links in place.
 
 | Need | Skill or directory |
 | --- | --- |
+| First use | [aitp-initial](skills/aitp-initial/SKILL.md) establishes missing workspace preferences once. Later work uses the saved choices. See the optional [Obsidian setup](skills/aitp-initial/references/obsidian-codex.md) for ZotLit and Codex via Claudian. |
 | Core research | [Memory](skills/aitp-memory/SKILL.md), [research](skills/aitp-research/SKILL.md), [verification](skills/aitp-verify/SKILL.md), [writing](skills/aitp-writing/SKILL.md) and [distillation](skills/aitp-distill/SKILL.md) |
 | Human interaction | [Brainstorming](skills/aitp-human-brainstorming/SKILL.md) and [learning](skills/aitp-human-learning/SKILL.md) |
 | AITP maintenance | [Improving AITP during use](skills/aitp-improve/SKILL.md) with a separate session where authorized |
+| Papers and connected notes | [An optional Zotero and Obsidian workflow](skills/aitp-memory/references/zotero-obsidian.md) for a paper, its derivation and its uses across topics |
 | Collaboration | The optional host adapters above. Keep one owner for each edit. |
 | Storage | [Backups, selective recovery and shared checkpoints](skills/aitp-cloud-storage/SKILL.md) when needed |
 | Domain methods | [Method library](skills/aitp-research/references/method-library.md) under `skills/aitp-research/methods/` |
@@ -111,6 +113,8 @@ covers model capability, live review and how the lead changes course.
   and [open quantum systems](skills/aitp-research/methods/open-quantum-systems/README.md).
   The focused [aitp-literature](skills/aitp-research/methods/literature/aitp-literature/SKILL.md)
   Skill finds and checks primary sources for a defined physics question.
+  Before detailed discussion it verifies agreed filing, updates linked
+  readings where requested and identifies gaps in either step.
 - [aitp-verify](skills/aitp-verify/SKILL.md) checks a consequential claim, number,
   reference or document before it is relied on, and assesses another model's review.
 - [aitp-writing](skills/aitp-writing/SKILL.md) develops research notes and, when requested,

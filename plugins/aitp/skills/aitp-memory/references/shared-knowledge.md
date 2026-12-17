@@ -193,6 +193,19 @@ independent reuse.
 
 ## Keep source readings usable
 
+For a library or graph the researcher already uses, see the
+[Zotero and Obsidian example](zotero-obsidian.md). A second topic using the
+same passage links to the existing reading and explains the inference in
+its own main note.
+
+For a connected reading, find the existing paper, related concepts and actual
+uses before creating pages. Add a source-based atom only for a reusable
+explanation with its scope and provenance. Link a difficult derivation in a
+section note, and update a story only when the sequence of questions changes.
+Preserve human annotations and review status. A source reading alone cannot
+promote a research result. For graph maintenance, see
+[link choices and checks](zotero-obsidian.md#maintain-the-reading-graph).
+
 A reading of a paper or lecture is valuable when another session can go straight
 from it to the passage and know what that passage does. It records:
 - the version read;

@@ -21,6 +21,7 @@ Local until explicitly resumed.
 
 | Part | What it does |
 | --- | --- |
+| [First use](plugins/aitp/skills/aitp-initial/SKILL.md) | Choose a library and reading workflow. Reuse established language, writing, computing, storage and review preferences. The workspace remembers the answer. |
 | [Memory](plugins/aitp/skills/aitp-memory/SKILL.md) | The single entry and its research cycle. It keeps the research backbone: a root `research.md` with directions, connections, seeds and standing agreements, and topic and branch notes. It recovers context, places outcomes so that they stay reachable, and closes each task with what is supported and what it warrants next. |
 | Research skills | [aitp-research](plugins/aitp/skills/aitp-research/SKILL.md) guides physical reasoning, synthesis across sources, literature, calculations, code, debugging and benchmarks; [aitp-verify](plugins/aitp/skills/aitp-verify/SKILL.md) checks consequential claims and other models' reviews; [aitp-writing](plugins/aitp/skills/aitp-writing/SKILL.md) develops explanations and manuscripts for formal, computational and mixed work. |
 | [Method distillation](plugins/aitp/skills/aitp-distill/SKILL.md) | Extract a demonstrated reusable procedure directly into a Skill; test and improve it through use. |
@@ -183,14 +184,14 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.6`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.8`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
 | --- | --- | --- |
-| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 11 top-level Skills and 5 nested methods |
-| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 10 top-level Skills by default and the same nested methods |
-| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 9 top-level Skills and nested methods, without desktop adapters or hooks |
+| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 12 top-level Skills and 5 nested methods |
+| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 11 top-level Skills by default and the same nested methods |
+| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 10 top-level Skills and nested methods, without desktop adapters or hooks |
 
 The [LibRPA method](plugins/aitp/skills/aitp-research/methods/librpa/README.md)
 covers code review, QSGW and cRPA setup with Oh My LibRPA, and retrieving
@@ -307,6 +308,13 @@ may live outside individual topics. It holds:
 - source readings: a paper map plus section notes;
 - stories for learning topics;
 - optional author collections.
+
+The [Zotero and Obsidian example](plugins/aitp/skills/aitp-memory/references/zotero-obsidian.md)
+follows one equation from a paper to two research questions. It works with
+plain Markdown, either app, or both. The same links can drive a workspace graph.
+The optional [Obsidian setup guide](plugins/aitp/skills/aitp-initial/references/obsidian-codex.md)
+shows how to open a Zotero PDF with ZotLit, ask Codex a question through
+Claudian and check that AITP is available in the sidebar.
 
 One index lists these by area. At the start of a theoretical derivation, a conceptual
 question, or a reading or study task, read that index once and open the entries the task

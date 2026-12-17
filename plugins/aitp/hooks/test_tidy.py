@@ -44,6 +44,16 @@ with tempfile.TemporaryDirectory() as tmp:
     write(os.path.join(topic, "notes", "old.md"), mtime=old)
     write(os.path.join(other, "research.md"), "# Other\n", old)
     outside = os.path.join(tmp, "elsewhere"); os.makedirs(outside)
+    book = os.path.join(tmp, "knowledge", "papers", "new.md")
+    index = os.path.join(tmp, "knowledge", "index.md")
+    write(book, "---\nkind: paper\n---\n# New\n")
+    write(index, "[Old](papers/old.md)\n")
+    expect(bool(list(tidy.link_issues([book], [book]))), "new map missing from flat paper index")
+    expect(not list(tidy.link_issues([book], [])), "existing readings do not trigger setup or reindex")
+    write(index, "[New](papers/new.md)\n")
+    expect(not list(tidy.link_issues([book], [book])), "indexed paper is quiet")
+    write(index, "[Old](papers/old.md) [[papers/new|New]]\n")
+    expect(not list(tidy.link_issues([book], [book])), "skip uncertain Wiki index coverage")
     ev = {"session_id": "s1", "cwd": os.path.join(topic, "notes")}
 
     code, out = run(home, ["--turn-start"], ev)

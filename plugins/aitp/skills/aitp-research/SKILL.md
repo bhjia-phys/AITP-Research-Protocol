@@ -187,8 +187,9 @@ the proposed entry.
 Routine coding, job handling and plotting do not trigger this. Their normal
 research-memory and source checks still apply.
 
-When the task reads a paper or lecture, start from its reading in the collection
-if one exists. When the session establishes something new, leave the reading improved:
+For substantive paper use, apply the [reading agreement](references/literature.md#apply-the-reading-agreement)
+once through the lead, including sources that settle an inference when covered.
+Start from the existing paper or lecture note. For agreed updates, leave the reading improved:
 locators checked, what the passage establishes, and the index rows it serves. For close reading, use
 [learning from a source](../aitp-writing/references/learning.md#read-a-source-closely).
 Check for an existing atom before creating one. Read-only reuse needs no update.

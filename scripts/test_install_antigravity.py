@@ -78,9 +78,17 @@ class InstallAntigravityTests(unittest.TestCase):
                 with open(os.path.join(memory, "SKILL.md"), encoding="utf-8") as fh:
                     entry = fh.read()
                 self.assertIn("references/workspace-modes.md", entry)
-                improve = "../aitp-improve/SKILL.md"
-                self.assertIn(improve, entry)
-                self.assertTrue(os.path.isfile(os.path.join(memory, improve)))
+                for skill in ("aitp-improve", "aitp-initial"):
+                    link = f"../{skill}/SKILL.md"
+                    self.assertIn(link, entry)
+                    self.assertTrue(os.path.isfile(os.path.join(memory, link)))
+                initial = os.path.join(root, "skills", "aitp-initial")
+                setup = "references/obsidian-codex.md"
+                with open(os.path.join(initial, "SKILL.md"), encoding="utf-8") as fh:
+                    self.assertIn(f"]({setup})", fh.read())
+                self.assertTrue(os.path.isfile(os.path.join(initial, setup)))
+                with open(os.path.join(root, "hooks", "session-start.txt"), encoding="utf-8") as fh:
+                    self.assertNotIn("aitp-initial", fh.read())
                 guide = os.path.join(memory, "references", "workspace-modes.md")
                 with open(guide, encoding="utf-8") as fh:
                     modes = fh.read()

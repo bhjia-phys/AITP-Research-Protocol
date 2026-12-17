@@ -19,6 +19,7 @@ research folder; what it produces lands as memory's
 | --- | --- |
 | Explaining, deriving or teaching in writing | [Learning from sources](../aitp-writing/references/learning.md) |
 | Studying a paper or lecture in depth | [Close reading](../aitp-writing/references/learning.md#read-a-source-closely), starting from its reading in the [shared collection](../aitp-memory/references/shared-knowledge.md#keep-source-readings-usable) |
+| Following a highlight into a derivation or exploring linked reading notes | [Zotero and Obsidian example](../aitp-memory/references/zotero-obsidian.md) when either tool is in use |
 | Several papers that must be combined into one understanding | Research's [synthesis across sources](../aitp-research/references/literature.md#synthesize-several-sources) |
 | A concept the researcher's collection may cover | The shared knowledge index, once, and the entries it names |
 | Learning a field's methods | Its [domain methods](../aitp-research/SKILL.md#domain-methods) |
@@ -92,7 +93,12 @@ Recover the actual question, known prerequisites and requested outcome from the
 conversation and relevant notes. When the researcher keeps a shared knowledge
 collection, read its index once and use the entries for the concepts and sources
 being studied. When studying a paper or lecture, start from its reading there if
-one exists. Record what the session establishes in that reading, with checked
+one exists. Follow the [reading agreement](../aitp-research/references/literature.md#apply-the-reading-agreement)
+before detailed discussion. Check the selected sources, verify agreed
+filing and then update the linked notes. Reuse completed work. Flag gaps
+and continue from available evidence. Start with the relevant passage and
+its bearing on the question. In an authorized reading update preserve the
+researcher's questions and separate any added reconstruction, with checked
 locators and with the researcher's own corrections marked as theirs; see
 [shared knowledge](../aitp-memory/references/shared-knowledge.md#keep-source-readings-usable).
 For in-depth study of a source, follow [close reading](../aitp-writing/references/learning.md#read-a-source-closely):

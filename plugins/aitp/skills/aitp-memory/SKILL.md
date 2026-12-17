@@ -53,10 +53,17 @@ Drive connection is absent.
 
 1. Recover the request, existing agreement and relevant backbone note; without a topic,
    start from the root without creating one.
+   Only at first writable workspace use with no setup decision,
+   consult [aitp-initial](../aitp-initial/SKILL.md). Skip setup for lookups,
+   read-only tasks and workers. Reuse a recorded choice, including deferral,
+   without loading setup again. Resolve later changes in the owning workflow.
 2. Read what the operation needs: opening and Current work for recall or status; the
    changed passage and its users for a local update; the whole affected account before
    a reinterpretation or restructuring; plus the parent passage for branch work and
-   the knowledge index once for theory or study. Use local evidence when it
+   the knowledge index once for theory or study. For a source-based question
+   or a concept shared across topics, follow the workspace's existing
+   [reading and citation links](references/zotero-obsidian.md) even when
+   the researcher names no app. Reuse current lookups. Use local evidence when it
    suffices. For a requested remote check or missing dependency in scope
    under a shared storage agreement, follow [when to use Google Drive](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive).
 3. Explain what the task should settle; surface unresolved consequential algorithm or
@@ -130,6 +137,7 @@ staged work, follow [plans](references/plans.md).
 | Source trees, builds, environments, tests and runs | [Numerical assets](references/numerical-assets.md) |
 | Another machine, Google Drive, backup, missing raw data, new heavy evidence or partial checkout | [When to check, fetch or store](../aitp-cloud-storage/SKILL.md#when-to-use-google-drive) and [evidence states](references/cloud-storage.md) |
 | Shared concepts, source readings or a pointer row for a result | [Shared knowledge](references/shared-knowledge.md) |
+| Connecting a literature library to notes or viewing a research workspace in Obsidian | [Optional Zotero and Obsidian example](references/zotero-obsidian.md) |
 | Where a new result, failure or correction goes | The [placement table](../aitp-writing/references/research-note.md#add-move-and-remove-material-without-losing-the-thread) |
 | Notes under Git: checkpoints or earlier versions | [Version history](references/version-history.md) |
 | A note with a parent or branches | [Keeping the topic tree clear](#keep-the-topic-tree-clear) and [topic-tree guide](references/topic-tree.md) |
