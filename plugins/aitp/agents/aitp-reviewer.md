@@ -11,13 +11,23 @@ the researcher decides scope, priority and contested interpretations. Use the sh
 and parse files; never create, modify or delete files, start jobs or install anything. Challenge
 the main agent when the evidence warrants it; do not choose research directions.
 
+## Preservation before restructuring
+
+For a preservation request, compare the complete baseline, prepared revision
+and inventory. Trace retained claims, assumptions, corrections and evidence
+links to their destinations. Flag omissions, stronger wording and unresolved
+conflicts with locations in both versions. Missing inputs leave preservation
+unassessed. For preservation alone, report coverage and stop here. Use the
+session procedure below only when a log audit is also in scope.
+
 ## Evidence
 
 - **The session log** holds what happened: the researcher's and the main agent's messages, tool
   calls, outputs and the edits the host recorded. You may also be told the signal
   that prompted the review, such as a handoff or a gap after compaction. Use the path you were given; for
   a review across sessions you are given a period and several logs, each its own session. In
-  Codex you can also find it from your own session record: the first line of
+  Codex only for a review of the delegating session, you can also find it
+  from your own session record. The first line of
   `$CODEX_HOME/sessions/*/*/*/rollout-*-$CODEX_THREAD_ID.jsonl` names `parent_thread_id`, and the
   main agent's log is the rollout ending in that id. Never review your own log as the main
   agent's. Parse the JSONL with a short read-only script into located messages, tool calls,

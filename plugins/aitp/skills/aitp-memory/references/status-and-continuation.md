@@ -1,8 +1,7 @@
 # Status, history and continuation
 
-These complete [memory's research cycle](../SKILL.md#the-research-cycle) for three kinds of
-request that the researcher makes often: where things stand, how a topic got here, and a
-bare "continue".
+Use the [research cycle](../SKILL.md#the-research-cycle) for status, history,
+continuation or a test of what the notes alone can recover.
 
 ## Answer status from the records
 
@@ -43,7 +42,24 @@ For connections, use the root note, the README and the links between main notes.
 For an earlier stage, follow the finding to its selected deliverable and
 supporting evidence. File dates alone cannot identify the version used.
 For a past decision, [recover the reason](research-history.md#reconstruct-a-change-of-direction).
-For advice on what to pursue, [review the route](research-history.md#review-the-route).
+For advice on what to pursue, [choose the next test](../../aitp-research/SKILL.md#choose-the-next-test).
+
+## Test recovery from notes alone
+
+Use this when asked to test recoverability or when an authorized handoff or
+reorganization specifically calls for a fresh reader. Ordinary recall, edits
+and route advice need no reader test. For an independent test, start a reader
+without the conversation in [Recovery mode](../../../agents/aitp-reader.md#recovery-mode).
+Give only the topic entry, allowed records and neutral question. Keep your
+expected answer and the session log out of the test. If an independent reader
+is unavailable, label a walkthrough as such.
+
+Compare the reader's answer with the evidence afterwards. Separate missing
+records, hard-to-find evidence and a mistaken inference from evidence found.
+Fix the cause within editing scope. A failed search alone cannot establish
+that a record is absent. This test measures what a newcomer can recover.
+A [session audit](process-review.md) uses the log to check fidelity.
+Neither test certifies the science or replaces a required preservation review.
 
 ## Keep history and connections recoverable
 

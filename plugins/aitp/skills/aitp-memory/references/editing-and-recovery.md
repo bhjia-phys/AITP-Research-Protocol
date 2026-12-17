@@ -4,19 +4,11 @@ Detailed procedures supporting [aitp-memory](../SKILL.md). Open the relevant sec
 when a task requires whole-note recovery, on-use repair, substantial integration,
 evidence-route checks, or handoff preparation.
 
-## Entry details: Atlas context, host objects and side investigations
+## Entry details: host objects and side investigations
 
-- **Atlas context (DSH reading view):** A message opening with an
-  `Atlas context (what I am looking at)` block names the topic's main note and what
-  the researcher has open (a document, section, page or quoted passage) by absolute
-  path. Treat that note as located and the passage as the object of the request:
-  recover what the request needs from the note, answer in the conversation, and place
-  durable outcomes as [discussion outcomes](../SKILL.md#where-discussion-outcomes-land)
-  describes, saying where they went. The block only points: it is not the note's
-  content and authorizes nothing beyond the request. Atlas keeps a copy of the notes
-  in a discussion's scope and shows each edit by section to keep or revert: make each
-  edit where the change belongs, complete enough to read on its own, and say in the
-  reply what changed and why.
+- **Selected passage.** When the researcher names a note, section or page,
+  start there and check the surrounding argument as needed. A selection locates
+  the question. The request determines the scope of any edits.
 - **Host goals and task state:** Connect the user's request to the recovered account
   and state briefly what this session should resolve or produce and what would settle
   it. A historical next step is context, not a substitute for today's request. No

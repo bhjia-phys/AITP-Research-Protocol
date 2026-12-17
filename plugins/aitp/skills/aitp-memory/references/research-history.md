@@ -41,8 +41,8 @@ revision, relevant local changes and entry point there when known. The README
 can map a shared checkout once. Its current revision cannot fill a historical gap.
 
 After a move, follow the affected links in both directions where present. After
-a correction to a premise or implementation, trace which results actually used
-it. Qualify affected claims and index entries, link the correction and state
+a correction to a premise or implementation, [trace the affected conclusions](topic-tree.md#trace-a-changed-claim).
+Qualify affected claims and index entries, link the correction and state
 what needs rechecking. Preserve what the original run produced. Repair only
 within scope and report inaccessible dependencies or unknown versions.
 
@@ -53,6 +53,12 @@ next substantial step, retrace only the turns that matter. Start with the
 agreed goal, what each relevant stage established and why the next step
 was chosen. Check the strongest objection against the decisive source,
 derivation or run. Flag missing support and conflicts with the summary.
+
+A chain of successful auxiliary tasks can change the observable, the model
+or the standard of success. Compare today's endpoint directly with the agreed
+goal. If they differ, name the argument connecting them or flag the missing
+link. A useful independent question can stay a proposal. Bring a material
+change of objective to the researcher before adopting it.
 
 1. If this route succeeded perfectly, which part of the goal would it settle?
    Identify the first unsupported inference or changed assumption.

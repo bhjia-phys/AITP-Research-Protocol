@@ -62,8 +62,6 @@ without desktop hooks or a global plugin. See [installation](#use-and-installati
 
 Claude Code, DeepSeek Harness and Hakimi integrations are on hold. Their
 existing manifests and older documentation remain available for reference.
-[AITP Atlas](https://github.com/bhjia-phys/aitp-atlas) is a separate workbench
-that reads the same research notes.
 
 ## A topic is a living research note
 
@@ -190,7 +188,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.12`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.13`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |

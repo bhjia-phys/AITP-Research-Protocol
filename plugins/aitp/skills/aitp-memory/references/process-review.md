@@ -4,8 +4,9 @@ Detailed invocation and follow-through rules for
 [independent process review](../SKILL.md#independent-process-review) using the
 read-only [AITP reviewer](../../../agents/aitp-reviewer.md).
 
-Review the record from the session log and files independently of the
-lead's summary. Check completeness, soundness, preservation and coherence.
+For session audits, compare the target log with the files independently of
+the lead's summary. For a proposed restructuring alone, compare both versions
+against the inventory as described [below](#launching-the-reviewer-by-host).
 
 | Signal | Why the record must be faithful now |
 | --- | --- |
@@ -22,23 +23,32 @@ lead's summary. Check completeness, soundness, preservation and coherence.
 - Use the full available interval when prior coverage cannot be established or the
   researcher requests it.
 - Skip routine steps and ordinary status answers unless the requested review includes
-  them. Read-only work is not exempt, but a "do not edit" instruction turns the
-  corrections into a report.
+  them. Read-only work can be reviewed. A request to check or assess alone
+  calls for a report. Only apply repairs within an existing editing mandate.
 - A host reminder or an orchestrating agent may raise the same signals; the review
   does not depend on who starts it.
 
 ## Launching the reviewer by host
 
 Start the reviewer without the conversation, instruct it to follow
-[aitp-reviewer.md](../../../agents/aitp-reviewer.md), and pass **only** the absolute
-path of the session log and the signal that prompted the review — no author summary
-and no manual interval, since it finds its own scope in the log:
+[aitp-reviewer.md](../../../agents/aitp-reviewer.md) and omit the author's verdict.
+For a session audit, pass the absolute target log path and the review signal.
+The reviewer determines coverage within that log. For a named session,
+match its identifier. For a previous session, find the preceding relevant
+conversation by time and research scope, excluding the current thread and
+its workers. If ambiguous, report the candidates and clarify before reviewing.
+Use the current thread identifier only for a review of the current session.
 
 - **Google Antigravity:** Invoke the `aitp-reviewer` subagent directly and pass
   `<appDataDir>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`
   (noting `transcript_full.jsonl` alongside it when `truncated_fields` is present).
 - **Codex:** Start a subagent with `fork_turns="none"` and pass
-  `$CODEX_HOME/sessions/*/*/*/rollout-*-$CODEX_THREAD_ID.jsonl`.
+  the resolved path matching `$CODEX_HOME/sessions/*/*/*/rollout-*-<target-id>.jsonl`.
+
+For a [preservation review](../../aitp-writing/references/research-note.md#add-move-and-remove-material-without-losing-the-thread)
+before restructuring, supply paths to the complete baseline, prepared revision
+and inventory. This comparison can run without a log. If both reviews apply,
+provide both sets of evidence and report their coverage separately.
 
 Only independent work continues meanwhile. For a solo-only or unavailable review,
 hand off the evidence and name the uncovered scope; identify any checks performed by
@@ -65,7 +75,8 @@ process.
 
 Assess the reviewer's findings as
 [aitp-verify](../../aitp-verify/SKILL.md#assess-another-models-review) describes and
-apply the valid ones yourself as the only writer:
+report findings for an assessment alone. When revision is authorized, the
+lead applies the valid findings as the only writer:
 
 1. Reread the affected passage in context.
 2. Revise the owner once and any uses whose meaning changed (replace or qualify

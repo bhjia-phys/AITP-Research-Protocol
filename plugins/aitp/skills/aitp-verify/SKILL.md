@@ -1,6 +1,6 @@
 ---
 name: aitp-verify
-description: Check research claims, results, numbers, references and documents, or assess another model's review. Use before a new, changed or disputed consequential claim enters a decision, a main note's opening or a manuscript, or when asked to check, review or audit. Reuse applicable checks for unchanged claims; routine wording edits do not require scientific revalidation.
+description: Check whether evidence supports a scientific claim or physical identification, verify results, numbers, references and documents, or assess another model's review. Use before a new, changed or disputed consequential claim enters a decision, a main note's opening or a manuscript, or when asked to check, review or audit. Reuse applicable checks for unchanged claims; routine wording edits do not require scientific revalidation.
 ---
 
 # Check work before it is relied on
@@ -34,6 +34,7 @@ opened directly, apply the cycle and reuse context already recovered.
 
 | When the task involves | Read |
 | --- | --- |
+| A model, observable or calculation used to justify a broader conclusion | [Check the inference](#check-the-inference) |
 | A derivation or formula | The checks below, and the field's [domain methods](../aitp-research/SKILL.md#domain-methods) for its conventions |
 | Numbers in a note, table, figure or paper | Their raw outputs and run reports, located through [memory](../aitp-memory/SKILL.md) |
 | A numerical result, a benchmark or a code change | [Computational work](../aitp-research/references/computational-work.md) |
@@ -41,6 +42,24 @@ opened directly, apply the cycle and reuse context already recovered.
 | A research note being reviewed or prepared for sharing | The checks relevant to its claims below; sharing alone does not request a manuscript or PDF |
 | A requested paper draft, manuscript revision or TeX/PDF deliverable | [Manuscript handling](../aitp-writing/references/manuscripts.md) |
 | Reviewing a manuscript's science and argument | [Manuscript review](#review-a-manuscript) |
+
+## Check the inference
+
+When the claim goes beyond the object derived or measured, name both objects
+with their backgrounds, normalization, regime and limits as relevant. Locate
+the step connecting them. Is it a definition, a proved relation, a controlled
+approximation, a hypothesis or an analogy? Check its conditions at this use.
+
+Look for a case where the calculation stays correct and the conclusion fails.
+For example, two models can have the same excitation energies and different
+matrix elements. Agreement of spectra alone leaves a response undetermined.
+If a proposed check assumes the target or fits a free factor to it, identify
+that dependence and seek an independent prediction.
+
+Report what follows, what remains conditional and what evidence could close
+the gap. If this changes a premise, [trace affected uses](../aitp-memory/references/topic-tree.md#trace-a-changed-claim)
+within scope. For a question about validity, stop with the verdict unless the
+researcher also wants a new route or further work.
 
 ## Check a derivation
 
@@ -174,19 +193,14 @@ also commission a cross-model independent claim check or adversarial review via
 execution (`-s read-only --ephemeral`, preferring `-p aitp-theory` when configured); give it
 only the claim, conventions and premises when independence is required.
 
-For research notes, the [AITP reviewer](../../agents/aitp-reviewer.md) is a read-only
-second reader that checks whether the record is faithful to the work: complete, sound,
-preserved and coherent, judged from the session log and the files. Memory's
-[process review](../aitp-memory/SKILL.md#independent-process-review) says when to use it
-during research. It is required before applying any substantial restructuring or migration
-of a main note, with the baseline copies as the prior record. Where the host does not
-provide it as a subagent, as in Codex, start a subagent without the conversation, or a
-separate session, with read access only, its instructions and the session log, and without
-your own summary of the work. Antigravity desktop adapts the reviewer tools on install. If no
-independent review is available for a restructuring, report that gate as pending.
+For research records, follow [memory's review procedure](../aitp-memory/references/process-review.md#launching-the-reviewer-by-host)
+for the [AITP reviewer](../../agents/aitp-reviewer.md). Audit a session against its
+log. Before applying a substantial main-note restructuring or migration, require
+independent preservation review of the baseline, prepared version and inventory.
+That comparison alone needs no session log. If unavailable, report it as pending.
 
-Give the reader only the document and its sources, and keep your own expectations out of
-the prompt. Record honestly how independent the read was: which model read it, whether it
+For a document review, give the reader only the document and its sources.
+Keep your own expectations out of the prompt. Record honestly how independent the read was: which model read it, whether it
 could see other files, and whether it shared the author's model. A re-read inside the same
 session is not an independent read. For a second round, supply the earlier findings and
 the response, and ask the reviewer to re-derive the core formulas and check each claimed fix.

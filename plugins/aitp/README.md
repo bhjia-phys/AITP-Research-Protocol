@@ -104,13 +104,17 @@ covers model capability, live review and how the lead changes course.
 
 - [aitp-memory](skills/aitp-memory/SKILL.md) is the single entry for research work and
   substantive physics discussions. It opens with the
-  [six-line research cycle](skills/aitp-memory/SKILL.md#the-research-cycle). In summary:
+  [research cycle](skills/aitp-memory/SKILL.md#the-research-cycle). In summary:
   recover the request and agreement; read what the operation needs, and the whole affected
   account before a reinterpretation or restructuring; explain
   what the task should settle; do the work and check consequential claims; retain outcomes
   in their homes and repair affected uses; close with the supported answer and the
   warranted next move. It also keeps the root, topic trees, seeds and plans, answers
-  status questions and resumes on "continue".
+  status questions and resumes on "continue". To test whether a newcomer can
+  recover the work from notes alone, use the [recovery test](skills/aitp-memory/references/status-and-continuation.md#test-recovery-from-notes-alone).
+  Use [route review](skills/aitp-memory/references/research-history.md#review-the-route)
+  for advice on a proposed direction and [inference checks](skills/aitp-verify/SKILL.md#check-the-inference)
+  for whether the result supports a claim.
 - [aitp-research](skills/aitp-research/SKILL.md) guides investigation: derivations,
   synthesis across sources, discriminating calculations, implementation, debugging,
   benchmark suites and literature, with domain methods for GW/LibRPA, quantum chaos

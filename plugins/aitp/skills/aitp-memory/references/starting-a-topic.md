@@ -79,6 +79,7 @@ its corrections and useful failures; for a scoped request, stay within that scop
 
 When organizing work that changed direction, [reconstruct the turn](research-history.md#reconstruct-a-change-of-direction)
 and keep the reason and surviving result where they affect the argument.
+If the change invalidated a premise, [check what depended on it](topic-tree.md#trace-a-changed-claim).
 Use primary evidence to resolve stale summaries where possible. Distinguish an
 outdated draft from a later correction, and a tested small case from an unproved
 general claim. If conflicting versions cannot be reconciled, expose the conflict

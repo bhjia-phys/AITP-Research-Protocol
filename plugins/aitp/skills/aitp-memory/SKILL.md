@@ -1,6 +1,6 @@
 ---
 name: aitp-memory
-description: Recover research context and agreements from research.md, answer status questions, resume authorized work and keep results linked to their evidence. Start here for AITP research and substantive physics discussions.
+description: Recover or organize an existing research topic, trace decisions, test whether a new reader can resume from the notes, answer status questions and resume authorized work. Start here for AITP research and substantive physics discussions.
 ---
 
 # The research backbone and the research cycle
@@ -31,8 +31,17 @@ session.
 
 ## The research cycle
 
-Start research work and substantive physics discussions here; a skill opened directly
-applies the same cycle. Within an ongoing task, reuse the context already recovered.
+Recover context once. Choose the next operation by what the researcher wants
+to know. A Skill opened directly joins this cycle at the relevant step.
+
+- “Where did we stop?” or “Why did we change course?” Use the [records](references/status-and-continuation.md)
+  and stop there for recall alone. “Continue” resumes the agreed task.
+- “What should we try?” [Research](../aitp-research/SKILL.md#choose-the-next-test)
+  compares options. “Does this result establish the claim?” [Verify](../aitp-verify/SKILL.md#check-the-inference)
+  checks the inference. Neither question by itself starts a new investigation.
+- For an authorized reorganization, [recover the existing topic](references/starting-a-topic.md#an-existing-topic)
+  before [writing](../aitp-writing/references/research-note.md). For a mixed
+  request, pass the findings forward without restarting this cycle.
 
 Use the existing research folder by default (**Local**). No Git, manifest,
 cloud account or backup prompt is required. Follow an agreed **Hybrid**
@@ -118,7 +127,7 @@ A linked script runs only for its stated task.
 | --- | --- |
 | The root note, a seed, or a discussion outcome without a topic | [The backbone](#the-backbone-at-each-level), [discussion outcomes](#where-discussion-outcomes-land) and [backbone guide](references/backbone.md) |
 | An agreed new topic, or scattered material that needs a home | [Starting or organizing a topic](references/starting-a-topic.md) |
-| Whole-note recovery, Atlas context, side investigations, integration, evidence checks or handoff details | [Editing, recovery and handoff details](references/editing-and-recovery.md) |
+| Whole-note recovery, selected passages, side investigations, integration, evidence checks or handoff details | [Editing, recovery and handoff details](references/editing-and-recovery.md) |
 | Where a script, figure, input or output belongs | [Asset placement and links](references/local-assets.md) |
 | Checking a whole topic or moving multiple notes | [Checks and moves](references/checks-and-moves.md) |
 | A flagged note link, or the researcher says "tidy" | [Reply check](references/tidy.md) |
@@ -133,9 +142,10 @@ A linked script runs only for its stated task.
 | A note with a parent or branches | [Keeping the topic tree clear](#keep-the-topic-tree-clear) and [topic-tree guide](references/topic-tree.md) |
 | Planning a stage of work | [Plans](references/plans.md) |
 | Handing work to another session or model, or parallel work | [Hand-offs and parallel work](references/handoffs.md) |
-| Handoff, material gaps after compaction, outside reliance on recent edits, or cross-session audit | [Independent process review](#independent-process-review) and [process review procedure](references/process-review.md) |
+| Handoff, material gaps after compaction, outside reliance on recent edits, or a session audit | [Independent process review](#independent-process-review) and [process review procedure](references/process-review.md) |
 | Asking the researcher and writing decisions | [Brainstorming's moments](../aitp-human-brainstorming/SKILL.md#decide-whether-a-human-answer-is-needed) and [request format](../aitp-human-brainstorming/SKILL.md#make-the-question-answerable) |
-| An independent reader check (claim, route or Skill trial) | The [independent reader](../../agents/aitp-reader.md) |
+| Testing whether the notes alone let a new reader recover the topic | [Recovery test](references/status-and-continuation.md#test-recovery-from-notes-alone) |
+| Independent reader for a claim, route, recovery or Skill trial | The [independent reader](../../agents/aitp-reader.md) |
 | Current status, connections or a bare "continue" | [Status and continuation](references/status-and-continuation.md) |
 | Stage outcomes, links to knowledge and code, past turns or a review of the current direction | [Directions, stage results and route reviews](references/research-history.md) |
 
@@ -228,6 +238,7 @@ concurrent edits, polling updates, handoffs and transferable learning.
 
 Use the read-only [reviewer](../../agents/aitp-reviewer.md) for handoff, session
 end, delegation, material gaps after compaction, outside reliance on recent
-edits or a requested audit. Recover active scope and unfinished work first.
-Routine recovery alone needs no review. Substantial main-note restructuring
-still requires independent preservation review. See the [review procedure](references/process-review.md).
+edits or a requested session audit. Recover active scope and unfinished work first.
+Routine recall and a standalone reader test do not themselves trigger log
+review. Substantial main-note restructuring still requires independent
+preservation review. See the [review procedure](references/process-review.md).

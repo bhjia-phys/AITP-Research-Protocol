@@ -1,6 +1,6 @@
 ---
 name: aitp-research
-description: Investigate theoretical and computational physics - derivations, synthesis across sources, discriminating calculations, implementation, debugging and benchmarks. Runs inside aitp-memory's research cycle; agree on independent branches and material changes of objective or route, then continue within that agreement.
+description: Choose what to investigate next, assess a proposed research route, or carry out agreed theoretical and computational physics work including derivations, synthesis, implementation, debugging and benchmarks. Reuse the context recovered by aitp-memory.
 ---
 
 # Research toward a clear answer
@@ -58,12 +58,19 @@ an obstruction or a better question. Stop when the agreed stopping evidence is p
 Use memory to retain the agreement and its reasons in the
 [branch's primary account](../aitp-writing/references/supporting-notes.md#follow-a-side-investigation).
 
-Choose a derivation, example, numerical comparison or source check that could
-actually change the current judgment. State the pertinent assumptions and what
-different outcomes would mean. Use the smallest informative case before an
-expensive expansion, while recognizing when a small case removes the very
-obstruction being studied. Do not turn this into fixed phases or require a host
-Goal, Research Mode or Action for ordinary work.
+## Choose the next test
+
+For direction advice, locate the first missing step that could change the
+answer. Missing records call for tracing the evidence. A missing proof calls
+for a bound or counterexample. A precision question calls for a convergence
+test. If the computed object may differ from the target, [check the inference](../aitp-verify/SKILL.md#check-the-inference)
+before refining it. If the objective itself is unsettled, surface the choice
+through [brainstorming](../aitp-human-brainstorming/SKILL.md).
+
+Use the smallest case that retains the obstruction. Give the possible outcomes
+and how each would change the judgment. Advice ends with the recommendation
+unless execution is also in scope. Routine work on an agreed route proceeds
+without a new planning round.
 
 When explanations compete, state their differing predictions for the same
 observable before choosing the next test. For a moving finite-size crossing,
@@ -82,8 +89,8 @@ When an unfamiliar construction of uncertain origin becomes a candidate central
 contribution, [trace the operation across fields](methods/literature/aitp-literature/SKILL.md#2-trace-prior-work-for-a-single-step)
 before relying on its originality. Its physical consequences can be tested meanwhile.
 
-When prerequisites multiply or repeated refinements leave the central gap
-open, [review the route](../aitp-memory/references/research-history.md#review-the-route)
+When evaluating a proposed route, when the observable or success criterion
+shifts, or when prerequisites multiply without closing the gap, [review the route](../aitp-memory/references/research-history.md#review-the-route)
 against the original question.
 Separate an error that refinement can control from a missing physical or model
 relation that greater precision cannot supply. If that relation remains untouched,

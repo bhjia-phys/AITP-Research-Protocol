@@ -12,7 +12,9 @@ self-contained worked example:
 
 ## 1. The Complete AITP Research Loop
 
-Every user turn or session follows this decision and integration cycle:
+Reuse the recovered context and follow the path for the requested outcome.
+For mixed requests, keep the historical explanation separate from today's
+recommendation. A request for advice alone ends before execution.
 
 ```mermaid
 flowchart TD
@@ -20,7 +22,16 @@ flowchart TD
     R --> K["If theory or study: read knowledge/index.md once"]
     K --> Q{"Request type?"}
 
-    Q -->|"Status / history / recall"| RO["Answer from existing notes; make NO edits"]
+    Q -->|"Status / history / recall"| RO["Answer from existing notes without edits"]
+    Q -->|"Test recovery"| REC["aitp-reader: recover from the topic entry and allowed notes alone"]
+    Q -->|"Audit a session"| AUD["aitp-reviewer: compare target log with records"]
+    Q -->|"Assess a route"| DIR["aitp-research: compare alternatives and recommend a test"]
+    Q -->|"Does the evidence imply the claim?"| CLAIM["aitp-verify: check the inference and report its limits"]
+    Q -->|"Organize existing notes"| EDIT["Recover the argument and prepare the revision"]
+    EDIT -->|"Substantial restructuring"| PRE["Independent preservation check against baseline and inventory"]
+    PRE -->|"Preserved, within scope"| MN
+    PRE -->|"Unassessed or incomplete"| HOLD["Keep the original pending review"]
+    EDIT -->|"Local change"| W
     Q -->|"Concept difficulty / study"| HL["aitp-human-learning: explain coherent step and adapt"]
     Q -->|"Unresolved goal / algorithm / scope choice"| HB["aitp-human-brainstorming: present options and tradeoffs, wait for choice"]
     Q -->|"Authorized derivation, code, or literature"| AR["aitp-research + domain methods + optional cross-model check"]
@@ -29,24 +40,41 @@ flowchart TD
     HL --> V["aitp-verify: check new, changed, or disputed consequential claims"]
     AR --> V
     AR -.->|"AITP caused avoidable work"| AM["aitp-improve: hand off a sanitized example if authorized"]
-    V -->|"Optional second read"| RD["aitp-reader reviews a claim or research route"]
-    RD --> W{"Timing and recovery: durable change?"}
-    V --> W
+    DIR -.->|"Optional independent route assessment"| ROUTE["aitp-reader: compare the proposed route with alternatives"]
+    V -->|"Before relying on a consequential claim"| RD["Reuse a qualifying independent check or obtain one"]
+    RD -->|"Evidence available"| W{"Timing and recovery: durable change?"}
+    RD -->|"Check unavailable"| LIMIT["Keep the claim provisional and state the gap"]
+    V -->|"No consequential claim to rely on"| W
 
     W -->|"No durable change"| NW["Reply directly without editing memory"]
     W -->|"Detail only"| SN["Update supporting note, code, or run report only"]
-    W -->|"Changed conclusion, assumption, or next step"| MN["aitp-writing: revise main research.md, Current work, and parent/root uses"]
+    W -->|"Changed conclusion, assumption, or next step"| MN["aitp-writing: revise the owner and only affected uses"]
     MN --> SK["At natural pause: provisional knowledge/index.md row + aitp-distill if reusable method"]
 
-    SK --> PR{"Handoff, material coverage gap, or restructuring?"}
+    SK --> PR{"Session review required?"}
     SN --> PR
     PR -->|"Yes"| RV["aitp-reviewer subagent: audit session log vs files"]
     PR -->|"No"| CL["Close visibly: evidence changed, remaining gap, warranted next move"]
-    RV -->|"Lead fixes valid findings"| CL
+    RV -->|"Lead reports or repairs within scope"| CL
     CL -->|"Next session"| U
 ```
 
-The dotted path can start during any research step. With the researcher's
+### Check the routing on the worked example
+
+Use the [Chern-mesh example](../plugins/aitp/examples/worked-chern-mesh/README.md)
+to test closely related requests. These are walkthrough prompts, independent
+of any installation test.
+
+| Request | Expected behavior |
+| --- | --- |
+| Where did the mesh study stop? | Follow Current work and answer briefly. No reader or new calculation. |
+| Could a newcomer recover it? | Give a fresh reader only the entry and permitted notes. Compare with the evidence afterwards. |
+| Why was the earlier mesh rejected, and should we revisit it? | Reconstruct the decision with evidence available then. Compare routes with today's evidence without restarting work. |
+| Does an integer on one mesh prove convergence? | Test the inference against the reported counterexample. Preserve the valid finite result. |
+| Consolidate the argument while retaining the failed test. | Follow affected claims. Check preservation before applying a substantial revision. |
+| Did the previous session omit a decision? | Identify that session and compare its log with the notes. Report findings without editing. |
+
+The maintenance path can start during any research step. With the researcher's
 explicit delegation and a compatible host, [aitp-improve](../plugins/aitp/skills/aitp-improve/SKILL.md)
 opens one independent maintenance session per distinct issue. The lead keeps
 working without waiting for a fix. The maintenance session checks the source

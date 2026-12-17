@@ -301,6 +301,13 @@ For numerical work, keep the setting, observable, controls and supported accurac
 visible; a successful run is not a convergence result. In mixed work, state which
 analytic assertion the finite test probes and what it cannot establish.
 
+When consolidating an older argument, keep the assumption beside the step
+that uses it. Link the derivation and explain what connects its object to the
+physical claim. If that connection changes, [trace affected uses](../../aitp-memory/references/topic-tree.md#trace-a-changed-claim)
+and revise only what follows differently. Keep the surviving result, the
+reason for the correction and the open inference visible in the same account.
+A conditional calculation can be complete while its physical application is open.
+
 ## Write failure, uncertainty and evidence precisely
 
 A useful failure explains which route was tried, why it was plausible, and what

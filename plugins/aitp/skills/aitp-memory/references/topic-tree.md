@@ -51,6 +51,23 @@ branch implication needs no parent edit. Inspect all known scientific users of a
 claim, including a second parent or sibling reached by an ordinary link. Explain the
 relationship in prose; no new graph registry is needed.
 
+## Trace a changed claim
+
+Follow the specific premise into the conclusions that use it. Start with links
+and check for unlinked uses by the old name, equation or observable when needed.
+Which step would fail without this premise? Keep independent results, qualify
+steps that now need an assumption and revisit conclusions lacking support.
+Stop along each path once its implication is unchanged. Flag unexamined uses.
+A correction to a physical identification can leave a derivation intact.
+
+Apply the same distinction to dependencies inside a branch. For example, one
+can define an observable and derive its prediction under an assumed boundary
+condition before deriving which condition the system realizes. Only the
+physical prediction waits on that identification. Explain this where the
+parent uses the result, without splitting every step into a branch.
+
+## Choose where work belongs
+
 Before adding material to a main note, ask whether its argument needs it at this
 level. A line of work belongs in a branch or supporting note when it has its own
 question and acceptance test, accumulates its own runs or derivations, changes more
