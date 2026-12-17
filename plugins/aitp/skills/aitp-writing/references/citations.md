@@ -29,8 +29,7 @@ Do not show two conflicting numbers or add both labels unnecessarily.
 Cross-file references give the meaning, linked file and that file's local number:
 
 ```md
-The update follows the
-[linear-mixing rule, Eq. (1)](notes/hamiltonian-mixing.md).
+The update follows the [linear-mixing rule, Eq. (1)](notes/hamiltonian-mixing.md).
 ```
 
 For a long file, link the relevant named section as well. Prefer informative,
@@ -70,9 +69,7 @@ computed, the conditions the inference needs and the uncertainty, and links the 
 that owns it:
 
 ```md
-For $L\le 24$ at $g=1.32$ the gap scales as $L^{-1.00\pm0.03}$
-([finite-size scan](calculations/gap-scan/report.md#scaling), code `a1b2c3d`),
-consistent with $z=1$ but not excluding a weakly first-order transition.
+For $L\le 24$ at $g=1.32$ the gap scales as $L^{-1.00\pm0.03}$ ([finite-size scan](calculations/gap-scan/report.md#scaling), code `a1b2c3d`), consistent with $z=1$ but not excluding a weakly first-order transition.
 ```
 
 The report keeps the code revision (noting uncommitted changes in the checkout), inputs

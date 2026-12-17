@@ -139,6 +139,11 @@ separate evidence about the publication or preprint chronology.
 - Put reusable skeleton maps and step-level close readings in the shared
   knowledge collection (`papers/<id>.md`) and topic-specific syntheses in the
   owning `research.md` or supporting notes.
+- Only when creating or substantially revising a Markdown reading note, follow
+  [aitp-writing's Markdown readability guide](../../../../aitp-writing/references/markdown-readability.md).
+  Preserve the library's existing metadata and linking conventions. When
+  translating a source's symbols into a topic's notation, first
+  [check the definitions](../../../../aitp-writing/SKILL.md#check-topic-notation-before-drafting).
 - **Sync `.bib` files and audit manuscript citations**
   ([exporting and auditing citations](../../../references/literature.md#export-citations-and-audit-bibliographies)):
   for LaTeX or JHEP manuscripts, maintain `references.bib` via `zotero`

@@ -26,6 +26,7 @@ directly, apply that cycle and reuse context already recovered.
 
 | When the task involves | Read |
 | --- | --- |
+| Creating or substantially revising a Markdown note | [Markdown readability](references/markdown-readability.md) |
 | A research note or supporting note | [Main-note writing](references/research-note.md); [supporting notes](references/supporting-notes.md) |
 | A research topic's `story.md`, the short paper that tells the researcher the whole story | [The story](references/story.md) and its [starter](assets/research-story.md) |
 | A construction, theorem or delicate derivation | [Formal theory](references/formal-theory.md) |
@@ -113,6 +114,32 @@ re-deriving it silently. Reuse a current search result; a prose clarification
 does not require another search. Writing an answer does not itself require a
 durable knowledge page. Load these guides when that task arises, not for every
 prose edit.
+
+## Check topic notation before drafting
+
+Before writing or revising a passage that uses notation, compare the topic's
+current conventions (its notation note if present, main note and linked
+definitions) with the target's definitions and a representative equation.
+Reuse current checks and follow only the quantities the passage needs. Where
+no convention exists, define the choice at first use and check for collisions.
+
+Match objects by definition, including basis, index order, sign, units and
+normalization where relevant. Preserve coherent local conventions and quoted
+symbols. Give the translation when importing a result or crossing scopes.
+For example, if a source defines $q$ in cycles per length and the topic uses
+angular wave number $k$, substitute $k=2\pi q$ throughout the phase. Replacing
+$q$ by $k$ in $e^{2\pi i q x}$ would count the factor twice.
+
+A recorded convention can itself be wrong. Trace a conflict to the defining
+relation and [check a discriminating case](../aitp-verify/SKILL.md#check-a-derivation).
+For a confirmed error within editing scope, correct the definition and affected
+uses together. State the old and new meanings, reason and check. Preserve
+quotations, historical decisions and raw outputs. If a coherent convention
+could be improved, propose the change and its consequences before migrating
+shared notation. Keep unresolved alternatives labeled and seek a decision
+before relying on a consequential choice. Report any affected uses outside
+scope. After drafting, recheck the changed equations, prose, figures and
+captions against the same definitions.
 
 ## Organize by what establishes the answer
 
@@ -235,8 +262,21 @@ the researcher's shared collection, as described in
 [exemplar authors](../aitp-research/references/exemplar-authors.md).
 
 For requested TeX or PDF delivery, use [manuscript handling](references/manuscripts.md).
-Keep an established format; Markdown is the usual AITP main note. Templates
-are optional starting files, not a demand to convert the research into LaTeX.
+Keep the established format. Templates are optional starting points.
+
+## Write Markdown notes for later reading
+
+Markdown is the usual AITP main note. A chat reply can rely on the current
+exchange. A saved note should make the question, reasoning and limits clear
+on its own, with durable links to the evidence. A requested LaTeX manuscript
+follows its venue's typesetting and citation conventions.
+
+Unless the project or researcher specifies otherwise, write each ordinary
+prose paragraph on one source line, with one blank line between paragraphs.
+Let the reader wrap the text. Use `$...$` inline and `$$...$$` for displays,
+with a blank line before and after each display. Preserve metadata, link
+conventions and structural line breaks. Apply these defaults to the text
+being written or revised. Leave unrelated passages alone.
 
 ## Revise the argument as a whole
 

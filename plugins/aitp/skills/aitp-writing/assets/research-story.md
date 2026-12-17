@@ -10,8 +10,7 @@ As of YYYY-MM-DD · working record: [research.md](research.md)
 
 ## Abstract
 
-<Five sentences: the question; the approach; the main result at its true strength and
-condition; the key insight; what is still open.>
+<Five sentences: the question; the approach; the main result at its true strength and condition; the key insight; what is still open.>
 
 ## The question and why it matters
 
@@ -19,8 +18,7 @@ condition; the key insight; what is still open.>
 
 ## The setting
 
-<The minimal model, its parameters and the conventions needed to read the rest, linking the
-passage of research.md that fixes them. One equation if it is the heart of the matter.>
+<The minimal model, its parameters and the conventions needed to read the rest, linking the passage of research.md that fixes them. One equation if it is the heart of the matter.>
 
 ## The story
 
@@ -30,8 +28,7 @@ belong here; they are often the insight. A branch is told as a chapter. -->
 
 ### <First idea>
 
-We expected <...> because <...>. We tried <...> ([derivation](notes/...) · [run](calculations/.../README.md)).
-It showed <...>, under <condition>. The lesson: <...>.
+We expected <...> because <...>. We tried <...> ([derivation](notes/...) · [run](calculations/.../README.md)). It showed <...>, under <condition>. The lesson: <...>.
 
 ### <What changed our mind>
 
@@ -39,8 +36,7 @@ It showed <...>, under <condition>. The lesson: <...>.
 
 ## Key insights
 
-1. **<The insight in one line.>** <Why it holds, in two or three sentences, with the decisive
-   step or number> ([evidence](...)). <What it changes.>
+1. **<The insight in one line.>** <Why it holds, in two or three sentences, with the decisive step or number> ([evidence](...)). <What it changes.>
 
 ## What is established, and how firmly
 
@@ -57,8 +53,7 @@ It showed <...>, under <condition>. The lesson: <...>.
 1. Prerequisites: [<atom or reading>](...).
 2. Read: [<source reading>](...) for <...>, then [<source reading>](...) for <...>.
 3. Work through: [<supporting note>](notes/...), then [<supporting note>](...), in this order.
-4. From the story itself: <three questions about the mechanism, evidence and remaining gap>.
-   For an optional exercise that requires a derivation elsewhere, name its supporting note.
+4. From the story itself: <three questions about the mechanism, evidence and remaining gap>. For an optional exercise that requires a derivation elsewhere, name its supporting note.
 
 ## The derivations worth remembering
 
