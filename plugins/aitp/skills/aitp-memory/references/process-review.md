@@ -4,6 +4,16 @@ Detailed invocation and follow-through rules for
 [independent process review](../SKILL.md#independent-process-review) using the
 read-only [AITP reviewer](../../../agents/aitp-reviewer.md).
 
+Review the record from the session log and files independently of the
+lead's summary. Check completeness, soundness, preservation and coherence.
+
+| Signal | Why the record must be faithful now |
+| --- | --- |
+| Handoff, session end or delegation | The next reader will not have this conversation |
+| A consequential gap after compaction | A research change may be missing or later evidence calls an earlier check into question |
+| Outside reliance on a recent change (submission, manuscript, decision) | An error would leave the session |
+| Researcher requests a session or cross-session review | Audits uncovered gaps or cross-session contradictions |
+
 ## Coverage rules
 
 - At handoff or when compaction leaves a material gap, cover gaps in earlier reviews and revisit prior findings

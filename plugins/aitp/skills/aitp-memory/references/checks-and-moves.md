@@ -53,7 +53,9 @@ names.
 
 Some trees are skipped automatically, because their files are not the topic's notes:
 
-- nested source repositories, meaning folders holding `.git` (override with `--include-repos`);
+- nested source repositories, meaning folders holding a `.git` file or a `.git/` directory
+  with `HEAD` or `config` — an empty leftover `.git/` folder stays active (override with
+  `--include-repos`);
 - Python and conda environments.
 
 Use `--skip` for historical copies or run outputs whose old links are preserved evidence;
@@ -126,13 +128,29 @@ When a topic is copied and reorganized rather than edited in place:
 - **Name environments and caches.** The new tree may lack environments and caches, so say which
   were left behind and how to recreate them.
 
+When consolidating existing topics or branches under a new umbrella folder:
+
+- **Rebase links and role prose together.** Rebase both outgoing and incoming links — including
+  active root-linked map, overview or audit notes — then update former parent/sibling wording
+  (such as calling a former parent `"the parent"` after two branches become siblings under the
+  umbrella). Keep `Current work` branch pointers (`→ [branch](...)`) only in the owning parent
+  note rather than duplicating them across sibling branches.
+
 ## Scope of the scripts
 
 Both scripts are standard-library Python 3.8+. [test_topic_tools.py](../scripts/test_topic_tools.py)
 builds a synthetic topic with one instance of each defect and unsafe move. It checks every
 report, rewrite, refusal and verification.
 
-Synthetic controls exercise incoming links from outside a topic, source checkout and
+Both scripts inspect inline `[text](target)` links and reference-style `[label]: path`
+definitions outside fenced or inline code. A nested folder is treated as a source repository
+only when `.git` is a file or a directory containing `HEAD` or `config`; an empty `.git/`
+directory does not skip the subtree. Unreadable files raising `OSError` (such as unmounted
+cross-OS symlinks) are skipped without aborting the scan, counted in `check_topic.py` and
+listed under `unreadable_skipped` in `move_notes.py`'s manifest.
+
+Synthetic controls exercise incoming links from outside a topic, reference-style link
+rewriting, empty-`.git/` versus real `.git/HEAD` exclusions, unreadable-file resilience,
 environment exclusions, and frozen-copy handling. Their scope is recorded in the
 repository validation account; they are not evidence of scientific correctness.
 
@@ -140,12 +158,10 @@ The 2026-11-30 controls exercised incoming-link repair and byte-preserving backu
 Windows and WSL Ubuntu. WSL also ran the symlink controls. Native Windows reported a skip for
 those controls because the test account lacked symlink creation privileges.
 
-Not exercised by those controls:
+Not covered by the scripts:
 
 - non-UTF-8 text;
-- HTML links;
-- rewriting reference-style `[label]: path` definitions. `move_notes.py` rewrites inline links
-  only; `check_topic.py` does check definitions.
+- HTML links.
 
 Heading anchors follow GitHub's rules, compared case-insensitively. Explicit `<a id>`, MyST
 `(label)=` and `{#id}` targets are also recognized; other renderers may differ.

@@ -11,11 +11,12 @@ prints what would change. With --apply it backs up every file it will touch, mov
 files, rewrites links and verifies the result.
 
 Rules:
-* Only the target of a parsed Markdown link changes; link text, titles, #anchors, <...>
-  wrappers and %-encoding style are kept. Links in fenced or inline code are never touched.
+* Only the target of a parsed inline or reference-style Markdown link changes; link text,
+  labels, titles, #anchors, <...> wrappers and %-encoding style are kept. Links in fenced
+  or inline code are never touched.
 * Frozen copies (a path component "before", provenance/snapshots, or a folder matching
   --frozen) are never edited, and a move of a frozen file is refused. Nested source
-  repositories (folders holding .git) are never edited.
+  repositories (folders holding a valid .git file or directory) are never edited.
 * For each active Markdown file F and each relative link, the old target is resolved from
   F's old folder, mapped through the moves, and rewritten relative to F's new folder when
   F or the target moved. Links leaving TOPIC keep their meaning when F moves.
@@ -33,6 +34,11 @@ Standard library only; Python 3.8 or later.
 import argparse, fnmatch, hashlib, json, os, re, shutil, sys, urllib.parse
 
 LINK = re.compile(r"(!?)\[(?:[^\[\]]|\[[^\[\]]*\])*\]\((<[^>]*>|[^)\s]+)((?:\s+\"[^\"]*\"|\s+'[^']*')?)\)")
+DEFN = re.compile(
+    r"^[ \t]{0,3}\[(?!\^)[^\r\n\]]+\]:[ \t]*(?:\r?\n[ \t]*)?(<[^>\r\n]*>|[^\s<>]+)"
+    r"(?:(?:[ \t]+(?:\r?\n[ \t]*)?|\r?\n[ \t]*)(?:\"[^\"\r\n]*\"|'[^'\r\n]*'|\([^)\r\n]*\)))?[ \t]*\r?$",
+    re.M,
+)
 FENCE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 SKIP_PREFIX = ("http://", "https://", "mailto:", "/", "file:", "#", "data:")
@@ -60,11 +66,18 @@ def code_ranges(text):
 def links(text):
     """Yield (start, end, target) for the target substring of each relative link."""
     rs = code_ranges(text)
-    for m in LINK.finditer(text):
+    defn_spans = []
+    candidates = []
+    for m in DEFN.finditer(text):
         if any(a <= m.start() < b for a, b in rs):
             continue
-        tgt = m.group(2)
-        s, e = m.span(2)
+        defn_spans.append(m.span())
+        candidates.append((m.start(1), m.end(1), m.group(1)))
+    for m in LINK.finditer(text):
+        if any(a <= m.start() < b for a, b in rs) or any(a <= m.start() < b for a, b in defn_spans):
+            continue
+        candidates.append((m.start(2), m.end(2), m.group(2)))
+    for s, e, tgt in sorted(candidates, key=lambda x: (x[0], x[1])):
         if tgt.startswith("<") and tgt.endswith(">"):
             tgt, s, e = tgt[1:-1], s + 1, e - 1
         if not tgt or tgt.startswith(SKIP_PREFIX) or re.match(r"^[a-z][a-z0-9+.-]*:", tgt, re.I):
@@ -91,9 +104,18 @@ def read(p):
     return open(p, encoding="utf-8", newline="").read()
 
 
+def is_nested_git_repo(dp):
+    git_entry = os.path.join(dp, ".git")
+    if os.path.isfile(git_entry):
+        return True
+    if os.path.isdir(git_entry):
+        return any(os.path.exists(os.path.join(git_entry, x)) for x in ("HEAD", "config"))
+    return False
+
+
 def md_files(root, skip_hidden=True):
     for dp, dns, fns in os.walk(root):
-        if dp != root and any(os.path.exists(os.path.join(dp, x)) for x in (".git", "pyvenv.cfg", "conda-meta")):
+        if dp != root and (is_nested_git_repo(dp) or any(os.path.exists(os.path.join(dp, x)) for x in ("pyvenv.cfg", "conda-meta"))):
             dns[:] = []  # a nested source repository or environment is not edited
             continue
         dns[:] = [d for d in dns if not (skip_hidden and d.startswith("."))]
@@ -114,7 +136,11 @@ def rewrite(text, old_dir, new_dir, M, self_moved):
         relp = os.path.relpath(t_new, new_dir).replace("\\", "/")
         if path.endswith("/") and not relp.endswith("/"):
             relp += "/"
-        new = encode_like(path, relp) + (h + anchor if h else "")
+        wrapped = s > 0 and text[s - 1] == "<" and e < len(text) and text[e] == ">"
+        encoded = encode_like(path, relp)
+        if not wrapped and " " in encoded:
+            encoded = encoded.replace(" ", "%20")
+        new = encoded + (h + anchor if h else "")
         if new != tgt:
             out += [text[last:s], new]
             last = e
@@ -196,12 +222,20 @@ def main():
         destination_ids.add(destination_id)
 
     # Plan rewrites inside TOPIC.
+    unreadable_skipped = []
     plan = {}  # path -> (new_text, changes, old_dir, new_dir)
     for p in md_files(root):
         rel = os.path.relpath(p, root)
         if is_frozen(rel):
             continue
-        text = read(p)
+        try:
+            text = read(p)
+        except OSError:
+            if p in M:
+                sys.exit(f"refused: unreadable source {rel}")
+            if rel not in unreadable_skipped:
+                unreadable_skipped.append(rel)
+            continue
         nt, ch = rewrite(text, os.path.dirname(p), os.path.dirname(M.get(p, p)), M, p in M)
         if ch:
             plan[p] = (nt, ch, os.path.dirname(p), os.path.dirname(M.get(p, p)))
@@ -212,9 +246,14 @@ def main():
         if not os.path.isdir(w):
             sys.exit(f"refused: cannot inspect incoming links from {w}")
         for p in md_files(w):
-            if p.startswith(root + os.sep) or is_frozen(os.path.relpath(p, w)):
+            if p == root or p.startswith(root + os.sep) or is_frozen(os.path.relpath(p, w)):
                 continue
-            text = read(p)
+            try:
+                text = read(p)
+            except OSError:
+                if p not in unreadable_skipped:
+                    unreadable_skipped.append(p)
+                continue
             nt, ch = rewrite(text, os.path.dirname(p), os.path.dirname(p), M, False)
             if ch:
                 incoming.append({"file": p, "changes": ch})
@@ -229,6 +268,9 @@ def main():
         if dp == backup_root or dp.startswith(backup_root + os.sep):
             dns[:] = []
             continue
+        if dp != root and (is_nested_git_repo(dp) or any(os.path.exists(os.path.join(dp, x)) for x in ("pyvenv.cfg", "conda-meta"))):
+            dns[:] = []
+            continue
         dns[:] = [d for d in dns if not d.startswith(".")]
         for fn in fns:
             if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
@@ -236,21 +278,26 @@ def main():
             fp = os.path.join(dp, fn)
             if os.path.abspath(fp) == manifest_abs:
                 continue
+            rel_fp = os.path.relpath(fp, root)
+            if is_frozen(rel_fp):
+                continue
             try:
                 if os.path.getsize(fp) > 5_000_000:
                     continue
                 t = open(fp, encoding="utf-8", errors="ignore").read()
             except OSError:
+                if rel_fp not in unreadable_skipped:
+                    unreadable_skipped.append(rel_fp)
                 continue
             if fn.endswith(".json") and '"topic"' in t and ('"sha256_before"' in t or '"findings"' in t):
                 continue  # an earlier move manifest or checker report, not evidence naming the path
             for o, keys in olds.items():
                 if any(k in t for k in keys):
-                    mentions.append({"file": os.path.relpath(fp, root), "old_path": o})
+                    mentions.append({"file": rel_fp, "old_path": o})
 
     man = {"topic": root, "applied": a.apply, "moves": [], "link_rewrites": {},
            "incoming": incoming, "incoming_rewritten": a.rewrite_incoming,
-           "non_markdown_mentions": mentions}
+           "non_markdown_mentions": mentions, "unreadable_skipped": unreadable_skipped}
     for o, n, r in moves:
         man["moves"].append({"old_path": o, "new_path": n, "reason": r, "sha256_before": sha(os.path.join(root, o))})
     for p, (_, ch, _, _) in plan.items():
@@ -271,6 +318,8 @@ def main():
         print(f"  incoming: {x['file']} ({len(x['changes'])})")
     for x in mentions:
         print(f"  non-Markdown mention (not edited): {x['file']} names {x['old_path']}")
+    for p in unreadable_skipped:
+        print(f"  unreadable (skipped): {p}")
 
     if not a.apply:
         json.dump(man, open(a.manifest, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

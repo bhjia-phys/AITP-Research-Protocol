@@ -12,7 +12,8 @@ not say, and leave no dated hand-off files in the topic.
 - **Instructions:** one line naming the repository's instruction file and AITP's
   [research cycle](../SKILL.md#the-research-cycle), by path or host invocation, so that
   the receiver works the same way. Do not restate their content or describe their steps.
-- **Code state:** for code work, the revision and any uncommitted local changes. When the
+- **Code state:** for code work, identify the [checkout to resume](source-checkouts.md#finish-or-resume-a-change),
+  its revision, pending edits and any worktree still in use. When the
   notes are under [version history](version-history.md), also the commit the receiver
   should compare against.
 - **Question and current state:** point the receiver to the opening, owning Current

@@ -78,6 +78,8 @@ When there is no main note, discover questions from manuscripts, detailed notes,
 code and result reports. For broad recovery, cover each discovered branch and
 its corrections and useful failures; for a scoped request, stay within that scope.
 
+When organizing work that changed direction, [reconstruct the turn](research-history.md)
+and keep the reason and surviving result where they affect the argument.
 Use primary evidence to resolve stale summaries where possible. Distinguish an
 outdated draft from a later correction, and a tested small case from an unproved
 general claim. If conflicting versions cannot be reconciled, expose the conflict

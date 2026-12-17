@@ -108,9 +108,12 @@ shared code, raw run evidence or knowledge, or promote a conclusion into a proof
 The same choices apply at the root, topic and any depth of genuine subquestion.
 Each main note owns the argument at its level and links to the parent or branches
 it serves; material directories are not themselves research branches. Keep original
-papers in `references/`, local reading explanations and substantial derivations in
+papers or `references.bib` in `references/`, local reading explanations and substantial derivations in
 `notes/` or their owning stage bundle, and authored article or lecture sources and their PDFs in `manuscripts/`,
-unless an established home already serves that role. Shared PDFs and checkouts stay
+unless an established home already serves that role. With a
+[Zotero library](../../aitp-research/references/literature.md#use-zotero-as-the-persistent-literature-library),
+read stored attachments in place. Keep bibliographies, archived discussions and
+explicitly needed offline copies in the topic. Shared PDFs and checkouts stay
 in their existing homes and are linked from each use, not copied into every level.
 
 A [shared theoretical collection](shared-knowledge.md) can live outside individual
@@ -303,3 +306,11 @@ separate uses; neither follows from a successful file copy.
 Never delete the old home merely because a copy succeeded. Archiving and any
 installation or execution use the researcher's actual authorization.
 
+## Locate an actual file
+
+When the question is “where is the actual file?”, follow the producing report
+to its script, inputs and outputs. If a note search misses it, search filenames
+in the relevant workspace including permitted ignored outputs. Check the
+candidate against the run and revision. A path in a note, a local file and
+a [remote declaration](cloud-storage.md) support different answers.
+State the search scope if unresolved. Do not reconstruct an input from memory.

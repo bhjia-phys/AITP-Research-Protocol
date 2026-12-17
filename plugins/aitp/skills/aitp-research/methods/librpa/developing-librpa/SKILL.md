@@ -31,6 +31,13 @@ comparisons. Distinguish `AESM-Group/LibRPA:master`, a contributor's fork and
 PR cannot establish what upstream includes. For calculations identify the
 executed binary, build and dependency sources. Preserve unrelated work.
 
+Before isolating a change, [check existing worktrees](../../../../aitp-memory/references/source-checkouts.md).
+For a change spanning LibRPA, LibRI and LibComm, check each repository
+separately. Distinguish external checkouts from the pinned sources and patches
+used by the build. Keep a frozen reproducer separate from the checkout used
+to update a PR. For a new MPI or thread layout, reuse compatible source and keep
+the run separate.
+
 Read the target's `AGENTS.md`, `CONTRIBUTING.md` and
 `docs/develop/develop_tips.md` where present. Use `REVIEW.md` for every review,
 including a local one. Check `CHANGELOG.md` for migrations, then trace the

@@ -35,7 +35,11 @@ from topic_layout import current_entries, material_dirs
 RULES = os.path.normpath(os.path.join(HERE, "..", "..", "..", "assets", "placement-rules.json"))
 
 LINK = re.compile(r"(!?)\[(?:[^\[\]]|\[[^\[\]]*\])*\]\((<[^>]*>|[^)\s]+)((?:\s+\"[^\"]*\"|\s+'[^']*')?)\)")
-DEFN = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(\S+)", re.M)
+DEFN = re.compile(
+    r"^[ \t]{0,3}\[(?!\^)[^\r\n\]]+\]:[ \t]*(?:\r?\n[ \t]*)?(<[^>\r\n]*>|[^\s<>]+)"
+    r"(?:(?:[ \t]+(?:\r?\n[ \t]*)?|\r?\n[ \t]*)(?:\"[^\"\r\n]*\"|'[^'\r\n]*'|\([^)\r\n]*\)))?[ \t]*\r?$",
+    re.M,
+)
 FENCE = re.compile(r"^(```|~~~)[^\n]*\n.*?^\1[^\n]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 HEAD = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$", re.M)
@@ -75,11 +79,16 @@ def in_ranges(pos, rs):
 def iter_links(text):
     """Yield (offset, raw_target, path, anchor) for relative links outside code."""
     rs = code_ranges(text)
-    found = [(m.start(), m.group(2)) for m in LINK.finditer(text)]
-    found += [(m.start(), m.group(1)) for m in DEFN.finditer(text)]
-    for pos, tgt in found:
-        if in_ranges(pos, rs):
-            continue
+    defn_spans = []
+    found = []
+    for m in DEFN.finditer(text):
+        if not in_ranges(m.start(), rs):
+            defn_spans.append(m.span())
+            found.append((m.start(), m.group(1)))
+    for m in LINK.finditer(text):
+        if not in_ranges(m.start(), rs) and not in_ranges(m.start(), defn_spans):
+            found.append((m.start(), m.group(2)))
+    for pos, tgt in sorted(found):
         tgt = tgt.strip("<>").strip()
         if not tgt or tgt.startswith(SKIP_PREFIX) or re.match(r"^[a-z][a-z0-9+.-]*:", tgt, re.I):
             if tgt.startswith("#"):
@@ -137,6 +146,15 @@ SKIP_REPOS = True
 SKIPPED_REPOS = []
 
 
+def is_nested_git_repo(dp):
+    git_entry = os.path.join(dp, ".git")
+    if os.path.isfile(git_entry):
+        return True
+    if os.path.isdir(git_entry):
+        return any(os.path.exists(os.path.join(git_entry, x)) for x in ("HEAD", "config"))
+    return False
+
+
 def walk_md(root, skips, hidden=True):
     for dp, dns, fns in os.walk(root):
         rd = os.path.relpath(dp, root).replace("\\", "/")
@@ -144,7 +162,7 @@ def walk_md(root, skips, hidden=True):
         if rd and any(os.path.exists(os.path.join(dp, x)) for x in ("pyvenv.cfg", "conda-meta")):
             dns[:] = []  # a Python or conda environment is a tool, not research material
             continue
-        if SKIP_REPOS and rd and os.path.exists(os.path.join(dp, ".git")):
+        if SKIP_REPOS and rd and is_nested_git_repo(dp):
             if dp not in SKIPPED_REPOS:
                 SKIPPED_REPOS.append(dp)
             dns[:] = []
@@ -177,7 +195,7 @@ def find_cloud_manifest(start):
             cand = os.path.join(cur, rel)
             if os.path.isfile(cand):
                 return cand
-        if os.path.exists(os.path.join(cur, ".git")):
+        if is_nested_git_repo(cur):
             return None
         parent = os.path.dirname(cur)
         if parent == cur:
@@ -232,15 +250,22 @@ def main():
         cloud_paths = {}
     stats = {"legacy_declarations": 0, "unavailable_cloud": 0,
              "active_markdown": 0, "frozen_markdown": 0, "links": 0, "external_links": 0,
-             "frozen_unresolved": 0, "incoming_links": 0, "remote_mirrored": 0}
+             "frozen_unresolved": 0, "incoming_links": 0, "remote_mirrored": 0,
+             "unreadable_skipped": 0}
     graph = {}
+    unreadable_paths = set()
 
     # 1. Links and anchors inside TOPIC.
     for p in walk_md(root, skips):
         rel = os.path.relpath(p, root).replace("\\", "/")
         frozen = is_frozen(rel)
+        try:
+            text = open(p, encoding="utf-8", errors="replace").read()
+        except OSError:
+            stats["unreadable_skipped"] += 1
+            unreadable_paths.add(p)
+            continue
         stats["frozen_markdown" if frozen else "active_markdown"] += 1
-        text = open(p, encoding="utf-8", errors="replace").read()
         d = os.path.dirname(p)
         for pos, raw, path, anchor in iter_links(text):
             stats["links"] += 1
@@ -279,7 +304,11 @@ def main():
             rel = os.path.relpath(p, w)
             if is_frozen(rel):
                 continue
-            text = open(p, encoding="utf-8", errors="replace").read()
+            try:
+                text = open(p, encoding="utf-8", errors="replace").read()
+            except OSError:
+                stats["unreadable_skipped"] += 1
+                continue
             d = os.path.dirname(p)
             for pos, raw, path, anchor in iter_links(text):
                 if not path:
@@ -326,7 +355,10 @@ def main():
                 elif ext == ".md":
                     rep.add("warning", "loose-note", os.path.join(trel, f),
                             "note at a topic root; notes/ is its usual home")
-        text = open(m, encoding="utf-8", errors="replace").read()
+        try:
+            text = open(m, encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
         sec = re.search(r"^## Current work[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
         mrel = os.path.relpath(m, root).replace("\\", "/")
         if not sec:
@@ -357,7 +389,7 @@ def main():
                         q.append(t)
             for f in sorted(os.listdir(ndir)):
                 fp = os.path.join(ndir, f)
-                if f.endswith(".md") and fp not in seen:
+                if f.endswith(".md") and fp not in seen and fp not in unreadable_paths:
                     rep.add("warning", "unreached-note", os.path.relpath(fp, root),
                             "not reached from this topic's research.md or README.md")
 
@@ -373,6 +405,8 @@ def main():
     remote_note = f"; remote declarations (unverified) {stats['remote_mirrored']}" if stats["remote_mirrored"] else ""
     if stats["legacy_declarations"]:
         remote_note += f"; legacy path declarations (unverified) {stats['legacy_declarations']}"
+    if stats["unreadable_skipped"]:
+        remote_note += f"; unreadable skipped {stats['unreadable_skipped']}"
     print("main notes {main_notes}; study notes {study_notes}; active Markdown {active_markdown}; frozen {frozen_markdown}; "
           "links {links}; leaving the topic {external_links}; incoming {incoming_links}; "
           "frozen unresolved (not repaired) {frozen_unresolved}; nested repositories skipped "

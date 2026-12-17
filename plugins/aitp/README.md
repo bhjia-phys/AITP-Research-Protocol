@@ -361,6 +361,13 @@ are installed automatically, and a historical permission is not a new authorizat
 
 ## Continue with the relevant guidance
 
+Choose the Skill for the current question. Its links lead to optional details.
+For example, changing a mesh uses [run guidance](skills/aitp-memory/references/numerical-assets.md).
+Choosing a source tree uses [checkout guidance](skills/aitp-memory/references/source-checkouts.md).
+A request to explain a reversal uses [research history](skills/aitp-memory/references/research-history.md).
+When the starting evidence is an [AI conversation](skills/aitp-human-learning/references/external-ai.md),
+check its claims before adopting them. Ordinary paper study needs none of these steps.
+
 For a new or unfamiliar topic, use
 [starting or organizing a topic](skills/aitp-memory/references/starting-a-topic.md).
 Clarify consequential uncertainty before writing around it; use earlier answers

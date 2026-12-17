@@ -3,8 +3,9 @@
 Use this when the research files are inside a Git repository and the task needs
 to know what changed, to record a checkpoint, to read an earlier version, or to
 hand work to another session. Git is optional. Without a repository, or without
-Git, every other part of AITP works unchanged; say that history is unavailable
-rather than creating a repository.
+Git, report only the gap in Git history. Use available drafts, snapshots and
+[linked corrections](research-history.md)
+to recover earlier claims and their limits. Leave the workspace unversioned.
 
 Git records which text existed when. It does not record why a conclusion holds,
 and it is not a second memory: the current `research.md` and its linked evidence

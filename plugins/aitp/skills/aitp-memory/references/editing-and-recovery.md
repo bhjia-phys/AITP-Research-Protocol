@@ -218,3 +218,14 @@ concrete workspace-wide delegations or exceptions; topic-specific scientific
 decisions stay in their owning notes. Do not copy general protocol rules into local
 files; use a short pointer when needed and remove redundant local copies when a rule
 is consolidated into AITP, preserving actual local exceptions.
+
+## Decisions at a milestone
+
+| Signal in the work or discussion | Warranted response within the existing agreement | Propose instead when |
+| --- | --- | --- |
+| A disputed step, incompatible claims or delicate limit | Inspect premises and conventions; check the smallest discriminating case with [aitp-verify](../../aitp-verify/SKILL.md) | Resolving it requires a different problem or independent investigation |
+| Competing mechanisms predict different behaviour | Design and run the benchmark when computation and resources are covered | Needs an expensive campaign, installation or cluster submission outside agreement |
+| A mismatch or suspiciously easy pass | Trace inputs and baseline, diagnose, repair and validate | Repair changes the intended equation, protected reference or acceptance boundary |
+| A reusable explanation or demonstrated operation | Improve coverage, add provisional pointer, or use [aitp-distill](../../aitp-distill/SKILL.md) | Confirming a research result, promoting an atom, installing or publishing |
+| A new connection, growing side question or prerequisites | Ask what success would establish; record a seed or organize existing work | Opening a new investigation or changing priorities |
+| A changed implication or materially stale argument | Repair primary account and affected parent/root uses | Read-only task, or safe integration cannot preserve concurrent edits |

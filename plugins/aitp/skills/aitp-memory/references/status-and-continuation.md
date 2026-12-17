@@ -20,7 +20,12 @@ question concerns current remote availability, [check live metadata](../../aitp-
 Distinguish a recorded location from a copy observed now and a tested recovery.
 
 Determine the scope the question asks about, such as a topic, a campaign or all its
-materials, from the main notes' links and the calculation locations. Gather the main
+materials, from the main notes' links and the calculation locations. For a brief
+question about where a single argument stopped, follow its Current work pointer,
+give the last supported step and the first open one with a link, and flag any
+material conflict or pending decision. Short prose suffices.
+
+For a broader status report or an execution check, gather the main
 note's current answer and, from Current work, each relevant thread's disposition, date
 and next step, following pointer entries to their owning notes; the plan that governs
 the work and which phases have evidence; every relevant run, whether queued, running,
@@ -33,9 +38,10 @@ researcher. An entry's date shows when it last changed, not that it is current. 
 short table with a location for each line, state the coverage and the observation time,
 and mark what is unknown.
 
-For a topic's history, assemble its turning points from the reasons the notes retain,
-dated where the notes allow, each with a link. For connections, use the root note, the
-README and the links between main notes.
+For connections, use the root note, the README and the links between main notes.
+
+When asked why a route changed or whether to revisit it, follow the
+[research history](research-history.md).
 
 ## Keep history and connections recoverable
 

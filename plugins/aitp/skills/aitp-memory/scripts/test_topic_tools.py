@@ -5,7 +5,9 @@ Builds a small generic topic with known defects in a temporary folder, then chec
 that each defect is reported, that moves rewrite exactly the expected links, and that
 unsafe moves are refused. Run: python3 test_topic_tools.py   (no arguments, no network)
 """
-import json, os, re, subprocess, sys, tempfile
+from contextlib import contextmanager, redirect_stdout
+import importlib.util, io, json, os, re, subprocess, sys, tempfile
+from unittest import mock
 from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -347,6 +349,182 @@ with tempfile.TemporaryDirectory() as tmp:
     code, kinds, rep, text = check(str(cloud_topic), str(cloud_know))
     expect(code == 1 and any(r["kind"] == "cloud-manifest" for r in rep["findings"]),
            "invalid manifest is a coverage error")
+
+    # 10. Empty .git/ folders stay active while real .git/HEAD nested repos are skipped;
+    #     reference-style [label]: path#anchor definitions are checked and rewritten.
+    git_ws = Path(tmp, "git-ws")
+    git_topic = git_ws / "umbrella"
+    git_know = git_ws / "knowledge"
+    (git_topic / "subbranch" / ".git").mkdir(parents=True)
+    (git_topic / "subbranch" / "notes").mkdir(parents=True)
+    (git_topic / "notes").mkdir(parents=True)
+    (git_topic / "code" / "real-repo" / ".git").mkdir(parents=True)
+    (git_topic / "code" / "real-repo" / "docs").mkdir(parents=True)
+    git_know.mkdir(parents=True)
+
+    (git_topic / "code" / "real-repo" / ".git" / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    real_repo_doc = git_topic / "code" / "real-repo" / "docs" / "guide.md"
+    real_repo_bytes = b"# Vendor guide\n\n[broken](missing.md)\n\n[loose]: ../../../subbranch/loose.md\n"
+    real_repo_doc.write_bytes(real_repo_bytes)
+
+    (git_topic / "research.md").write_text(
+        "# Umbrella question\n\n## Current work\n\n"
+        "- **Subbranch -> [subbranch](subbranch/research.md#current-work)** — active branch.\n\n"
+        "## Account\n\nSee [loose][loose-ref], [angle][angle-ref] and [encoded][pct-ref].\n\n"
+        "  [loose-ref]: subbranch/loose.md#sec-one \"Gate title\"\n"
+        "[angle-ref]: <notes/long name.md#top>\n"
+        "[pct-ref]: notes/long%20name.md#top\n"
+        "[^1]: subbranch/loose.md is cited in a footnote, not a link definition.\n\n"
+        "```\n[fenced-ref]: subbranch/loose.md\n```\n",
+        encoding="utf-8",
+    )
+    (git_topic / "notes" / "long name.md").write_text(
+        "# Long note\n\n## Top\n\nBack to [umbrella](../research.md).\n",
+        encoding="utf-8",
+    )
+    with open(git_topic / "subbranch" / "research.md", "w", encoding="utf-8", newline="") as fh:
+        fh.write(
+            "# Subbranch question\r\n\r\n[Parent][parent].\r\n\r\n## Current work\r\n\r\n"
+            "- **Check** — active · 2026-12-15.\r\n\r\n## Account\r\n\r\nSee [loose][local-loose].\r\n\r\n"
+            "[parent]: ../research.md\r\n"
+            "[local-loose]: loose.md#sec-one\r\n"
+        )
+    (git_topic / "subbranch" / "loose.md").write_text(
+        "# Loose note\n\n## Sec one\n\nUp to [umbrella][u-ref].\n\n[u-ref]: ../research.md#current-work\n",
+        encoding="utf-8",
+    )
+    (git_know / "refs.md").write_text(
+        "# External index\n\nSee [loose][ext-loose].\n\n"
+        "[ext-loose]: ../umbrella/subbranch/loose.md#sec-one 'External ref'\n",
+        encoding="utf-8",
+    )
+
+    code, kinds, rep, text = check(str(git_topic), str(git_know))
+    expect(code == 0 and kinds == [("loose-note", "subbranch/loose.md")],
+           "subbranch with an empty .git/ directory is checked, not skipped")
+    expect(rep["stats"]["main_notes"] == 2 and rep["stats"]["nested_repositories_skipped"] == 1,
+           "empty .git/ keeps subbranch active while real .git/HEAD repository is skipped")
+
+    code, kinds, rep, text = check(str(git_topic), str(git_know), "--include-repos")
+    expect(code == 1 and ("broken-link", "code/real-repo/docs/guide.md") in kinds
+           and rep["stats"]["nested_repositories_skipped"] == 0,
+           "--include-repos inspects real .git/HEAD nested repository")
+
+    ref_moves = Path(tmp, "ref-moves.tsv")
+    ref_moves.write_text(
+        "subbranch/loose.md\tsubbranch/notes/loose.md\tplace in notes\n"
+        "notes/long name.md\tnotes/archive/long name.md\tarchive spaced note\n",
+        encoding="utf-8",
+    )
+    ref_man = Path(tmp, "ref-moves.json")
+    code, text = run(MOVE, str(git_topic), str(ref_moves), "--manifest", str(ref_man),
+                     "--incoming", str(git_know), "--rewrite-incoming", "--apply")
+    rm = json.loads(ref_man.read_text(encoding="utf-8"))
+    expect(code == 0 and rm["verification"]["passed"]
+           and all(e["identical_after_move"] and e["sha256_before"] == e["sha256_after_move"] for e in rm["moves"]),
+           "reference-style link moves pass SHA-256 and target-only diff verification")
+    umbrella_text = (git_topic / "research.md").read_text(encoding="utf-8")
+    expect('  [loose-ref]: subbranch/notes/loose.md#sec-one "Gate title"\n' in umbrella_text
+           and "[angle-ref]: <notes/archive/long name.md#top>\n" in umbrella_text
+           and "[pct-ref]: notes/archive/long%20name.md#top\n" in umbrella_text
+           and "[^1]: subbranch/loose.md is cited" in umbrella_text
+           and "[fenced-ref]: subbranch/loose.md\n" in umbrella_text,
+           "reference definitions preserve indentation, <...>, %20, #anchors, titles, footnotes and fences")
+    with open(git_topic / "subbranch" / "research.md", encoding="utf-8", newline="") as fh:
+        sub_text = fh.read()
+    expect("[local-loose]: notes/loose.md#sec-one\r\n" in sub_text and "\n" not in sub_text.replace("\r\n", ""),
+           "subbranch with empty .git/ has reference definitions rewritten with exact CRLF endings")
+    moved_loose = (git_topic / "subbranch" / "notes" / "loose.md").read_text(encoding="utf-8")
+    expect("[u-ref]: ../../research.md#current-work\n" in moved_loose,
+           "moved note rebases its outgoing reference-style definition")
+    expect(real_repo_doc.read_bytes() == real_repo_bytes,
+           "real .git/HEAD nested repository is never edited by move_notes.py")
+    ext_text = (git_know / "refs.md").read_text(encoding="utf-8")
+    expect("[ext-loose]: ../umbrella/subbranch/notes/loose.md#sec-one 'External ref'\n" in ext_text,
+           "incoming reference-style definition is rewritten with --rewrite-incoming")
+    code, kinds, rep, text = check(str(git_topic), str(git_know), "--strict")
+    expect(code == 0 and not kinds, "rewritten reference-style definitions pass strict topic check")
+
+    # 11. Unreadable files raising OSError (e.g. unmounted cross-OS symlinks) do not crash scans.
+    @contextmanager
+    def unreadable_files(paths):
+        handles = []
+        try:
+            if os.name == "nt":
+                from ctypes import windll, wintypes
+                k32 = windll.kernel32
+                k32.CreateFileW.argtypes = [
+                    wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
+                    wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE,
+                ]
+                k32.CreateFileW.restype = wintypes.HANDLE
+                k32.CloseHandle.argtypes = [wintypes.HANDLE]
+                invalid = wintypes.HANDLE(-1).value
+                for p in paths:
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text("# Locked\n", encoding="utf-8")
+                    h = k32.CreateFileW(str(p), 0x80000000, 0, None, 3, 0, None)
+                    assert h != invalid, f"failed to lock {p}"
+                    handles.append((k32, h, p))
+            else:
+                for p in paths:
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    os.symlink("/nonexistent-unmounted-wsl-target", p)
+                    handles.append((None, None, p))
+            yield
+        finally:
+            for k32, h, p in handles:
+                if k32 is not None:
+                    k32.CloseHandle(h)
+                if p.exists() or p.is_symlink():
+                    p.unlink()
+
+    bad_paths = [
+        git_topic / "references" / "unmounted.md",
+        git_topic / "code" / "unmounted.py",
+        git_know / "unmounted-incoming.md",
+    ]
+    with unreadable_files(bad_paths):
+        code, kinds, rep, text = check(str(git_topic), str(git_know), "--strict")
+        expect(code == 0 and not kinds and rep["stats"]["unreadable_skipped"] == 2,
+               "check_topic.py skips unreadable Markdown files without crashing")
+        err_moves = Path(tmp, "err-moves.tsv")
+        err_moves.write_text("subbranch/notes/loose.md\tsubbranch/notes/relocated.md\tretest\n", encoding="utf-8")
+        err_man = Path(tmp, "err-moves.json")
+        code, text = run(MOVE, str(git_topic), str(err_moves), "--manifest", str(err_man),
+                         "--incoming", str(git_know), "--rewrite-incoming", "--apply")
+        em = json.loads(err_man.read_text(encoding="utf-8"))
+        skipped_norm = {p.replace(os.sep, "/") for p in em["unreadable_skipped"]}
+        expect(code == 0 and em["verification"]["passed"]
+               and "references/unmounted.md" in skipped_norm
+               and "code/unmounted.py" in skipped_norm
+               and str(git_know / "unmounted-incoming.md").replace(os.sep, "/") in skipped_norm,
+               "move_notes.py records unreadable files in unreadable_skipped and completes cleanly")
+
+    # Direct Errno 22 (Invalid argument on unmounted Linux symlink) check in-process.
+    spec = importlib.util.spec_from_file_location("move_notes_mod", MOVE)
+    move_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(move_mod)
+    einval_note = git_topic / "references" / "wsl-link.md"
+    einval_note.parent.mkdir(parents=True, exist_ok=True)
+    einval_note.write_text("# Simulated symlink\n", encoding="utf-8")
+    einval_moves = Path(tmp, "einval-moves.tsv")
+    einval_moves.write_text("subbranch/notes/relocated.md\tsubbranch/notes/final.md\teinval test\n", encoding="utf-8")
+    einval_man = Path(tmp, "einval-moves.json")
+    real_open = open
+
+    def fake_open(file, *args, **kwargs):
+        if os.path.abspath(str(file)) == os.path.abspath(str(einval_note)):
+            raise OSError(22, "Invalid argument", str(file))
+        return real_open(file, *args, **kwargs)
+
+    with mock.patch("builtins.open", side_effect=fake_open), mock.patch.object(
+        sys, "argv", ["move_notes.py", str(git_topic), str(einval_moves), "--manifest", str(einval_man)]
+    ), redirect_stdout(io.StringIO()):
+        move_mod.main()
+    einval_data = json.loads(einval_man.read_text(encoding="utf-8"))
+    expect([p.replace(os.sep, "/") for p in einval_data["unreadable_skipped"]] == ["references/wsl-link.md"],
+           "Errno 22 Invalid argument on open() is caught and recorded in unreadable_skipped")
 
 print(f"{len(failures)} failure(s)")
 sys.exit(1 if failures else 0)

@@ -37,6 +37,9 @@ builds, not that the method is correct.
 
 ## Develop a feature
 
+Before creating a branch or copying source, [check existing work](../../aitp-memory/references/source-checkouts.md).
+A new run directory can use the same checkout and binary when only the inputs change.
+
 Specify the scientific behaviour the feature should have, choose a test that could expose
 its failure, implement it, and check the affected existing behaviour against preserved
 baselines. Separate a change to the physical equation from a change to how it is solved:
