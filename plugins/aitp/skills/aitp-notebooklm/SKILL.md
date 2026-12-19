@@ -1,6 +1,6 @@
 ---
 name: aitp-notebooklm
-description: Prepare or use a NotebookLM (Gemini Notebook) study session from selected papers, lectures or notes. Use for notebook sources, grounded comparisons and Studio materials, including offline preparation.
+description: Prepare or use a NotebookLM (Gemini Notebook) study session from selected papers, lectures or notes. Use for notebook sources, grounded comparisons, Studio Audio Overviews in a signed-in browser and offline preparation.
 ---
 
 # Study one question with selected sources
@@ -76,6 +76,30 @@ Check import status and selected sources before generation. After a timeout,
 inspect the notebook or job before retrying. Distinguish a prepared prompt,
 a pending import and a finished artifact. Return the verified link or file
 when available and name any missing sources or remaining manual action.
+
+## Generate an Audio Overview in Studio
+
+For a requested NotebookLM recording, use an authorized signed-in browser
+when the connector cannot generate it. Look for an existing notebook link
+in the topic guide. Keep account details and notebook IDs out of shared Skill
+files. If Google needs a sign-in, let the user handle it in the browser.
+Label any local alternative clearly and keep it separate from Google output.
+
+1. In Sources, remember the exact selection before changing it. Match by
+   title and version, since list numbers can change. Select only the intended
+   material, checking for grouped chats as well as papers. If the notebook
+   already contains a whole paper, a paragraph prompt limits the intended
+   discussion but cannot guarantee that only that paragraph is used.
+2. In Studio, open Audio Overview customization. For a two-host discussion
+   choose Deep Dive, then set the requested language and an available length.
+   Check the source count and prompt before generating once. After acceptance
+   or cancellation, restore the prior selection if you changed it. On an
+   ambiguous submission, check Studio first. Preserve any concurrent user edits.
+3. Wait for a playable item, then check its prompt and source list when
+   available. If a download event times out, check for the matching new,
+   completed file before trying again. Verify format and duration. Return
+   the file or the existing notebook link with the recording title. Keep
+   sharing settings unchanged.
 
 Before recommending a generated recap, check what you can actually inspect.
 For audio, distinguish file and duration checks from listening or checking a

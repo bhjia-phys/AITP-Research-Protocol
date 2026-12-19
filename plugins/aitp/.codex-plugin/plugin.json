@@ -1,6 +1,6 @@
 {
   "name": "aitp",
-  "version": "1.4.4-dev.14+codex.20261219",
+  "version": "1.4.4-dev.15+codex.20261219",
   "description": "Physics research with linked notes and verification. Work locally, share selected evidence or resume from a cloud workspace.",
   "author": {
     "name": "Bohan Jia"

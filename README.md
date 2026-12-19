@@ -37,8 +37,10 @@ adds a mandatory interview, phase or document.
 [aitp-notebooklm](plugins/aitp/skills/aitp-notebooklm/SKILL.md) prepares
 selected sources and a prompt for a Gemini Notebook study session. For example,
 ask for a spoken recap up to the last passage you read, leaving the next
-question open. It works locally without a connector. Using NotebookLM itself
-requires an authorized connection. Zotero can supply the originals and
+question open. It works locally without a connector. For NotebookLM tasks, AITP
+can use an authorized browser session. For a requested audio
+review, [the Studio workflow](plugins/aitp/skills/aitp-notebooklm/SKILL.md#generate-an-audio-overview-in-studio)
+checks the sources and restores the previous selection. Zotero can supply the originals and
 Obsidian can keep the checked explanation and reading position.
 
 Two optional cross-model collaboration Skills mirror each other by host:
@@ -195,7 +197,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.14`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.15`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
