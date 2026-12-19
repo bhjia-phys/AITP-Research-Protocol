@@ -82,6 +82,11 @@ class InstallAntigravityTests(unittest.TestCase):
                     link = f"../{skill}/SKILL.md"
                     self.assertIn(link, entry)
                     self.assertTrue(os.path.isfile(os.path.join(memory, link)))
+                learning = os.path.join(root, "skills", "aitp-human-learning")
+                notebook = "../aitp-notebooklm/SKILL.md"
+                with open(os.path.join(learning, "SKILL.md"), encoding="utf-8") as fh:
+                    self.assertIn(notebook, fh.read())
+                self.assertTrue(os.path.isfile(os.path.join(learning, notebook)))
                 initial = os.path.join(root, "skills", "aitp-initial")
                 setup = "references/obsidian-codex.md"
                 with open(os.path.join(initial, "SKILL.md"), encoding="utf-8") as fh:

@@ -22,6 +22,7 @@ research folder; what it produces lands as memory's
 | Following a highlight into a derivation or exploring linked reading notes | [Zotero and Obsidian example](../aitp-memory/references/zotero-obsidian.md) when either tool is in use |
 | Several papers that must be combined into one understanding | Research's [synthesis across sources](../aitp-research/references/literature.md#synthesize-several-sources) |
 | A concept the researcher's collection may cover | The shared knowledge index, once, and the entries it names |
+| Preparing a NotebookLM or Gemini Notebook session with selected sources | [NotebookLM study](../aitp-notebooklm/SKILL.md) |
 | Evaluating claims from a supplied AI conversation | [External AI conversations](references/external-ai.md) |
 | Learning a field's methods | Its [domain methods](../aitp-research/SKILL.md#domain-methods) |
 | A requested PDF note | [Manuscript handling](../aitp-writing/references/manuscripts.md) and the [JHEP starter](../aitp-writing/assets/jheppub-note-template.tex) |
@@ -32,6 +33,13 @@ For learning alongside an investigation, dependency diagrams or reserved reviews
 [learning during research](references/learning-during-research.md).
 Honor reserved reviews before taking dependent actions. A request for
 explanation alone leaves the existing authority to proceed intact.
+
+For review, use the reader's actual questions and the passages they covered.
+An audio recap can explain a physical example, a map can show dependencies,
+and a practice question can test a changed assumption. Choose the requested
+form locally by default. Use the notebook guidance above for a requested or
+agreed notebook workflow. Resume ordinary close reading directly at the last
+unresolved step, even if a generated overview has covered later sections.
 
 ## Establish the useful depth
 

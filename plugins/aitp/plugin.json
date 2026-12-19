@@ -1,7 +1,7 @@
 {
   "name": "aitp",
   "displayName": "AITP",
-  "version": "1.4.4-dev.13+antigravity.20261217",
+  "version": "1.4.4-dev.14+antigravity.20261219",
   "description": "Physics research with linked notes and verification. Work locally, share selected evidence or resume from a cloud workspace.",
   "author": {
     "name": "Bohan Jia"
@@ -12,6 +12,7 @@
     "url": "https://github.com/bhjia-phys/AITP-Research-Protocol"
   },
   "suggestedPrompts": [
+    "Prepare a NotebookLM review prompt from the passages I read. Leave my open question unanswered.",
     "Use aitp-memory and its research cycle for this research topic or discussion.",
     "Preview this topic’s handoff and check which evidence needs a backup.",
     "Check this derivation, number or reference with aitp-verify before we rely on it."

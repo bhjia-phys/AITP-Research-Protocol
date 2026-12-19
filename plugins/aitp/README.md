@@ -33,6 +33,7 @@ works in all three modes. Keep the files and their links in place.
 | First use | [aitp-initial](skills/aitp-initial/SKILL.md) establishes missing workspace preferences once. Later work uses the saved choices. See the optional [Obsidian setup](skills/aitp-initial/references/obsidian-codex.md) for ZotLit and Codex via Claudian. |
 | Core research | [Memory](skills/aitp-memory/SKILL.md), [research](skills/aitp-research/SKILL.md), [verification](skills/aitp-verify/SKILL.md), [writing](skills/aitp-writing/SKILL.md) and [distillation](skills/aitp-distill/SKILL.md) |
 | Human interaction | [Brainstorming](skills/aitp-human-brainstorming/SKILL.md) and [learning](skills/aitp-human-learning/SKILL.md) |
+| Optional study materials | [NotebookLM](skills/aitp-notebooklm/SKILL.md) prepares selected sources, comparisons and review prompts. External actions depend on available tools and authorization. |
 | AITP maintenance | [Improving AITP during use](skills/aitp-improve/SKILL.md) with a separate session where authorized |
 | Papers and connected notes | [An optional Zotero and Obsidian workflow](skills/aitp-memory/references/zotero-obsidian.md) for a paper, its derivation and its uses across topics |
 | Collaboration | The optional host adapters above. Keep one owner for each edit. |
