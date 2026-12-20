@@ -50,7 +50,20 @@ The topic's main note can initially give a short account of the overall question
 the connections established so far and the remaining obstacles. Put sustained
 reading and calculations in supporting notes and integrate their implications
 when they change that account. A concise main note does not constrain the length
-of a teaching derivation.
+of a teaching derivation. When the researcher maintains an ongoing,
+chapter-by-chapter personal lecture guide (TeX/PDF) paired with small numerical
+verification checks, keep `research.md` and shared readings as the primary
+working memory and **default to researcher authorship** whenever they describe
+the guide as their own notes: prepare only the compilable TeX/BibTeX scaffold,
+roadmap or section stubs, and joint numerical figures
+([manuscript handling](manuscripts.md)); let the researcher organize and write
+each passage after discussion (directly in `.tex` or faithfully typeset from
+their Markdown draft without rewriting into AI prose); and audit equations, sync
+`\cite{...}` and compile on request while surfacing any conceptual or algebraic
+slips for the researcher to repair rather than masking them silently. Draft full
+agent-authored chapters only when explicitly requested, keeping any AI reference
+drafts separate from researcher-authored chapters. Do not duplicate the living
+note or recompile on routine turns.
 
 ## Read a source closely
 

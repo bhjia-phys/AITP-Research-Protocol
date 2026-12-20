@@ -1,7 +1,8 @@
 # Working notes, TeX sources and PDF delivery
 
 Read this for a user-requested paper draft, manuscript revision, or TeX/PDF
-deliverable. Ordinary research-note maintenance does not activate this workflow.
+deliverable, including a researcher-authorized living lecture PDF. Ordinary
+research-note maintenance does not activate this workflow.
 
 Identify the intended source and output before editing an existing manuscript.
 Inspect the bibliography, included chapters, figures and build instructions
@@ -21,6 +22,22 @@ consequential correction to the older presentation. If the task also revises
 the manuscript, update its dependent claims and captions coherently. Otherwise
 leave the historical artifact intact and identify the relevant correction in
 the working note. A source edit does not update its compiled PDF automatically.
+
+When the researcher authorizes a living, chapter-by-chapter personal lecture
+guide (for example, a modular main TeX file with chapter files and paired
+numerical verification figures), keep `research.md` and shared Markdown readings
+as the primary working memory without duplicating derivations. **Respect
+authorship:** if the guide is researcher-authored (the default for personal
+study notebooks), prepare only the compilable TeX/BibTeX scaffold, figure assets
+and requested structural stubs; either audit `.tex` passages written by the
+researcher or faithfully typeset their own Markdown drafts (fixing TeX syntax,
+macros, `\cite{...}`, cross-references and layout without rewriting their
+narrative or silently patching scientific errors—identify the failing step or
+leave an explicit check comment so the researcher decides the fix). Draft full
+agent-authored chapters only when explicitly requested, keeping any AI reference
+drafts separate if the researcher later takes over authorship. Preserve earlier
+chapters, edits and cross-references, and do not recompile TeX on trivial Q&A or
+routine note turns.
 
 ## Choosing and producing a manuscript
 

@@ -25,7 +25,7 @@ research folder; what it produces lands as memory's
 | Preparing a NotebookLM or Gemini Notebook session with selected sources | [NotebookLM study](../aitp-notebooklm/SKILL.md) |
 | Evaluating claims from a supplied AI conversation | [External AI conversations](references/external-ai.md) |
 | Learning a field's methods | Its [domain methods](../aitp-research/SKILL.md#domain-methods) |
-| A requested PDF note | [Manuscript handling](../aitp-writing/references/manuscripts.md) and the [JHEP starter](../aitp-writing/assets/jheppub-note-template.tex) |
+| A requested PDF note or authorized living lecture PDF | [Manuscript handling](../aitp-writing/references/manuscripts.md) and the [JHEP starter](../aitp-writing/assets/jheppub-note-template.tex) |
 | A step that may be a real error | [aitp-verify](../aitp-verify/SKILL.md), or [aitp-research](../aitp-research/SKILL.md) to rederive it |
 | A GPT explanation the researcher wants Gemini to understand and recast | [Gemini collaboration](../aitp-gemini-collaboration/SKILL.md) |
 
@@ -99,7 +99,18 @@ step, rather than assuming the learner is confused. Agreement is not verificatio
 For a requested complete derivation, note or lecture, deliver the agreed scope.
 Optional learner feedback is not an approval gate or a reason to stop at an
 outline. In interactive study, pace the next passage using the actual response;
-if no response arrives, do not claim understanding was demonstrated.
+if no response arrives, do not claim understanding was demonstrated. When the
+researcher is writing their own progressive lecture guide or personal study notes
+after discussion, pause at each logical block once the concept, source passage
+and any paired numerical check are clear so the researcher can organize and write
+the passage themselves (directly in `.tex`/Markdown, or drafted in their own
+words for faithful TeX transcription without stylistic rewriting; an optional
+3–4 line checkpoint of symbols or logical joints to bridge is fine when helpful).
+When reviewing a researcher-authored passage, check equations, conventions,
+assumptions and claim strength with [aitp-verify](../aitp-verify/SKILL.md) and
+handle requested TeX, BibTeX or figure plumbing without rewriting their voice or
+silently patching over a derivation slip—locate the exact failing transition so
+the researcher resolves it themselves.
 
 ## Retain only what helps continuation
 
@@ -120,7 +131,10 @@ for ordinary conversation.
 
 Keep the researcher's own account of what they understand in their words.
 If a correction is needed, mark it separately and repair the explanation at the
-point where the misunderstanding arose.
+point where the misunderstanding arose. Once a researcher-authored derivation in
+their personal lecture guide is verified, link it from the relevant reading or
+topic note as demonstrated understanding of that step rather than maintaining a
+duplicate AI explanation.
 
 When a persistent topic gains a useful explanation, corrected misconception or
 unresolved question, use memory and writing to keep it in its natural note.

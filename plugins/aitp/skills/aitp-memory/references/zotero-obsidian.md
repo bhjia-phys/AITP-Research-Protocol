@@ -95,6 +95,7 @@ only in a local reading that benefits from them.
 | Parent in ZotLit | `obsidian://zotlit/show-in-library?item-key=PARENT_KEY` |
 | Parent in Zotero Desktop | `zotero://select/library/items/PARENT_KEY` |
 | PDF in Zotero Desktop at a physical page | `zotero://open-pdf/library/items/PDF_KEY?page=25` |
+| Note in Obsidian | `obsidian://open?vault=VAULT_NAME&file=NOTE_PATH` |
 | Manuscript citation | `\cite{EXPORTED_CITEKEY}` from the manuscript bibliography |
 
 For group libraries use the actual group-specific links. If the researcher
@@ -113,7 +114,13 @@ copies. Keep imported annotation text separate from authored reasoning and
 review marks. Reopening a paper should find its existing map. Check for
 duplicates and preserve human text before refreshing a generated region.
 [Library writes](../../aitp-research/references/literature.md#use-zotero-as-the-persistent-literature-library)
-and sync changes have their own scope.
+and sync changes have their own scope, and background filing stays silent
+(no app launches or `zotero://` navigation), as do read-only lookups. An
+explicit researcher request to open the active paper or note during guided
+co-reading authorizes foreground opening of the verified attachment page
+(`zotero://open-pdf/...?page=N`) or note (`obsidian://open?...`) without
+re-confirming each step; verify the edition and target path first, and report
+separately what was resolved on disk and what was opened.
 
 ## If Obsidian displays the workspace
 

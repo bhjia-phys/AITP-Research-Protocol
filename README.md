@@ -197,7 +197,7 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.15`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.16`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
@@ -257,7 +257,11 @@ For learning, [source-based teaching](plugins/aitp/skills/aitp-writing/reference
 keeps a primary lecture or paper as the reading thread, expands concrete gaps,
 and distinguishes understanding, reproducing calculations and proving imported
 theorems. Reader feedback guides later explanations. A learning note may start
-small and grow into a synthesis. Journal typography does not change its reader
+small and grow into a synthesis. When the researcher maintains an ongoing
+personal lecture PDF, AITP defaults to researcher authorship after discussion
+(providing only the compilable TeX/BibTeX scaffold, joint numerical figures,
+equation/claim verification and faithful typesetting) unless agent drafting is
+explicitly requested. Journal typography does not change its reader
 or justify compressing away the teaching steps.
 
 [Close reading](plugins/aitp/skills/aitp-writing/references/learning.md#read-a-source-closely)
