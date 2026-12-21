@@ -37,7 +37,12 @@ establishes something new; see
 [source readings](../../aitp-memory/references/shared-knowledge.md#keep-source-readings-usable). Explain the
 problem that motivates the passage before expanding its steps. Preserve the
 source and write complementary explanations at useful logical boundaries;
-wholesale rewriting or a multi-source survey is not the default.
+wholesale rewriting or a multi-source survey is not the default. When the
+researcher explicitly requests a translation, a faithful 1:1 edition from
+[aitp-translate](../../aitp-translate/SKILL.md) preserves the author's
+paragraphs, formulas and qualifiers and flags suspected source slips only with
+explicit translator notes—keeping it distinct from both step-filling source
+readings and the researcher's own living lecture guide.
 
 Bring in another source to resolve a specific missing prerequisite, supply a
 different example, check a disputed step or extend beyond the primary source's

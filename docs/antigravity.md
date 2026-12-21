@@ -20,7 +20,7 @@ Review the result and integrate its contents under the research repository's
 `AGENTS.md` to `.agents/skills/aitp-memory/SKILL.md` and its
 [remote guide](../plugins/aitp/skills/aitp-memory/references/antigravity-remote.md).
 Validate in a plain checkout without submodules before publication. Start a
-fresh remote conversation on the resulting revision. This profile has eleven
+fresh remote conversation on the resulting revision. This profile has twelve
 top-level Skills with linked methods and standard-library helpers. It excludes
 desktop hooks, global configuration and the two desktop collaboration adapters.
 The portable `aitp-improve` guidance can prepare an example even when the
@@ -69,10 +69,10 @@ page. Installation does not rewrite research notes or grant command permissions.
 
 ## Skills, subagents and hooks
 
-- **Skills:** Antigravity discovers the twelve top-level Skills installed under `skills/`
+- **Skills:** Antigravity discovers the thirteen top-level Skills installed under `skills/`
   (`aitp-initial`, `aitp-memory`, `aitp-research`, `aitp-verify`, `aitp-writing`, `aitp-distill`,
   `aitp-improve`, `aitp-human-brainstorming`, `aitp-human-learning`,
-  `aitp-notebooklm`, `aitp-codex-collaboration`, and
+  `aitp-notebooklm`, `aitp-translate`, `aitp-codex-collaboration`, and
   `aitp-cloud-storage`).
   The Codex `aitp-gemini-collaboration` Skill remains in the shared
   repository and is omitted by default on Antigravity install.
