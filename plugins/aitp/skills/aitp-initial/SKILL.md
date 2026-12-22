@@ -52,6 +52,8 @@ when it first matters, without reopening this Skill.
 - Knowledge. Reuse an existing collection, create one on demand or keep
   only topic notes. Follow relative Markdown or the user's vault link style.
   Ask separately about conversation and research-note languages if unclear.
+  Record any requested paper-translation preference in the same agreement,
+  leaving translation opt-in by default.
 - Writing. Reuse venue or group templates, notation and bibliography choices.
 - Storage. Work locally unless the researcher chooses Hybrid or Cloud.
   Keep backup and sharing scopes independent of library filing.

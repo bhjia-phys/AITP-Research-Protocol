@@ -43,6 +43,14 @@ review, [the Studio workflow](plugins/aitp/skills/aitp-notebooklm/SKILL.md#gener
 checks the sources and restores the previous selection. Zotero can supply the originals and
 Obsidian can keep the checked explanation and reading position.
 
+[aitp-translate](plugins/aitp/skills/aitp-translate/SKILL.md) is an optional
+literature-study Skill for explicitly requested passage, reading-slice or full
+1:1 translations of papers, appendices and supplemental materials (KaTeX
+Markdown or single-column lecture-note PDF). It locks terminology before
+translation, prefers raw `.tex` source, separates fidelity audits from
+idiomatic-prose passes, and maps translated pagination back to the pinned
+original edition without replacing it.
+
 Two optional cross-model collaboration Skills mirror each other by host:
 [aitp-gemini-collaboration](plugins/aitp/skills/aitp-gemini-collaboration/SKILL.md)
 adds a second read through the user's Gemini web session when Codex has
@@ -197,14 +205,14 @@ not certify its scientific correctness or authorize its recorded next action.
 
 ## Use and installation
 
-This checkout targets `1.4.4-dev.16`. Check the installed manifest and Skill
+This checkout targets `1.4.4-dev.17`. Check the installed manifest and Skill
 inventory on each host. A pinned marketplace can lag behind the working tree.
 
 | Target | Entry point | Included Skills |
 | --- | --- | --- |
-| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 13 top-level Skills and 5 nested methods |
-| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 12 top-level Skills by default and the same nested methods |
-| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 11 top-level Skills and nested methods, without desktop adapters or hooks |
+| Codex | [Marketplace](.agents/plugins/marketplace.json) and [manifest](plugins/aitp/.codex-plugin/plugin.json) | 14 top-level Skills and 5 nested methods |
+| Antigravity desktop | [Installer](scripts/install-antigravity.py) and [manifest](plugins/aitp/plugin.json) | 13 top-level Skills by default and the same nested methods |
+| Portable workspace for Codex Cloud or Antigravity Remote | [Repository export](docs/antigravity.md#remote-agents-with-a-github-repository) | 12 top-level Skills and nested methods, without desktop adapters or hooks |
 
 The [LibRPA method](plugins/aitp/skills/aitp-research/methods/librpa/README.md)
 covers code review, QSGW and cRPA setup with Oh My LibRPA, and retrieving

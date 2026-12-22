@@ -23,6 +23,7 @@ research folder; what it produces lands as memory's
 | Several papers that must be combined into one understanding | Research's [synthesis across sources](../aitp-research/references/literature.md#synthesize-several-sources) |
 | A concept the researcher's collection may cover | The shared knowledge index, once, and the entries it names |
 | Preparing a NotebookLM or Gemini Notebook session with selected sources | [NotebookLM study](../aitp-notebooklm/SKILL.md) |
+| A requested faithful translation or bilingual study edition of a paper, lecture, supplement or reading slice | [Literature translation](../aitp-translate/SKILL.md) |
 | Evaluating claims from a supplied AI conversation | [External AI conversations](references/external-ai.md) |
 | Learning a field's methods | Its [domain methods](../aitp-research/SKILL.md#domain-methods) |
 | A requested PDF note or authorized living lecture PDF | [Manuscript handling](../aitp-writing/references/manuscripts.md) and the [JHEP starter](../aitp-writing/assets/jheppub-note-template.tex) |
@@ -55,6 +56,13 @@ its bearing on the question. In an authorized reading update preserve the
 researcher's questions and separate any added reconstruction, with checked
 locators and with the researcher's own corrections marked as theirs; see
 [shared knowledge](../aitp-memory/references/shared-knowledge.md#keep-source-readings-usable).
+Keep ordinary study directly in the primary source unless translation is
+requested or covered by the workspace agreement. When using
+[aitp-translate](../aitp-translate/SKILL.md) for a passage, scheduled reading
+slice or full lecture-note PDF/Markdown, align terminology with the existing
+reading map, record any printed-vs.-PDF page offset alongside source locators,
+and return to the checked passage without treating a translation as
+demonstrated understanding.
 For in-depth study of a source, follow [close reading](../aitp-writing/references/learning.md#read-a-source-closely):
 a skeleton first, then step-level section notes. Offer an optional try-first prompt only
 when practice serves the learner's request or helps locate an uncertain inference.

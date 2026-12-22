@@ -34,7 +34,8 @@ class InstallAntigravityTests(unittest.TestCase):
         for rel in ("README.md", "skills/aitp-memory/SKILL.md", "skills/aitp-human-learning/SKILL.md"):
             with open(os.path.join(self.dest, rel), encoding="utf-8") as fh:
                 self.assertNotIn("aitp-gemini-collaboration/SKILL.md", fh.read())
-        for rel in ("aitp-memory/scripts/cloud_catalog.py", "aitp-cloud-storage/scripts/cloud.py"):
+        for rel in ("aitp-memory/scripts/cloud_catalog.py", "aitp-cloud-storage/scripts/cloud.py",
+                    "aitp-translate/scripts/check_translation.py"):
             self.assertTrue(os.path.isfile(os.path.join(skills_dir, rel)))
 
         # hooks.json should rewrite python3 -> python.
@@ -83,10 +84,11 @@ class InstallAntigravityTests(unittest.TestCase):
                     self.assertIn(link, entry)
                     self.assertTrue(os.path.isfile(os.path.join(memory, link)))
                 learning = os.path.join(root, "skills", "aitp-human-learning")
-                notebook = "../aitp-notebooklm/SKILL.md"
                 with open(os.path.join(learning, "SKILL.md"), encoding="utf-8") as fh:
-                    self.assertIn(notebook, fh.read())
-                self.assertTrue(os.path.isfile(os.path.join(learning, notebook)))
+                    learning_text = fh.read()
+                for rel_skill in ("../aitp-notebooklm/SKILL.md", "../aitp-translate/SKILL.md"):
+                    self.assertIn(rel_skill, learning_text)
+                    self.assertTrue(os.path.isfile(os.path.join(learning, rel_skill)))
                 initial = os.path.join(root, "skills", "aitp-initial")
                 setup = "references/obsidian-codex.md"
                 with open(os.path.join(initial, "SKILL.md"), encoding="utf-8") as fh:

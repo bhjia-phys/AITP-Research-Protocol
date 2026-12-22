@@ -128,6 +128,12 @@ separate evidence about the publication or preprint chronology.
   [synthesis across sources](../../../references/literature.md#synthesize-several-sources)).
   Use [aitp-verify](../../../../aitp-verify/SKILL.md) before relying on a new or
   disputed consequential attribution or inference.
+- **When a translation is explicitly requested:** use
+  [aitp-translate](../../../../aitp-translate/SKILL.md) for a passage,
+  reading slice or full study edition. Prefer raw arXiv `.tex` source over PDF
+  OCR, keep the original PDF as the authoritative library attachment and
+  `\cite{...}` record, and link any retained study translation with its
+  pinned source edition and locator map.
 
 ## 4. Cite cleanly and leave a usable research record
 

@@ -11,7 +11,7 @@ SOURCE = Path(__file__).resolve().parents[1]
 PLUGIN = SOURCE / 'plugins' / 'aitp'
 SKILLS = {'aitp-initial', 'aitp-memory', 'aitp-cloud-storage', 'aitp-verify', 'aitp-writing',
           'aitp-research', 'aitp-distill', 'aitp-improve', 'aitp-human-learning',
-          'aitp-human-brainstorming', 'aitp-notebooklm'}
+          'aitp-human-brainstorming', 'aitp-notebooklm', 'aitp-translate'}
 
 
 def remote_text(name, text):
