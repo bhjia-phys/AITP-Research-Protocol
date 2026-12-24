@@ -6,8 +6,10 @@ description: Guide interactive physics study, explain a difficult step or examin
 # Help the researcher understand and use an argument
 
 Use this when the researcher asks to learn, read together or resolve a conceptual
-difficulty, including one encountered during research. A theoretical term in an
-otherwise routine research task is not a reason to start a teaching interview.
+difficulty, including one encountered during research. Concise factual answers,
+status recalls, and routine research or code execution—even when they mention a
+theoretical term—do not trigger step-by-step teaching or unrequested teaching
+diagrams.
 This skill works inside [memory's research cycle](../aitp-memory/SKILL.md#the-research-cycle);
 reuse the topic context it recovered when present. A standalone explanation needs no new
 research folder; what it produces lands as memory's
@@ -30,7 +32,8 @@ research folder; what it produces lands as memory's
 | A step that may be a real error | [aitp-verify](../aitp-verify/SKILL.md), or [aitp-research](../aitp-research/SKILL.md) to rederive it |
 | A GPT explanation the researcher wants Gemini to understand and recast | [Gemini collaboration](../aitp-gemini-collaboration/SKILL.md) |
 
-For learning alongside an investigation, dependency diagrams or reserved reviews, consult
+For learning alongside an investigation, code-paired numerical study, dependency
+diagrams or reserved reviews, consult
 [learning during research](references/learning-during-research.md).
 Honor reserved reviews before taking dependent actions. A request for
 explanation alone leaves the existing authority to proceed intact.
@@ -72,10 +75,18 @@ reproducing a calculation and proving a result. Different steps may need differe
 depth. A graduate-level label alone does not identify what the learner knows.
 
 Ask about a missing prerequisite or learning purpose only when the answer would
-materially change the explanation. Otherwise start with a concrete example at a
-reasonable stated level and adjust from the response. Reuse prior answers rather
-than requiring another background survey. When a source is specified, keep its
-passage as the primary thread and return to it after filling a prerequisite.
+materially change the explanation. Otherwise, for an unfamiliar topic or subfield
+in interactive study, default to a graduate-beginner starting level: begin with a
+concrete example, state basis choices and symbol meanings explicitly, and ground
+"standard" starting formulas instead of assuming textbook familiarity. When the
+learner has fluency in an adjacent subfield, anchor unfamiliar constructs to known
+counterparts (such as basis cutoff versus plane-wave cutoff, bare exchange versus
+screened self-energy, or Bloch-band versus Wannier/cRPA projection) while naming
+where the analogy breaks; when conceptual grounding helps, tie abstract control
+parameters (such as filling or field) to concrete experimental knobs (such as
+gate voltages). Reuse prior answers rather than requiring another background survey.
+When a source is specified, keep its passage as the primary thread and return to
+it after filling a prerequisite.
 
 ## Explain, then locate the remaining difficulty
 
@@ -84,6 +95,33 @@ example, the decisive steps and what follows under the stated assumptions. Use
 [writing's learning guide](../aitp-writing/references/learning.md) for source use,
 worked calculations and exposition. Do not assign the missing central derivation
 as an exercise or expand every prerequisite into a separate course.
+
+In interactive study, present one logical step at a time rather than dumping a
+multi-stage derivation in a single block, and keep intermediate algebraic
+transitions explicit instead of skipping steps deemed elementary. Write out complete
+explicit equations for every substantive step—rather than paraphrasing matrix blocks,
+mean-field or interaction terms, renormalization factors or projection matrix elements
+in prose—stating symbols, indices, normalizations, units and active assumptions; when
+a full multi-index expression is dense, pair it with a one-line stripped-down core
+case so the mechanism stays transparent.
+
+Whenever geometry, structure, numerics or workflow carries the intuition during
+interactive study, proactively show a clean visual figure alongside the equations
+without waiting to be asked. When local models, scripts, outputs or paper PDFs are
+available, prefer plots from actual small numerical checks (such as cutoff
+convergence, orbital weights, real-space densities, curvature maps, spectra or
+matrix-element checks) or the paper's actual figure (rendered inline when supported,
+or cropped at high resolution from the local PDF if the host cannot render PDFs
+inline) over schematic cartoons alone; pair them with schematic geometry or workflow
+maps where useful. Label visual elements to match the derivation's symbols and inspect
+each rendered plot before showing it for font or glyph rendering, label collisions,
+legend-to-data consistency, and sign or boundary artifacts. When multi-stage study
+uses a side-pane visual Markdown artifact on a host that supports one (paired with the
+interactive formula-and-dialogue pane), keep a single cumulative visual board and
+prepend each new figure with a brief reading note at the top via a targeted
+edit—never by overwriting the file—so the latest visual sits immediately in view while
+earlier figures stay scrollable below (unless the learner asks for chronological
+order).
 
 If “I still don't understand” follows a correct derivation, find the first
 transition the learner cannot reproduce. Change representation. For example,
@@ -103,11 +141,17 @@ operation, assumption or physical interpretation. Change the explanation or
 example there before building further on it. Treat an objection as a possible
 scientific error too: use [research](../aitp-research/SKILL.md) to check the disputed
 step, rather than assuming the learner is confused. Agreement is not verification.
+If a manual sign, factor or index check catches a slip in a prior reply, state the
+error and correct the affected expressions openly rather than silently shifting
+notation.
 
 For a requested complete derivation, note or lecture, deliver the agreed scope.
 Optional learner feedback is not an approval gate or a reason to stop at an
-outline. In interactive study, pace the next passage using the actual response;
-if no response arrives, do not claim understanding was demonstrated. When the
+outline. In interactive study, adapt pacing dynamically from the actual response:
+slow down to smaller single-concept chunks with explicit visual and algebraic
+micro-steps whenever a foundational formula is questioned, and speed up—compressing
+settled transitions—when the learner confirms understanding or asks to move on. If
+no response arrives, do not claim understanding was demonstrated. When the
 researcher is writing their own progressive lecture guide or personal study notes
 after discussion, pause at each logical block once the concept, source passage
 and any paired numerical check are clear so the researcher can organize and write
@@ -145,7 +189,11 @@ topic note as demonstrated understanding of that step rather than maintaining a
 duplicate AI explanation.
 
 When a persistent topic gains a useful explanation, corrected misconception or
-unresolved question, use memory and writing to keep it in its natural note.
+unresolved question, use memory and writing to keep it in its natural note. When the
+researcher maintains a personal lecture PDF (`lectures/.../main.tex` with `ai-reference/`),
+archive resolved Q&A derivations directly under `ai-reference/` (or the relevant source
+section note) rather than creating one-question Markdown cards per turn; reserve
+standalone `questions/*.md` cards for genuinely unresolved multi-session puzzles.
 Record the researcher's learning preferences or difficulties only when they are
 explicitly expressed and useful for resumption; do not invent a learner profile.
 After resolving a source difficulty, return to the exact passage and use the explanation

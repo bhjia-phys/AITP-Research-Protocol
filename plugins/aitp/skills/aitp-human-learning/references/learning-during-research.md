@@ -21,8 +21,12 @@ Start with a short answer in the researcher's language. Connect one actual
 observation to the proposed inference and its limit. Teach the step a reader
 might otherwise have to guess using a concrete example or a plausible wrong
 alternative. If a number carries the inference, show how it was selected or
-combined and what could have been missed. Include the decisive operation
-when quoting code. Show what would change the conclusion. Keep the main
+combined and what could have been missed. When teaching a numerical workflow
+from a real codebase, include the decisive operation, pair each formula with
+the exact source file and line range that implements it, and explicitly call
+out silent implementation traps—such as unit conversions, operator-ordering
+sign flips, or avoiding double antisymmetrization and double counting. Show
+what would change the conclusion. Keep the main
 explanation readable on its own, with equations, parameters, code and a
 precise input or output locator in expandable details or linked sections.
 Attach the reasoning to the existing argument when it changes, without a

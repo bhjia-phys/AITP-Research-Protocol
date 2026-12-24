@@ -91,17 +91,23 @@ reader cannot supply:
 
 - **Hard steps.** Supply the complete missing inference. When practice serves the
   learner's request, offer a short optional try-first prompt before its explanation;
-  direct exposition and a requested complete note need no exercise gate. Label each added
-  line as quoted from the source, imported (with the theorem and its locator), or
-  reconstructed (with how it was checked). Filled steps are where a written explanation
-  most often errs.
+  direct exposition and a requested complete note need no exercise gate. Distinguish
+  what is quoted from the source, what is imported (with the theorem and its locator),
+  and what is reconstructed here (with how it was checked)—filled steps are where a
+  written explanation most often errs.
 
-  A displayed calculation can inherit the attribution of its introducing block. Split a
-  block where its support changes; do not repeat a label on every mechanical line or
-  purely editorial heading. Give a substantial missing inference a stable heading for
-  direct links; keep routine substitutions in the explanation. A question page should reach the needed atom, exact
-  source step and return to the question without requiring the reader to navigate an
-  entire bibliography.
+  Make that attribution in **natural prose** by default (for example, "Section 4.1
+  states Eq. (12) without expanding the norm derivative; differentiating
+  $N^{-1}\tilde u$ directly gives ..." or "By Theorem 3.2 of [Ref], ..."), rather than
+  stamping bold metadata tags (`**Quoted:**`, `**Imported — source scope:**`,
+  `**Reconstructed:**`, `**Source & verification.**`) at the start of every paragraph
+  or bullet. Reserve explicit line-by-line tags for contested steps or raw audit
+  checklists. A displayed calculation inherits the attribution of its introducing
+  paragraph; split a block only where its support changes. Give a substantial missing
+  inference a stable heading for direct links; keep routine substitutions in the
+  explanation. A question page should reach the needed atom, exact source step and
+  return to the question without requiring the reader to navigate an entire
+  bibliography.
 - **Two layers.** Gaps that block following the argument come first. State domains,
   boundary assumptions and control of limits where the current inference needs them.
   Proof details beyond the agreed depth can sit in an optional layer, with the imported
@@ -145,7 +151,11 @@ For each substantive step ask: can the reader perform it from a previously
 explained operation and the allowed prerequisites? Expand a new idea, theorem,
 boundary condition or convention-sensitive transformation where needed. Several
 mechanical operations may share a display. A name or dictionary definition of
-an object is not necessarily enough to use it in a calculation.
+an object is not necessarily enough to use it in a calculation. Write out the
+concrete expression itself rather than summarizing a matrix block, coupling or
+projection in prose, with its indices, normalization, units and active assumptions
+explicit, and follow a dense multi-index display with a simpler core case when that
+exposes the mechanism.
 
 An example of an obstruction must exhibit the obstruction. A zero or trivial
 case may check notation but cannot replace a case with nonzero curvature,
